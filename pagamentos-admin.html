@@ -923,143 +923,54 @@ function salvarPagamentos(
 
 ===================================================== */
 
+/* =====================================================
+   CALCULAR PAGAMENTO DA PRODUÇÃO
+===================================================== */
+
 function calcularPagamentoProducao(
     producao,
     produtos
 ) {
 
+    /*
+       A produção pode ter o produto salvo de
+       duas formas:
 
-    /* =================================================
-       DESCOBRIR O ID DO PRODUTO
-    ================================================= */
+       1. producao.produtoId
+       2. producao.produto.id
 
-    let produtoId =
-        producao.produtoId;
+       Vamos aceitar as duas.
+    */
+
+    const produtoId =
+        producao.produtoId ??
+        (
+            producao.produto &&
+            typeof producao.produto === "object"
+                ? producao.produto.id
+                : producao.produto
+        );
 
 
     /*
-       Se não existir produtoId,
-       procura dentro de producao.produto.
+       Procura o produto cadastrado
     */
 
-    if (
-        (
-            produtoId === undefined ||
-            produtoId === null ||
-            produtoId === ""
-        )
-        &&
-        producao.produto
-    ) {
-
-        if (
-            typeof producao.produto ===
-            "object"
-        ) {
-
-            produtoId =
-                producao.produto.id;
-
-        }
-
-    }
-
-
-
-    /* =================================================
-       PROCURAR PRODUTO
-    ================================================= */
-
-    let produto =
+    const produto =
         produtos.find(
             function(item) {
 
-                return (
-                    String(
-                        item.id
-                    )
-                    ===
-                    String(
-                        produtoId
-                    )
-                );
+                return String(item.id) ===
+                    String(produtoId);
 
             }
         );
 
 
-
-    /* =================================================
-       FALLBACK PELO NOME
-
-       Isso ajuda a manter compatibilidade
-       com registros antigos.
-    ================================================= */
-
-    if (
-        !produto &&
-        producao.produto
-    ) {
-
-        let nomeProduto = null;
-
-
-        if (
-            typeof producao.produto ===
-            "object"
-        ) {
-
-            nomeProduto =
-                producao.produto.nome;
-
-        }
-        else {
-
-            nomeProduto =
-                producao.produto;
-
-        }
-
-
-        if (
-            !nomeProduto &&
-            producao.nomeProduto
-        ) {
-
-            nomeProduto =
-                producao.nomeProduto;
-
-        }
-
-
-        if (nomeProduto) {
-
-            produto =
-                produtos.find(
-                    function(item) {
-
-                        return (
-                            String(
-                                item.nome
-                            ).trim().toLowerCase()
-                            ===
-                            String(
-                                nomeProduto
-                            ).trim().toLowerCase()
-                        );
-
-                    }
-                );
-
-        }
-
-    }
-
-
-
-    /* =================================================
-       PRODUTO NÃO ENCONTRADO
-    ================================================= */
+    /*
+       Se não encontrou o produto,
+       não consegue calcular.
+    */
 
     if (!produto) {
 
@@ -1068,10 +979,9 @@ function calcularPagamentoProducao(
     }
 
 
-
-    /* =================================================
-       DADOS DE PAGAMENTO
-    ================================================= */
+    /*
+       Dados de pagamento do funcionário
+    */
 
     const pagamento =
         produto.pagamentoFuncionario;
@@ -1084,20 +994,12 @@ function calcularPagamentoProducao(
     }
 
 
-
-    /* =================================================
-       QUANTIDADE BASE
+    /*
+       Quantidade que serve como base
 
        Exemplo:
-
        100 unidades
-       $ 0,47
-
-       ou
-
-       50 unidades
-       $ 0,28
-    ================================================= */
+    */
 
     const quantidadeBase =
         Number(
@@ -1105,10 +1007,12 @@ function calcularPagamentoProducao(
         );
 
 
+    /*
+       Valor pago ao funcionário pela base
 
-    /* =================================================
-       VALOR BASE
-    ================================================= */
+       Exemplo:
+       100 abóboras = $0,47
+    */
 
     const valorBase =
         Number(
@@ -1116,28 +1020,24 @@ function calcularPagamentoProducao(
         );
 
 
-
-    /* =================================================
-       QUANTIDADE PRODUZIDA
-    ================================================= */
+    /*
+       Quantidade realmente produzida
+    */
 
     const quantidadeProduzida =
         Number(
-            producao.quantidade ||
-            0
+            producao.quantidade || 0
         );
 
 
-
-    /* =================================================
-       VALIDAR
-    ================================================= */
+    /*
+       Verificação de segurança
+    */
 
     if (
-        !quantidadeBase ||
-        valorBase === undefined ||
-        valorBase === null ||
-        !quantidadeProduzida
+        quantidadeBase <= 0 ||
+        valorBase <= 0 ||
+        quantidadeProduzida <= 0
     ) {
 
         return 0;
@@ -1145,30 +1045,28 @@ function calcularPagamentoProducao(
     }
 
 
-
-    /* =================================================
+    /*
        CÁLCULO
 
        quantidade produzida
-       ÷ quantidade base
-       × valor do funcionário
+       ÷
+       quantidade base
+       ×
+       valor do funcionário
 
        Exemplo:
 
        100 abóboras
-       base = 100
-       funcionário = $0,47
+       ÷ 100
+       × $0,47
 
-       100 / 100 × 0,47
        = $0,47
-    ================================================= */
+    */
 
     return (
         quantidadeProduzida /
         quantidadeBase
-    )
-    *
-    valorBase;
+    ) * valorBase;
 
 }
 
