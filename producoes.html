@@ -1947,9 +1947,15 @@ function mudarPagina(
     );
 
 
-          const dataFormatada =
-    data
-        ? String(data)
+         const valorData =
+    producao.data ||
+    producao.dataHora ||
+    producao.criadoEm ||
+    producao.createdAt;
+
+const dataFormatada =
+    valorData
+        ? String(valorData)
         : "Data não informada";
 
 
