@@ -1052,34 +1052,111 @@ let paginaAtual = 1;
            DATA
         ========================== */
 
-        function obterDataProducao(
-            producao
-        ) {
+        function obterDataProducao(producao) {
 
-            const valor =
-                producao.data ||
-                producao.dataRegistro ||
-                producao.criadoEm ||
-                producao.createdAt;
+    const valor =
+        producao.data ||
+        producao.dataHora ||
+        producao.criadoEm ||
+        producao.createdAt;
 
-
-            if (!valor) {
-                return 0;
-            }
+    if (!valor) {
+        return null;
+    }
 
 
-            const data =
-                new Date(valor);
+    /*
+        PRODUÇÕES DO RP
+
+        A produção é salva como:
+
+        18/12/1899
+
+        O JavaScript não entende
+        diretamente esse formato.
+
+        Então pegamos:
+        dia = 18
+        mês = 12
+
+        e usamos o ano atual apenas
+        para permitir que o sistema
+        faça a comparação e formatação.
+    */
+
+    const partes =
+        String(valor).split("/");
 
 
-            if (isNaN(data.getTime())) {
-                return 0;
-            }
+    if (
+        partes.length === 3 &&
+        partes[0].length <= 2 &&
+        partes[1].length <= 2
+    ) {
+
+        const dia =
+            Number(partes[0]);
+
+        const mes =
+            Number(partes[1]) - 1;
 
 
-            return data.getTime();
+        const hoje =
+            new Date();
 
-        }
+
+        const data =
+            new Date(
+                hoje.getFullYear(),
+                mes,
+                dia
+            );
+
+
+        data.setHours(
+            0,
+            0,
+            0,
+            0
+        );
+
+
+        return data;
+
+    }
+
+
+    /*
+        Caso exista alguma produção
+        antiga usando outro formato.
+    */
+
+    const data =
+        new Date(valor);
+
+
+    if (
+        Number.isNaN(
+            data.getTime()
+        )
+    ) {
+
+        return null;
+
+    }
+
+
+    data.setHours(
+        0,
+        0,
+        0,
+        0
+    );
+
+
+    return data;
+
+}
 
 
         function obterInicioSemana(data) {
@@ -1870,12 +1947,10 @@ function mudarPagina(
     );
 
 
-            const dataFormatada =
-                data
-                    ? formatarDataCompleta(
-                        new Date(data)
-                    )
-                    : "Data não informada";
+           const dataFormatada =
+    data
+        ? formatarDataCompleta(data)
+        : "Data não informada";
 
 
             const distribuicaoHtml =
