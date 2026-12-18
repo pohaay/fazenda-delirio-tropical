@@ -590,7 +590,6 @@ function formatarDinheiro(
 
 /* =====================================================
    SEMANA VIGENTE
-=====================================================
 
    Segunda → Domingo
 
@@ -728,20 +727,6 @@ function gerarChaveSemana(
 
 /* =====================================================
    CONVERTER DATA DA PRODUÇÃO
-=====================================================
-
-   IMPORTANTE:
-
-   Suas produções são salvas assim:
-
-   18/12/1899
-
-   Como o RP é 1899, não podemos usar
-   diretamente new Date("18/12/1899").
-
-   Aqui pegamos apenas o dia e o mês
-   e colocamos no ano atual do sistema.
-
 ===================================================== */
 
 function obterDataProducao(
@@ -763,11 +748,11 @@ function obterDataProducao(
 
 
 
-    /* ==========================
-       FORMATO DO RP
+    /*
+       FORMATO:
 
        dd/mm/yyyy
-    ========================== */
+    */
 
     const partes =
         String(
@@ -818,9 +803,9 @@ function obterDataProducao(
 
 
 
-    /* ==========================
+    /*
        OUTROS FORMATOS
-    ========================== */
+    */
 
     const data =
         new Date(
@@ -922,6 +907,20 @@ function salvarPagamentos(
 
 /* =====================================================
    CALCULAR VALOR DA PRODUÇÃO
+
+   CORREÇÃO PRINCIPAL
+
+   A produção pode ter:
+
+   producao.produtoId
+
+   OU
+
+   producao.produto.id
+
+   A versão anterior só procurava
+   producao.produtoId.
+
 ===================================================== */
 
 function calcularPagamentoProducao(
@@ -929,7 +928,49 @@ function calcularPagamentoProducao(
     produtos
 ) {
 
-    const produto =
+
+    /* =================================================
+       DESCOBRIR O ID DO PRODUTO
+    ================================================= */
+
+    let produtoId =
+        producao.produtoId;
+
+
+    /*
+       Se não existir produtoId,
+       procura dentro de producao.produto.
+    */
+
+    if (
+        (
+            produtoId === undefined ||
+            produtoId === null ||
+            produtoId === ""
+        )
+        &&
+        producao.produto
+    ) {
+
+        if (
+            typeof producao.produto ===
+            "object"
+        ) {
+
+            produtoId =
+                producao.produto.id;
+
+        }
+
+    }
+
+
+
+    /* =================================================
+       PROCURAR PRODUTO
+    ================================================= */
+
+    let produto =
         produtos.find(
             function(item) {
 
@@ -939,7 +980,7 @@ function calcularPagamentoProducao(
                     )
                     ===
                     String(
-                        producao.produtoId
+                        produtoId
                     )
                 );
 
@@ -947,12 +988,90 @@ function calcularPagamentoProducao(
         );
 
 
+
+    /* =================================================
+       FALLBACK PELO NOME
+
+       Isso ajuda a manter compatibilidade
+       com registros antigos.
+    ================================================= */
+
+    if (
+        !produto &&
+        producao.produto
+    ) {
+
+        let nomeProduto = null;
+
+
+        if (
+            typeof producao.produto ===
+            "object"
+        ) {
+
+            nomeProduto =
+                producao.produto.nome;
+
+        }
+        else {
+
+            nomeProduto =
+                producao.produto;
+
+        }
+
+
+        if (
+            !nomeProduto &&
+            producao.nomeProduto
+        ) {
+
+            nomeProduto =
+                producao.nomeProduto;
+
+        }
+
+
+        if (nomeProduto) {
+
+            produto =
+                produtos.find(
+                    function(item) {
+
+                        return (
+                            String(
+                                item.nome
+                            ).trim().toLowerCase()
+                            ===
+                            String(
+                                nomeProduto
+                            ).trim().toLowerCase()
+                        );
+
+                    }
+                );
+
+        }
+
+    }
+
+
+
+    /* =================================================
+       PRODUTO NÃO ENCONTRADO
+    ================================================= */
+
     if (!produto) {
 
         return 0;
 
     }
 
+
+
+    /* =================================================
+       DADOS DE PAGAMENTO
+    ================================================= */
 
     const pagamento =
         produto.pagamentoFuncionario;
@@ -965,17 +1084,42 @@ function calcularPagamentoProducao(
     }
 
 
+
+    /* =================================================
+       QUANTIDADE BASE
+
+       Exemplo:
+
+       100 unidades
+       $ 0,47
+
+       ou
+
+       50 unidades
+       $ 0,28
+    ================================================= */
+
     const quantidadeBase =
         Number(
             pagamento.quantidade
         );
 
 
+
+    /* =================================================
+       VALOR BASE
+    ================================================= */
+
     const valorBase =
         Number(
             pagamento.valor
         );
 
+
+
+    /* =================================================
+       QUANTIDADE PRODUZIDA
+    ================================================= */
 
     const quantidadeProduzida =
         Number(
@@ -984,9 +1128,15 @@ function calcularPagamentoProducao(
         );
 
 
+
+    /* =================================================
+       VALIDAR
+    ================================================= */
+
     if (
         !quantidadeBase ||
-        !valorBase ||
+        valorBase === undefined ||
+        valorBase === null ||
         !quantidadeProduzida
     ) {
 
@@ -994,6 +1144,24 @@ function calcularPagamentoProducao(
 
     }
 
+
+
+    /* =================================================
+       CÁLCULO
+
+       quantidade produzida
+       ÷ quantidade base
+       × valor do funcionário
+
+       Exemplo:
+
+       100 abóboras
+       base = 100
+       funcionário = $0,47
+
+       100 / 100 × 0,47
+       = $0,47
+    ================================================= */
 
     return (
         quantidadeProduzida /
@@ -1069,7 +1237,6 @@ function gerarPagamentosSemana() {
 
     const valoresPorFuncionario =
         {};
-
 
 
     producoesSemana.forEach(
@@ -1785,13 +1952,12 @@ function mostrarHistorico() {
 
 
 
-    lista.innerHTML = "";
-
-
-
     /* =================================================
        CARDS DO HISTÓRICO
     ================================================= */
+
+    lista.innerHTML = "";
+
 
     historico.forEach(
         function(pagamento) {
