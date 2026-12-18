@@ -1947,9 +1947,9 @@ function mudarPagina(
     );
 
 
-           const dataFormatada =
+          const dataFormatada =
     data
-        ? formatarDataCompleta(data)
+        ? String(data)
         : "Data não informada";
 
 
@@ -2483,11 +2483,9 @@ function mudarPagina(
 
                         <strong>
                             ${
-                                data
-                                    ? formatarDataCompleta(
-                                        new Date(data)
-                                    )
-                                    : "Não informada"
+                               data
+    ? String(data)
+    : "Não informada"
                             }
                         </strong>
 
