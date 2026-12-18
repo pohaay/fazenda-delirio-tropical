@@ -1,0 +1,660 @@
+/* =========================================================
+   ADMIN — FAZENDA DELÍRIO TROPICAL
+========================================================= */
+
+
+/* =========================================================
+   ROLAGEM
+========================================================= */
+
+html,
+body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+
+/* =========================================================
+   ESTRUTURA
+========================================================= */
+
+.estrutura-painel {
+    min-height: calc(100vh - 66px);
+    height: auto;
+    align-items: stretch;
+}
+
+.menu-lateral {
+    height: auto;
+    min-height: calc(100vh - 66px);
+}
+
+
+/* =========================================================
+   CONTEÚDO
+========================================================= */
+
+.admin-conteudo {
+    padding-bottom: 80px;
+}
+
+
+/* =========================================================
+   TOPO
+========================================================= */
+
+.admin-topo {
+    margin-bottom: 28px;
+}
+
+.titulo-pequeno {
+    margin: 0 0 7px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    color: var(--vinho);
+
+    text-transform: uppercase;
+}
+
+.admin-topo h1 {
+    margin: 0 0 8px;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 32px;
+
+    font-weight: 600;
+
+    color: var(--verde);
+}
+
+.admin-topo p:not(.titulo-pequeno) {
+    margin: 0;
+
+    font-size: 14px;
+
+    color: var(--marrom-claro);
+}
+
+
+/* =========================================================
+   CARDS DE RESUMO
+========================================================= */
+
+.resumo-admin {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 16px;
+
+    margin-bottom: 26px;
+}
+
+
+.card-admin {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    min-height: 105px;
+
+    padding: 18px;
+
+    box-sizing: border-box;
+
+    background:
+        rgba(255, 250, 240, .92);
+
+    border: 1px solid var(--borda);
+
+    border-top: 3px solid var(--dourado);
+
+    box-shadow:
+        0 6px 18px rgba(59, 33, 23, .06);
+}
+
+
+.icone-card {
+
+    width: 45px;
+
+    height: 45px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: 1px solid var(--dourado);
+
+    background:
+        rgba(245, 228, 185, .55);
+
+    color: var(--vinho);
+
+    font-size: 20px;
+}
+
+
+.card-admin span {
+
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: var(--marrom-claro);
+
+    font-size: 11px;
+
+    text-transform: uppercase;
+
+    letter-spacing: .5px;
+}
+
+
+.card-admin strong {
+
+    display: block;
+
+    color: var(--verde);
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 25px;
+
+    line-height: 1.1;
+}
+
+
+.card-admin small {
+
+    display: block;
+
+    margin-top: 3px;
+
+    color: var(--marrom-claro);
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   PAINÉIS
+========================================================= */
+
+.painel-admin {
+
+    padding: 27px 29px;
+
+    margin-bottom: 25px;
+
+    background:
+        rgba(255, 250, 240, .92);
+
+    border: 1px solid var(--borda);
+
+    border-top: 3px solid var(--dourado);
+
+    box-shadow:
+        0 7px 20px rgba(59, 33, 23, .06);
+}
+
+
+/* =========================================================
+   TÍTULOS DOS PAINÉIS
+========================================================= */
+
+.titulo-secao-admin {
+
+    padding-bottom: 15px;
+
+    margin-bottom: 18px;
+
+    border-bottom: 1px solid var(--borda);
+}
+
+
+.titulo-secao-admin h2 {
+
+    margin: 0 0 6px;
+
+    color: var(--verde);
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 21px;
+}
+
+
+.titulo-secao-admin p {
+
+    margin: 0;
+
+    color: var(--marrom-claro);
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   ACESSOS RÁPIDOS
+========================================================= */
+
+.atalhos-admin {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+
+.atalho-admin {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    min-height: 76px;
+
+    padding: 13px 15px;
+
+    box-sizing: border-box;
+
+    border: 1px solid var(--borda);
+
+    background:
+        rgba(245, 228, 185, .18);
+
+    text-decoration: none;
+
+    color: inherit;
+
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        transform .2s ease;
+}
+
+
+.atalho-admin:hover {
+
+    background:
+        rgba(245, 228, 185, .45);
+
+    border-color: var(--dourado);
+
+    transform: translateY(-1px);
+}
+
+
+.icone-atalho {
+
+    width: 39px;
+
+    height: 39px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: 1px solid var(--dourado);
+
+    background:
+        #f4e6c5;
+
+    color: var(--vinho);
+
+    font-size: 17px;
+}
+
+
+.atalho-admin strong {
+
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: var(--verde);
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 14px;
+}
+
+
+.atalho-admin small {
+
+    display: block;
+
+    color: var(--marrom-claro);
+
+    font-size: 11px;
+
+    line-height: 1.35;
+}
+
+
+.seta-atalho {
+
+    margin-left: auto;
+
+    color: var(--dourado);
+
+    font-size: 17px;
+}
+
+
+/* =========================================================
+   ATIVIDADES
+========================================================= */
+
+.atividade-admin {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 13px 5px;
+
+    border-bottom: 1px solid var(--borda);
+}
+
+
+.atividade-admin:last-child {
+
+    border-bottom: 0;
+}
+
+
+.atividade-icone {
+
+    width: 34px;
+
+    height: 34px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: 1px solid var(--dourado);
+
+    background:
+        #f4e6c5;
+
+    color: var(--vinho);
+
+    font-size: 14px;
+}
+
+
+.atividade-info {
+
+    flex: 1;
+}
+
+
+.atividade-info strong {
+
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: var(--marrom);
+
+    font-size: 12px;
+}
+
+
+.atividade-info span {
+
+    display: block;
+
+    color: var(--marrom-claro);
+
+    font-size: 11px;
+}
+
+
+.atividade-data {
+
+    color: var(--marrom-claro);
+
+    font-size: 10px;
+
+    white-space: nowrap;
+}
+
+
+.atividade-vazia {
+
+    padding: 28px 15px;
+
+    text-align: center;
+
+    border: 1px dashed var(--borda);
+
+    background:
+        rgba(245, 228, 185, .14);
+
+    color: var(--marrom-claro);
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   RESPONSIVO
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .resumo-admin {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+@media (max-width: 800px) {
+
+    .atalhos-admin {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .admin-topo h1 {
+
+        font-size: 27px;
+
+    }
+
+    .resumo-admin {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .painel-admin {
+
+        padding: 21px 17px;
+
+    }
+
+    .atividade-data {
+
+        display: none;
+
+    }
+
+}
+
+/* =========================================================
+   MENU DE ENCOMENDAS
+========================================================= */
+
+.menu-encomendas {
+    width: 100%;
+}
+
+
+/* Botão principal */
+
+.item-menu-encomendas {
+    width: 100%;
+
+    border: 1px solid transparent;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    text-align: left;
+
+    position: relative;
+}
+
+
+/* Seta */
+
+.seta-encomendas {
+    margin-left: auto;
+
+    font-size: 14px;
+
+    line-height: 1;
+
+    transition:
+        transform .2s ease;
+}
+
+
+/* Quando o menu estiver aberto */
+
+.item-menu-encomendas.aberto
+.seta-encomendas {
+
+    transform: rotate(180deg);
+
+}
+
+
+/* Submenu */
+
+.submenu-encomendas {
+
+    display: none;
+
+    flex-direction: column;
+
+    margin:
+        2px 0 6px 34px;
+
+    padding-left: 10px;
+
+    border-left:
+        1px solid var(--borda);
+
+}
+
+
+/* Submenu aberto */
+
+.submenu-encomendas.aberto {
+
+    display: flex;
+
+}
+
+
+/* Links do submenu */
+
+.item-submenu {
+
+    display: flex;
+
+    align-items: center;
+
+    min-height: 38px;
+
+    padding:
+        7px 10px;
+
+    color: var(--marrom-claro);
+
+    font-size: 12px;
+
+    text-decoration: none;
+
+    border-radius: 4px;
+
+    transition:
+        background .2s ease,
+        color .2s ease;
+}
+
+
+/* Hover */
+
+.item-submenu:hover {
+
+    background:
+        rgba(104, 29, 20, .08);
+
+    color: var(--vinho);
+
+}
+
+
+/* Página atual */
+
+.item-submenu.ativo {
+
+    background:
+        rgba(104, 29, 20, .10);
+
+    color: var(--vinho);
+
+    font-weight: 700;
+
+}

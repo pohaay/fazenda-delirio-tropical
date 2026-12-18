@@ -1,0 +1,597 @@
+/* =====================================================
+   PAGAMENTOS ADMIN
+   FAZENDA DELÍRIO TROPICAL
+===================================================== */
+
+
+/* =====================================================
+   ÁREA PRINCIPAL
+===================================================== */
+
+.admin-conteudo {
+    padding: 42px 36px 70px;
+    min-width: 0;
+}
+
+
+/* =====================================================
+   CABEÇALHO
+===================================================== */
+
+.admin-topo {
+    margin-bottom: 28px;
+}
+
+.admin-topo .titulo-pequeno {
+    margin-bottom: 7px;
+}
+
+.admin-topo h1 {
+    margin: 0 0 6px;
+    color: var(--verde);
+    font-size: 34px;
+    line-height: 1.1;
+}
+
+.admin-topo p:not(.titulo-pequeno) {
+    margin: 0;
+    color: var(--marrom-claro);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* =====================================================
+   SEÇÕES
+===================================================== */
+
+.pagamentos-secao {
+    width: 100%;
+    margin-bottom: 28px;
+    padding: 26px;
+    background: rgba(255, 250, 240, 0.92);
+    border: 1px solid var(--borda);
+    border-top: 2px solid var(--dourado);
+    box-shadow:
+        0 8px 24px rgba(59, 33, 23, 0.07);
+}
+
+
+/* =====================================================
+   TÍTULO DAS SEÇÕES
+===================================================== */
+
+.pagamentos-secao .titulo-secao-admin {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.pagamentos-secao .titulo-secao-admin h2 {
+    margin: 0 0 5px;
+    color: var(--verde);
+    font-size: 21px;
+}
+
+.pagamentos-secao .titulo-secao-admin p {
+    margin: 0;
+    color: var(--marrom-claro);
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   RESUMO
+===================================================== */
+
+.resumo-pagamentos {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+
+.resumo-pagamento-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 90px;
+    padding: 18px;
+
+    background: rgba(255, 250, 240, 0.8);
+
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+
+    text-align: center;
+}
+
+
+.resumo-pagamento-card span {
+    margin-bottom: 7px;
+
+    color: var(--marrom-claro);
+
+    font-size: 11px;
+    line-height: 1.2;
+}
+
+
+.resumo-pagamento-card strong {
+    color: var(--vinho);
+
+    font-family: Georgia, serif;
+
+    font-size: 21px;
+}
+
+
+/* =====================================================
+   LISTA DE PAGAMENTOS
+===================================================== */
+
+.lista-pagamentos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+/* =====================================================
+   CARD DE PAGAMENTO
+===================================================== */
+
+.card-pagamento {
+    display: grid;
+
+    grid-template-columns:
+        minmax(240px, 1.5fr)
+        minmax(130px, 0.7fr)
+        minmax(110px, 0.6fr)
+        minmax(180px, 0.9fr);
+
+    align-items: center;
+
+    gap: 20px;
+
+    min-height: 76px;
+
+    padding: 13px 16px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(255, 250, 240, 0.98),
+            rgba(249, 237, 207, 0.82)
+        );
+
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+
+    box-shadow:
+        0 3px 10px rgba(59, 33, 23, 0.05);
+
+    transition:
+        transform .18s ease,
+        box-shadow .18s ease;
+}
+
+
+.card-pagamento:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 6px 16px rgba(59, 33, 23, 0.09);
+}
+
+
+/* =====================================================
+   IDENTIDADE
+===================================================== */
+
+.identidade-pagamento {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-width: 0;
+}
+
+
+.avatar-pagamento {
+    flex: 0 0 38px;
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        rgba(215, 183, 108, 0.22);
+
+    border:
+        1px solid var(--dourado);
+
+    border-radius: 50%;
+
+    color: var(--vinho);
+
+    font-size: 17px;
+}
+
+
+.dados-pagamento {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+}
+
+
+.dados-pagamento strong {
+    color: var(--marrom);
+
+    font-family: Georgia, serif;
+
+    font-size: 14px;
+}
+
+
+.dados-pagamento span {
+    margin-top: 3px;
+
+    color: var(--marrom-claro);
+
+    font-size: 10px;
+}
+
+
+/* =====================================================
+   VALOR
+===================================================== */
+
+.valor-pagamento {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+
+.valor-pagamento span {
+    color: var(--marrom-claro);
+
+    font-size: 9px;
+    letter-spacing: .08em;
+}
+
+
+.valor-pagamento strong {
+    color: var(--marrom);
+
+    font-family: Georgia, serif;
+
+    font-size: 15px;
+}
+
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+.status-pagamento {
+    display: flex;
+    align-items: center;
+}
+
+
+.status-pagamento span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 76px;
+
+    padding: 5px 10px;
+
+    border-radius: 4px;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .05em;
+}
+
+
+/* PENDENTE */
+
+.status-pendente {
+    background:
+        rgba(184, 139, 64, 0.13);
+
+    border:
+        1px solid rgba(184, 139, 64, 0.45);
+
+    color:
+        #8a672d;
+}
+
+
+/* PAGO */
+
+.status-pago {
+    background:
+        rgba(48, 69, 47, 0.09);
+
+    border:
+        1px solid rgba(48, 69, 47, 0.35);
+
+    color:
+        var(--verde);
+}
+
+
+/* =====================================================
+   AÇÃO
+===================================================== */
+
+.acao-pagamento {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    min-width: 0;
+}
+
+
+/* =====================================================
+   BOTÃO PAGAR
+===================================================== */
+
+.botao-pagar {
+    min-width: 125px;
+
+    padding: 9px 14px;
+
+    border:
+        1px solid var(--vinho);
+
+    border-radius: 4px;
+
+    background:
+        var(--vinho);
+
+    color:
+        #fffaf0;
+
+    font-family: Georgia, serif;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        transform .15s ease;
+}
+
+
+.botao-pagar:hover {
+    background:
+        var(--vinho-escuro);
+
+    transform:
+        translateY(-1px);
+}
+
+
+/* =====================================================
+   PAGAMENTO REALIZADO
+===================================================== */
+
+.pagamento-realizado {
+    color:
+        var(--verde);
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+.pagamento-pendente-texto {
+    color:
+        #8a672d;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   VAZIO
+===================================================== */
+
+.pagamentos-vazio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 130px;
+
+    padding: 25px;
+
+    background:
+        rgba(255, 250, 240, 0.52);
+
+    border:
+        1px dashed var(--borda);
+
+    text-align: center;
+}
+
+
+.icone-vazio-pagamentos {
+    margin-bottom: 9px;
+
+    color:
+        var(--dourado);
+
+    font-size: 22px;
+}
+
+
+.pagamentos-vazio strong {
+    color:
+        var(--marrom);
+
+    font-family: Georgia, serif;
+
+    font-size: 14px;
+}
+
+
+.pagamentos-vazio p {
+    margin: 5px 0 0;
+
+    color:
+        var(--marrom-claro);
+
+    font-size: 10px;
+}
+
+
+/* =====================================================
+   HISTÓRICO
+===================================================== */
+
+.historico-pagamentos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+/*
+   O histórico continua com exatamente
+   a mesma estrutura dos pagamentos atuais.
+*/
+
+.card-pagamento.historico {
+    background:
+        rgba(249, 237, 207, 0.72);
+}
+
+
+/* =====================================================
+   RESPONSIVIDADE
+===================================================== */
+
+@media (
+    max-width: 1100px
+) {
+
+    .card-pagamento {
+
+        grid-template-columns:
+            minmax(210px, 1.4fr)
+            minmax(110px, .7fr)
+            minmax(100px, .6fr);
+
+    }
+
+
+    .acao-pagamento {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+
+        padding-top: 2px;
+    }
+
+}
+
+
+@media (
+    max-width: 800px
+) {
+
+    .admin-conteudo {
+        padding: 28px 20px 60px;
+    }
+
+
+    .resumo-pagamentos {
+        grid-template-columns: 1fr;
+    }
+
+
+    .card-pagamento {
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 14px;
+
+    }
+
+
+    .identidade-pagamento {
+        grid-column: 1 / -1;
+    }
+
+
+    .acao-pagamento {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+    }
+
+}
+
+
+@media (
+    max-width: 520px
+) {
+
+    .admin-conteudo {
+        padding: 22px 14px 50px;
+    }
+
+
+    .pagamentos-secao {
+        padding: 18px 14px;
+    }
+
+
+    .admin-topo h1 {
+        font-size: 28px;
+    }
+
+
+    .card-pagamento {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .valor-pagamento,
+    .status-pagamento,
+    .acao-pagamento {
+        width: 100%;
+    }
+
+
+    .acao-pagamento {
+        justify-content: stretch;
+    }
+
+
+    .botao-pagar {
+        width: 100%;
+    }
+
+}

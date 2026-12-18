@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Meus Pagamentos | Fazenda Delírio Tropical
+    </title>
+
+
+    <!-- CSS PRINCIPAL DO PAINEL -->
+
+    <link
+        rel="stylesheet"
+        href="css/funcionario.css"
+    >
+
+
+    <!-- CSS ESPECÍFICO DE PAGAMENTOS -->
+
+    <link
+        rel="stylesheet"
+        href="css/pagamentos.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- ==========================================
+         PAINEL
+    =========================================== -->
+
+    <div class="painel-funcionario">
+
+
+        <!-- ======================================
+             TOPO
+        ======================================= -->
+
+        <header class="topo-funcionario">
+
+
+            <div class="nome-fazenda">
+
+                Fazenda Delírio Tropical
+
+            </div>
+
+
+            <div class="usuario-logado">
+
+                Olá,
+
+                <strong id="nome-funcionario">
+                    Funcionário
+                </strong>
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- ======================================
+             ESTRUTURA
+        ======================================= -->
+
+        <div class="estrutura-painel">
+
+
+            <!-- ==================================
+                 MENU LATERAL
+            =================================== -->
+
+            <aside class="menu-lateral">
+
+
+                <nav>
+
+
+                    <!-- INÍCIO -->
+
+                    <a
+                        href="funcionario.html"
+                        class="item-menu"
+                    >
+
+                        <span class="icone-menu">
+                            🏠
+                        </span>
+
+                        <span>
+                            Início
+                        </span>
+
+                    </a>
+
+
+
+                    <!-- REGISTRAR PRODUÇÃO -->
+
+                    <a
+                        href="registrar-producao.html"
+                        class="item-menu"
+                    >
+
+                        <span class="icone-menu">
+                            🌱
+                        </span>
+
+                        <span>
+                            Registrar Produção
+                        </span>
+
+                    </a>
+
+
+
+                    <!-- MINHAS PRODUÇÕES -->
+
+                    <a
+                        href="minhas-producoes.html"
+                        class="item-menu"
+                    >
+
+                        <span class="icone-menu">
+                            📋
+                        </span>
+
+                        <span>
+                            Minhas Produções
+                        </span>
+
+                    </a>
+
+
+
+                    <!-- MEUS PAGAMENTOS -->
+
+                    <a
+                        href="pagamentos.html"
+                        class="item-menu ativo"
+                    >
+
+                        <span class="icone-menu">
+                            💰
+                        </span>
+
+                        <span>
+                            Meus Pagamentos
+                        </span>
+
+                    </a>
+
+
+
+                    <!-- SAIR -->
+
+                    <a
+                        href="login.html"
+                        class="item-menu item-sair"
+                    >
+
+                        <span class="icone-menu">
+
+                            <img
+                                src="assets/icones/sair.svg"
+                                alt=""
+                            >
+
+                        </span>
+
+                        <span>
+                            Sair
+                        </span>
+
+                    </a>
+
+
+                </nav>
+
+
+            </aside>
+
+
+
+            <!-- ==================================
+                 CONTEÚDO
+            =================================== -->
+
+            <main class="conteudo-funcionario">
+
+
+                <!-- ==================================
+                     CABEÇALHO DA PÁGINA
+                =================================== -->
+
+                <section class="pagamentos-topo">
+
+
+                    <h1>
+                        Meus pagamentos
+                    </h1>
+
+
+                    <p>
+                        Acompanhe o histórico dos pagamentos registrados pela Fazenda.
+                    </p>
+
+
+                </section>
+
+
+
+                <!-- ==================================
+                     HISTÓRICO
+                =================================== -->
+
+                <section class="historico-pagamentos">
+
+
+                    <div class="titulo-historico-pagamentos">
+
+
+                        <div>
+
+                            <h2>
+                                Histórico de pagamentos
+                            </h2>
+
+                            <p>
+                                Seus pagamentos registrados pela administração.
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- ==================================
+                         TABELA
+                    =================================== -->
+
+                    <div class="tabela-pagamentos">
+
+
+                        <!-- CABEÇALHO -->
+
+                        <div
+                            class="linha-pagamento cabecalho-pagamento"
+                        >
+
+                            <div>
+                                Período
+                            </div>
+
+                            <div>
+                                Valor
+                            </div>
+
+                            <div>
+                                Status
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- PAGAMENTOS -->
+
+                        <div
+                            id="lista-pagamentos"
+                            class="lista-pagamentos"
+                        >
+
+                        </div>
+
+
+                    </div>
+
+
+                </section>
+
+
+            </main>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+    =========================================== -->
+
+    <script>
+
+
+        /* ==========================================
+           FUNCIONÁRIO LOGADO
+        =========================================== */
+
+        const funcionarioLogado =
+            JSON.parse(
+                localStorage.getItem(
+                    "funcionarioLogado"
+                )
+            );
+
+
+        /*
+         * Se não houver funcionário logado,
+         * volta para o login.
+         */
+
+        if (!funcionarioLogado) {
+
+            window.location.href =
+                "login.html";
+
+        }
+
+
+        /*
+         * Mostra o nome no cabeçalho.
+         */
+
+        document.getElementById(
+            "nome-funcionario"
+        ).textContent =
+            funcionarioLogado.nome ||
+            "Funcionário";
+
+
+
+        /* ==========================================
+           LISTA DE PAGAMENTOS
+        =========================================== */
+
+        const listaPagamentos =
+            document.getElementById(
+                "lista-pagamentos"
+            );
+
+
+
+        /* ==========================================
+           PAGAMENTOS SALVOS
+        =========================================== */
+
+        const pagamentos =
+            JSON.parse(
+                localStorage.getItem(
+                    "pagamentos"
+                ) || "[]"
+            );
+
+
+
+        /* ==========================================
+           FILTRAR PAGAMENTOS DO FUNCIONÁRIO
+        =========================================== */
+
+        const meusPagamentos =
+            pagamentos.filter(
+                function(pagamento) {
+
+
+                    /*
+                     * Primeiro tentamos pelo ID.
+                     */
+
+                    if (
+                        pagamento.funcionarioId !== undefined
+                    ) {
+
+                        return (
+                            Number(
+                                pagamento.funcionarioId
+                            ) ===
+                            Number(
+                                funcionarioLogado.id
+                            )
+                        );
+
+                    }
+
+
+                    /*
+                     * Compatibilidade caso algum
+                     * registro antigo use nome.
+                     */
+
+                    if (
+                        pagamento.funcionarioNome
+                    ) {
+
+                        return (
+                            pagamento.funcionarioNome
+                                .toLowerCase() ===
+                            funcionarioLogado.nome
+                                .toLowerCase()
+                        );
+
+                    }
+
+
+                    return false;
+
+                }
+            );
+
+
+
+        /* ==========================================
+           ORDENAR
+        =========================================== */
+
+        meusPagamentos.sort(
+            function(a, b) {
+
+                return (
+                    Number(
+                        b.id || 0
+                    ) -
+                    Number(
+                        a.id || 0
+                    )
+                );
+
+            }
+        );
+
+
+
+        /* ==========================================
+           FORMATAR VALOR
+        =========================================== */
+
+        function formatarValor(valor) {
+
+            const numero =
+                Number(valor) || 0;
+
+
+            return numero.toLocaleString(
+                "pt-BR",
+                {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }
+            );
+
+        }
+
+
+
+        /* ==========================================
+           ESCAPAR HTML
+        =========================================== */
+
+        function escaparHTML(texto) {
+
+            return String(
+                texto ?? ""
+            )
+                .replace(
+                    /&/g,
+                    "&amp;"
+                )
+                .replace(
+                    /</g,
+                    "&lt;"
+                )
+                .replace(
+                    />/g,
+                    "&gt;"
+                )
+                .replace(
+                    /"/g,
+                    "&quot;"
+                )
+                .replace(
+                    /'/g,
+                    "&#039;"
+                );
+
+        }
+
+
+
+        /* ==========================================
+           MOSTRAR PAGAMENTOS
+        =========================================== */
+
+        function mostrarPagamentos() {
+
+
+            listaPagamentos.innerHTML =
+                "";
+
+
+
+            /* ==============================
+               NENHUM PAGAMENTO
+            =============================== */
+
+            if (
+                meusPagamentos.length === 0
+            ) {
+
+
+                listaPagamentos.innerHTML = `
+
+                    <div class="sem-pagamentos">
+
+                        <div class="icone-sem-pagamentos">
+                            💰
+                        </div>
+
+                        <h3>
+                            Nenhum pagamento registrado
+                        </h3>
+
+                        <p>
+                            Quando a administração registrar
+                            um pagamento para você, ele aparecerá
+                            aqui.
+                        </p>
+
+                    </div>
+
+                `;
+
+
+                return;
+
+            }
+
+
+
+            /* ==============================
+               PAGAMENTOS
+            =============================== */
+
+            meusPagamentos.forEach(
+                function(pagamento) {
+
+
+                    const linha =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    linha.className =
+                        "linha-pagamento";
+
+
+
+                    /* ==========================
+                       PERÍODO
+                    =========================== */
+
+                    const periodo =
+                        pagamento.periodo ||
+                        pagamento.descricao ||
+                        "—";
+
+
+
+                    /* ==========================
+                       VALOR
+                    =========================== */
+
+                    const valor =
+                        formatarValor(
+                            pagamento.valor
+                        );
+
+
+
+                    /* ==========================
+                       STATUS
+                    =========================== */
+
+                    const status =
+                        String(
+                            pagamento.status ||
+                            "Pendente"
+                        ).toLowerCase();
+
+
+
+                    const pagamentoPago =
+                        status === "pago";
+
+
+
+                    const classeStatus =
+                        pagamentoPago
+                            ? "status-pago"
+                            : "status-pendente";
+
+
+
+                    const textoStatus =
+                        pagamentoPago
+                            ? "PAGO"
+                            : "PENDENTE";
+
+
+
+                    /* ==========================
+                       LINHA
+                    =========================== */
+
+                    linha.innerHTML = `
+
+                        <div class="periodo-pagamento">
+
+                            ${escaparHTML(
+                                periodo
+                            )}
+
+                        </div>
+
+
+                        <div class="valor-pagamento">
+
+                            $ ${valor}
+
+                        </div>
+
+
+                        <div>
+
+                            <span
+                                class="status-pagamento ${classeStatus}"
+                            >
+
+                                ${textoStatus}
+
+                            </span>
+
+                        </div>
+
+                    `;
+
+
+
+                    listaPagamentos.appendChild(
+                        linha
+                    );
+
+
+                }
+            );
+
+        }
+
+
+
+        /* ==========================================
+           INICIAR
+        =========================================== */
+
+        mostrarPagamentos();
+
+
+    </script>
+
+
+</body>
+
+</html>

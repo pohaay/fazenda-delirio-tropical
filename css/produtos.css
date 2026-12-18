@@ -1,0 +1,744 @@
+/* =========================================================
+   PRODUTOS
+   Fazenda Delírio Tropical
+========================================================= */
+
+.produtos-conteudo {
+    padding-bottom: 80px;
+}
+
+
+/* =========================================================
+   TOPO
+========================================================= */
+
+.produtos-topo {
+    margin-bottom: 28px;
+}
+
+.titulo-pequeno {
+    margin: 0 0 7px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    color: var(--vinho);
+
+    text-transform: uppercase;
+}
+
+.produtos-topo h1 {
+    margin: 0 0 8px;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 32px;
+
+    font-weight: 600;
+
+    color: var(--verde);
+}
+
+.produtos-topo p:not(.titulo-pequeno) {
+    margin: 0;
+
+    color: var(--marrom-claro);
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   PAINÉIS
+========================================================= */
+
+.painel-produtos {
+
+    width: 100%;
+
+    padding: 28px 30px;
+
+    margin-bottom: 26px;
+
+    background:
+        rgba(255, 250, 240, 0.92);
+
+    border: 1px solid var(--borda);
+
+    border-top: 3px solid var(--dourado);
+
+    box-shadow:
+        0 8px 22px rgba(59, 33, 23, 0.08);
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   TÍTULOS
+========================================================= */
+
+.titulo-secao {
+    padding-bottom: 17px;
+
+    margin-bottom: 24px;
+
+    border-bottom: 1px solid var(--borda);
+}
+
+.titulo-secao h2 {
+
+    margin: 0 0 7px;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 22px;
+
+    color: var(--verde);
+
+}
+
+.titulo-secao p {
+
+    margin: 0;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+    color: var(--marrom-claro);
+
+}
+
+
+/* =========================================================
+   CAMPOS
+========================================================= */
+
+.campo-formulario {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+    margin-bottom: 19px;
+}
+
+.campo-formulario label {
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    color: var(--marrom);
+}
+
+.campo-formulario input,
+.campo-formulario select {
+
+    width: 100%;
+
+    min-height: 43px;
+
+    padding: 10px 12px;
+
+    box-sizing: border-box;
+
+    border: 1px solid var(--borda);
+
+    border-radius: 2px;
+
+    background: #fffdf7;
+
+    color: var(--marrom);
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    outline: none;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+.campo-formulario input:focus,
+.campo-formulario select:focus {
+
+    border-color: var(--dourado);
+
+    box-shadow:
+        0 0 0 2px rgba(184, 139, 64, .12);
+}
+
+.campo-formulario small {
+
+    margin-top: -2px;
+
+    color: var(--marrom-claro);
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   BLOCOS DE VALORES
+========================================================= */
+
+.bloco-valor {
+
+    margin-top: 26px;
+
+    padding: 20px;
+
+    background:
+        rgba(245, 228, 185, .28);
+
+    border: 1px solid var(--borda);
+}
+
+.titulo-subsecao {
+
+    margin-bottom: 18px;
+
+    padding-bottom: 13px;
+
+    border-bottom: 1px solid var(--borda);
+}
+
+.titulo-subsecao h3 {
+
+    margin: 0 0 5px;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 17px;
+
+    color: var(--verde);
+}
+
+.titulo-subsecao p {
+
+    margin: 0;
+
+    font-size: 12px;
+
+    color: var(--marrom-claro);
+}
+
+
+.linha-valores {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    gap: 18px;
+}
+
+.linha-valores .campo-formulario {
+
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+   CAMPO DE DINHEIRO
+========================================================= */
+
+.campo-dinheiro {
+
+    display: flex;
+
+    align-items: stretch;
+}
+
+.campo-dinheiro span {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 42px;
+
+    border: 1px solid var(--borda);
+
+    border-right: 0;
+
+    background: #eee1c2;
+
+    color: var(--verde);
+
+    font-weight: 700;
+}
+
+.campo-dinheiro input {
+
+    border-top-left-radius: 0;
+
+    border-bottom-left-radius: 0;
+}
+
+
+/* =========================================================
+   BOTÃO
+========================================================= */
+
+.acoes-formulario {
+
+    margin-top: 27px;
+
+    display: flex;
+
+    justify-content: flex-end;
+}
+
+.botao-principal {
+
+    min-width: 220px;
+
+    padding: 12px 22px;
+
+    border: 1px solid var(--verde);
+
+    border-radius: 2px;
+
+    background: var(--verde);
+
+    color: #fffaf0;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        transform .2s ease;
+}
+
+.botao-principal:hover {
+
+    background: #253824;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   TABELA
+========================================================= */
+
+.lista-produtos {
+
+    overflow: hidden;
+}
+
+.tabela-wrapper {
+
+    width: 100%;
+
+    overflow-x: auto;
+}
+
+.tabela-produtos {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 12px;
+}
+
+.tabela-produtos th {
+
+    padding: 13px 12px;
+
+    text-align: left;
+
+    color: var(--verde);
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    border-bottom: 2px solid var(--dourado);
+
+    white-space: nowrap;
+}
+
+.tabela-produtos td {
+
+    padding: 15px 12px;
+
+    color: var(--marrom);
+
+    border-bottom: 1px solid var(--borda);
+
+    vertical-align: middle;
+}
+
+.tabela-produtos tbody tr:hover {
+
+    background:
+        rgba(245, 228, 185, .28);
+}
+
+.tabela-produtos td strong {
+
+    display: block;
+
+    font-weight: 700;
+}
+
+.tabela-produtos td small {
+
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--marrom-claro);
+
+    font-size: 10px;
+}
+
+.tabela-produtos .valor {
+
+    white-space: nowrap;
+}
+
+.tabela-produtos .valor strong {
+
+    display: inline;
+
+    color: var(--vinho);
+
+}
+
+
+/* =========================================================
+   AÇÕES
+========================================================= */
+
+.acoes-produto {
+
+    display: flex;
+
+    gap: 7px;
+
+    white-space: nowrap;
+}
+
+.acoes-produto button {
+
+    padding: 7px 10px;
+
+    border-radius: 2px;
+
+    font-family: inherit;
+
+    font-size: 11px;
+
+    cursor: pointer;
+
+    background: transparent;
+}
+
+.botao-editar {
+
+    border: 1px solid var(--dourado);
+
+    color: var(--verde);
+}
+
+.botao-editar:hover {
+
+    background: #eee1c2;
+}
+
+.botao-desativar {
+
+    border: 1px solid #a4776b;
+
+    color: var(--vinho);
+}
+
+.botao-desativar:hover {
+
+    background: #f1dcd7;
+}
+
+.botao-ativar {
+
+    border: 1px solid var(--verde);
+
+    color: var(--verde);
+}
+
+.botao-ativar:hover {
+
+    background: #dfe8dc;
+}
+
+
+/* =========================================================
+   NENHUM PRODUTO
+========================================================= */
+
+.produto-vazio {
+
+    padding: 35px 20px;
+
+    text-align: center;
+
+    border: 1px dashed var(--borda);
+
+    color: var(--marrom-claro);
+
+    font-size: 13px;
+
+    background:
+        rgba(245, 228, 185, .16);
+}
+
+
+/* =========================================================
+   RESPONSIVO
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .linha-valores {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .linha-valores .campo-formulario {
+
+        margin-bottom: 18px;
+
+    }
+
+    .linha-valores .campo-formulario:last-child {
+
+        margin-bottom: 0;
+
+    }
+
+    .painel-produtos {
+
+        padding: 22px 20px;
+
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .produtos-topo h1 {
+
+        font-size: 27px;
+
+    }
+
+    .painel-produtos {
+
+        padding: 20px 16px;
+
+    }
+
+    .bloco-valor {
+
+        padding: 16px;
+
+    }
+
+    .acoes-formulario {
+
+        justify-content: stretch;
+
+    }
+
+    .botao-principal {
+
+        width: 100%;
+
+    }
+
+}
+
+/* =========================================================
+   AJUSTE DE ROLAGEM DA PÁGINA DE PRODUTOS
+========================================================= */
+
+html,
+body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.painel-funcionario {
+    height: auto;
+    min-height: 100vh;
+}
+
+.estrutura-painel {
+    height: auto;
+    min-height: calc(100vh - 66px);
+    align-items: stretch;
+}
+
+.menu-lateral {
+    height: auto;
+    min-height: calc(100vh - 66px);
+}
+
+/* =========================================================
+   MENU DE ENCOMENDAS
+========================================================= */
+
+.menu-encomendas {
+    width: 100%;
+}
+
+
+/* Botão principal */
+
+.item-menu-encomendas {
+    width: 100%;
+
+    border: 1px solid transparent;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    text-align: left;
+
+    position: relative;
+}
+
+
+/* Seta */
+
+.seta-encomendas {
+    margin-left: auto;
+
+    font-size: 14px;
+
+    line-height: 1;
+
+    transition:
+        transform .2s ease;
+}
+
+
+/* Quando o menu estiver aberto */
+
+.item-menu-encomendas.aberto
+.seta-encomendas {
+
+    transform: rotate(180deg);
+
+}
+
+
+/* Submenu */
+
+.submenu-encomendas {
+
+    display: none;
+
+    flex-direction: column;
+
+    margin:
+        2px 0 6px 34px;
+
+    padding-left: 10px;
+
+    border-left:
+        1px solid var(--borda);
+
+}
+
+
+/* Submenu aberto */
+
+.submenu-encomendas.aberto {
+
+    display: flex;
+
+}
+
+
+/* Links do submenu */
+
+.item-submenu {
+
+    display: flex;
+
+    align-items: center;
+
+    min-height: 38px;
+
+    padding:
+        7px 10px;
+
+    color: var(--marrom-claro);
+
+    font-size: 12px;
+
+    text-decoration: none;
+
+    border-radius: 4px;
+
+    transition:
+        background .2s ease,
+        color .2s ease;
+}
+
+
+/* Hover */
+
+.item-submenu:hover {
+
+    background:
+        rgba(104, 29, 20, .08);
+
+    color: var(--vinho);
+
+}
+
+
+/* Página atual */
+
+.item-submenu.ativo {
+
+    background:
+        rgba(104, 29, 20, .10);
+
+    color: var(--vinho);
+
+    font-weight: 700;
+
+}

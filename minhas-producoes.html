@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Minhas Produções | Fazenda Delírio Tropical</title>
+
+    <!-- CSS principal do painel -->
+    <link rel="stylesheet" href="css/funcionario.css">
+
+    <!-- CSS específico desta página -->
+    <link rel="stylesheet" href="css/minhas-producoes.css">
+</head>
+
+<body>
+
+    <div class="painel-funcionario">
+
+        <!-- =========================
+             TOPO
+        ========================== -->
+        <header class="topo-funcionario">
+
+            <div class="nome-fazenda">
+                Fazenda Delírio Tropical
+            </div>
+
+            <div class="usuario-logado">
+                Olá, <strong id="nome-funcionario">Funcionário</strong>
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+             ESTRUTURA PRINCIPAL
+        ========================== -->
+        <div class="estrutura-painel">
+
+
+            <!-- =====================================
+                 MENU LATERAL
+            ====================================== -->
+
+            <aside class="menu-lateral">
+
+                <nav>
+
+                    <!-- INÍCIO -->
+
+                    <a
+                        href="funcionario.html"
+                        class="item-menu"
+                    >
+
+                        <span class="icone-menu">
+                            🏠
+                        </span>
+
+                        <span>
+                            Início
+                        </span>
+
+                    </a>
+
+
+                    <!-- REGISTRAR PRODUÇÃO -->
+
+                    <a
+                        href="registrar-producao.html"
+                        class="item-menu"
+                    >
+
+                        <span class="icone-menu">
+                            🌱
+                        </span>
+
+                        <span>
+                            Registrar Produção
+                        </span>
+
+                    </a>
+
+
+                    <!-- MINHAS PRODUÇÕES -->
+
+                    <a
+                        href="minhas-producoes.html"
+                        class="item-menu ativo"
+                    >
+
+                        <span class="icone-menu">
+                            📋
+                        </span>
+
+                        <span>
+                            Minhas Produções
+                        </span>
+
+                    </a>
+
+
+                    <!-- MEUS PAGAMENTOS -->
+
+                    <a
+                        href="pagamentos.html"
+                        class="item-menu"
+                    >
+
+                        <span class="icone-menu">
+                            💰
+                        </span>
+
+                        <span>
+                            Meus Pagamentos
+                        </span>
+
+                    </a>
+
+
+                    <!-- SAIR -->
+
+                    <a
+                        href="login.html"
+                        class="item-menu item-sair"
+                    >
+
+                        <span class="icone-menu">
+
+                            <img
+                                src="assets/icones/sair.svg"
+                                alt=""
+                            >
+
+                        </span>
+
+                        <span>
+                            Sair
+                        </span>
+
+                    </a>
+
+                </nav>
+
+            </aside>
+
+
+            <!-- =========================
+                 CONTEÚDO
+            ========================== -->
+
+            <main class="conteudo-funcionario">
+
+
+                <!-- Cabeçalho da página -->
+
+                <section class="minhas-producoes-topo">
+
+                    <h1>Minha produção</h1>
+
+                    <p>
+                        Registre e acompanhe tudo o que você produziu para a fazenda.
+                    </p>
+
+                    <a
+                        href="registrar-producao.html"
+                        class="botao-registrar-producao"
+                    >
+                        + Registrar produção
+                    </a>
+
+                </section>
+
+
+                <!-- =========================
+                     HISTÓRICO
+                ========================== -->
+
+                <section class="historico-minhas-producoes">
+
+                    <div class="titulo-historico">
+
+                        <h2>Histórico de produção</h2>
+
+                        <span>
+                            Registros permanentes
+                        </span>
+
+                    </div>
+
+
+                    <!-- Tabela -->
+
+                    <div class="tabela-minhas-producoes">
+
+                        <!-- Cabeçalho -->
+
+                        <div class="linha-minha-producao cabecalho-minha-producao">
+
+                            <div>Data</div>
+
+                            <div>Produto</div>
+
+                            <div>Quantidade</div>
+
+                            <div>Comprovante</div>
+
+                        </div>
+
+
+                        <!-- Produções serão inseridas aqui -->
+
+                        <div id="lista-producoes"></div>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         VISUALIZADOR DE COMPROVANTE
+    ========================== -->
+
+    <div
+        id="visualizador-comprovante"
+        class="visualizador-comprovante"
+    >
+
+        <button
+            type="button"
+            class="fechar-comprovante"
+            id="fechar-comprovante"
+        >
+            ×
+        </button>
+
+        <img
+            id="imagem-comprovante-ampliada"
+            src=""
+            alt="Comprovante da produção"
+        >
+
+    </div>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+        /* ==========================================
+           FUNCIONÁRIO LOGADO
+        ========================================== */
+
+        const funcionarioLogado =
+            JSON.parse(
+                localStorage.getItem("funcionarioLogado")
+            );
+
+
+        const nomeFuncionario =
+            funcionarioLogado &&
+            funcionarioLogado.nome
+                ? funcionarioLogado.nome
+                : "Funcionário";
+
+
+        document.getElementById("nome-funcionario").textContent =
+            nomeFuncionario;
+
+
+        /* ==========================================
+           ID DO FUNCIONÁRIO
+        ========================================== */
+
+        let idFuncionario = null;
+
+
+        if (
+            funcionarioLogado &&
+            funcionarioLogado.id !== undefined
+        ) {
+
+            idFuncionario =
+                Number(funcionarioLogado.id);
+
+        }
+
+
+        /* ==========================================
+           PRODUÇÕES
+        ========================================== */
+
+        const producoes =
+            JSON.parse(
+                localStorage.getItem("producoes") || "[]"
+            );
+
+
+        /* ==========================================
+           VERIFICA SE A PRODUÇÃO PERTENCE AO
+           FUNCIONÁRIO LOGADO
+        ========================================== */
+
+        function ehProducaoDoFuncionario(producao) {
+
+            /*
+             * Primeiro tentamos pelo ID.
+             */
+
+            if (
+                idFuncionario !== null &&
+                producao.funcionarioId !== undefined
+            ) {
+
+                return (
+                    Number(producao.funcionarioId) ===
+                    idFuncionario
+                );
+
+            }
+
+
+            /*
+             * Caso não exista ID, usamos o nome.
+             */
+
+            if (producao.funcionarioNome) {
+
+                return (
+                    producao.funcionarioNome
+                        .toLowerCase() ===
+                    nomeFuncionario.toLowerCase()
+                );
+
+            }
+
+
+            return false;
+
+        }
+
+
+        /* ==========================================
+           FILTRAR PRODUÇÕES
+        ========================================== */
+
+        const producoesFuncionario =
+            producoes.filter(
+                ehProducaoDoFuncionario
+            );
+
+
+        /* ==========================================
+           ORDENAR PRODUÇÕES
+
+           As mais recentes ficam primeiro.
+
+           Se não houver uma data válida,
+           mantemos a ordem original.
+        ========================================== */
+
+        function converterData(data) {
+
+            if (!data) {
+                return 0;
+            }
+
+
+            /*
+             * Formato esperado:
+             * dd/mm/yyyy
+             */
+
+            const partes =
+                String(data).split("/");
+
+
+            if (partes.length === 3) {
+
+                const dia = Number(partes[0]);
+                const mes = Number(partes[1]) - 1;
+                const ano = Number(partes[2]);
+
+                return new Date(
+                    ano,
+                    mes,
+                    dia
+                ).getTime();
+
+            }
+
+
+            /*
+             * Caso a data já esteja em outro formato.
+             */
+
+            const dataConvertida =
+                new Date(data).getTime();
+
+
+            return isNaN(dataConvertida)
+                ? 0
+                : dataConvertida;
+
+        }
+
+
+        const producoesOrdenadas =
+            [...producoesFuncionario]
+                .sort(
+                    (a, b) =>
+                        converterData(b.data) -
+                        converterData(a.data)
+                );
+
+
+        /* ==========================================
+           LISTA
+        ========================================== */
+
+        const listaProducoes =
+            document.getElementById(
+                "lista-producoes"
+            );
+
+
+        /* ==========================================
+           FORMATAR QUANTIDADE
+        ========================================== */
+
+        function formatarQuantidade(quantidade) {
+
+            const numero =
+                Number(quantidade);
+
+
+            if (isNaN(numero)) {
+                return quantidade || "0";
+            }
+
+
+            return numero.toLocaleString("pt-BR");
+
+        }
+
+
+        /* ==========================================
+           ESCAPAR TEXTO
+
+           Evita que nomes inseridos no sistema
+           sejam interpretados como HTML.
+        ========================================== */
+
+        function escaparHTML(texto) {
+
+            return String(texto ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+
+        }
+
+
+        /* ==========================================
+           MOSTRAR PRODUÇÕES
+        ========================================== */
+
+        function mostrarProducoes() {
+
+            listaProducoes.innerHTML = "";
+
+
+            /*
+             * Nenhuma produção encontrada.
+             */
+
+            if (producoesOrdenadas.length === 0) {
+
+                listaProducoes.innerHTML = `
+                    <div class="sem-producoes">
+                        Você ainda não possui nenhuma produção registrada.
+                    </div>
+                `;
+
+                return;
+
+            }
+
+
+            /*
+             * Criar cada registro.
+             */
+
+            producoesOrdenadas.forEach(
+                function(producao) {
+
+                    const linha =
+                        document.createElement("div");
+
+
+                    linha.className =
+                        "linha-minha-producao";
+
+
+                    /* =========================
+                       DATA
+                    ========================== */
+
+                    const data =
+                        producao.data || "—";
+
+
+                    /* =========================
+                       PRODUTO
+                    ========================== */
+
+                    /*
+                     * Primeiro usamos o nome do produto.
+                     * Isso evita mostrar o ID/código numérico.
+                     */
+
+                    const produto =
+                        producao.nomeProduto ||
+                        producao.produto ||
+                        "Produto";
+
+
+                    /* =========================
+                       QUANTIDADE
+                    ========================== */
+
+                    const quantidade =
+                        formatarQuantidade(
+                            producao.quantidade
+                        );
+
+
+                    /* =========================
+                       COMPROVANTE
+                    ========================== */
+
+                    let comprovanteHTML =
+                        `<span class="nome-comprovante">—</span>`;
+
+
+                    /*
+                     * Caso a produção tenha
+                     * imagem de comprovante.
+                     */
+
+                    if (producao.imagemComprovante) {
+
+                        comprovanteHTML = `
+
+                            <img
+                                src="${producao.imagemComprovante}"
+                                alt="Comprovante"
+                                class="miniatura-comprovante"
+                                onclick="abrirComprovante(this.src)"
+                            >
+
+                        `;
+
+                    }
+
+
+                    /*
+                     * Caso tenha apenas o nome
+                     * do arquivo.
+                     */
+
+                    else if (producao.comprovante) {
+
+                        comprovanteHTML = `
+
+                            <span class="nome-comprovante">
+                                ${escaparHTML(
+                                    producao.comprovante
+                                )}
+                            </span>
+
+                        `;
+
+                    }
+
+
+                    /* =========================
+                       MONTAR LINHA
+                    ========================== */
+
+                    linha.innerHTML = `
+
+                        <div>
+                            ${escaparHTML(data)}
+                        </div>
+
+                        <div>
+                            ${escaparHTML(produto)}
+                        </div>
+
+                        <div>
+                            ${escaparHTML(quantidade)}
+                        </div>
+
+                        <div>
+                            ${comprovanteHTML}
+                        </div>
+
+                    `;
+
+
+                    listaProducoes.appendChild(
+                        linha
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* ==========================================
+           ABRIR COMPROVANTE
+        ========================================== */
+
+        function abrirComprovante(src) {
+
+            const visualizador =
+                document.getElementById(
+                    "visualizador-comprovante"
+                );
+
+
+            const imagem =
+                document.getElementById(
+                    "imagem-comprovante-ampliada"
+                );
+
+
+            imagem.src = src;
+
+            visualizador.style.display = "flex";
+
+        }
+
+
+        /* ==========================================
+           FECHAR COMPROVANTE
+        ========================================== */
+
+        function fecharComprovante() {
+
+            const visualizador =
+                document.getElementById(
+                    "visualizador-comprovante"
+                );
+
+
+            const imagem =
+                document.getElementById(
+                    "imagem-comprovante-ampliada"
+                );
+
+
+            visualizador.style.display = "none";
+
+            imagem.src = "";
+
+        }
+
+
+        document
+            .getElementById("fechar-comprovante")
+            .addEventListener(
+                "click",
+                fecharComprovante
+            );
+
+
+        /*
+         * Fechar clicando fora da imagem.
+         */
+
+        document
+            .getElementById("visualizador-comprovante")
+            .addEventListener(
+                "click",
+                function(event) {
+
+                    if (
+                        event.target === this
+                    ) {
+
+                        fecharComprovante();
+
+                    }
+
+                }
+            );
+
+
+        /*
+         * Fechar com ESC.
+         */
+
+        document.addEventListener(
+            "keydown",
+            function(event) {
+
+                if (event.key === "Escape") {
+
+                    fecharComprovante();
+
+                }
+
+            }
+        );
+
+
+        /* ==========================================
+           INICIAR
+        ========================================== */
+
+        mostrarProducoes();
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,754 @@
+/* =====================================================
+   FUNCIONÁRIOS — ADMIN
+===================================================== */
+
+
+/* =====================================================
+   PERMITIR ROLAGEM
+===================================================== */
+
+html,
+body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+
+/* =====================================================
+   CONTEÚDO
+===================================================== */
+
+.admin-conteudo {
+    min-height: calc(100vh - 66px);
+    box-sizing: border-box;
+}
+
+
+/* =====================================================
+   CADASTRO
+===================================================== */
+
+.cadastro-funcionario {
+    margin-top: 24px;
+}
+
+
+.form-funcionario {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 18px 20px;
+
+    margin-top: 22px;
+}
+
+
+.campo-funcionario {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+
+.campo-funcionario label {
+    color: var(--marrom);
+
+    font-family: Georgia, serif;
+
+    font-size: 12px;
+
+    font-weight: bold;
+}
+
+
+.campo-funcionario input {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 11px 13px;
+
+    background: rgba(255, 250, 240, .88);
+
+    border: 1px solid var(--borda);
+
+    border-radius: 4px;
+
+    color: var(--marrom);
+
+    font-family: Georgia, serif;
+
+    font-size: 12px;
+
+    outline: none;
+
+    transition: .2s ease;
+}
+
+
+.campo-funcionario input:focus {
+    border-color: var(--dourado);
+
+    box-shadow:
+        0 0 0 2px
+        rgba(184, 139, 64, .10);
+}
+
+
+.campo-funcionario small {
+    color: var(--marrom-claro);
+
+    font-size: 10px;
+
+    line-height: 1.4;
+}
+
+
+/* =====================================================
+   SENHA
+===================================================== */
+
+.campo-senha-wrapper {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+}
+
+
+.campo-senha-wrapper input {
+    padding-right: 42px;
+}
+
+
+.botao-mostrar-senha {
+    position: absolute;
+
+    right: 7px;
+
+    width: 30px;
+    height: 30px;
+
+    border: 0;
+
+    background: transparent;
+
+    color: var(--vinho);
+
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+
+.botao-mostrar-senha:hover {
+    color: var(--dourado);
+}
+
+
+/* =====================================================
+   BOTÃO CADASTRAR
+===================================================== */
+
+.acoes-cadastro {
+    grid-column: 1 / -1;
+
+    margin-top: 3px;
+}
+
+
+.botao-cadastrar-funcionario {
+    padding: 11px 20px;
+
+    background: var(--vinho);
+
+    border: 1px solid var(--vinho-escuro);
+
+    border-radius: 4px;
+
+    color: var(--creme);
+
+    font-family: Georgia, serif;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: .2s ease;
+}
+
+
+.botao-cadastrar-funcionario:hover {
+    background: var(--vinho-escuro);
+
+    transform: translateY(-1px);
+}
+
+
+/* =====================================================
+   MENSAGEM
+===================================================== */
+
+.mensagem-funcionario {
+    grid-column: 1 / -1;
+
+    min-height: 16px;
+
+    margin: 0;
+
+    font-size: 11px;
+}
+
+
+.mensagem-funcionario.sucesso {
+    color: #3f633d;
+}
+
+
+.mensagem-funcionario.erro {
+    color: var(--vinho);
+}
+
+
+/* =====================================================
+   LISTA
+===================================================== */
+
+.lista-funcionarios {
+    margin-top: 28px;
+}
+
+
+/* =====================================================
+   RESUMO
+===================================================== */
+
+.resumo-funcionarios {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 12px;
+
+    margin: 20px 0;
+}
+
+
+.resumo-funcionario-card {
+    padding: 14px;
+
+    background: rgba(255, 250, 240, .72);
+
+    border: 1px solid var(--borda);
+
+    border-radius: 5px;
+
+    text-align: center;
+}
+
+
+.resumo-funcionario-card span {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--marrom-claro);
+
+    font-size: 10px;
+}
+
+
+.resumo-funcionario-card strong {
+    color: var(--vinho);
+
+    font-family: Georgia, serif;
+
+    font-size: 20px;
+}
+
+
+/* =====================================================
+   CARD DO FUNCIONÁRIO
+===================================================== */
+
+.card-funcionario {
+    display: grid;
+
+    grid-template-columns:
+        minmax(210px, 1.4fr)
+        minmax(120px, .8fr)
+        auto
+        auto;
+
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 15px 17px;
+
+    margin-bottom: 9px;
+
+    background: rgba(255, 250, 240, .82);
+
+    border: 1px solid var(--borda);
+
+    border-radius: 5px;
+
+    box-sizing: border-box;
+
+    transition: .2s ease;
+}
+
+
+.card-funcionario:hover {
+    border-color: var(--dourado);
+}
+
+
+.card-funcionario.funcionario-inativo {
+    opacity: .62;
+
+    background: rgba(239, 222, 185, .45);
+}
+
+
+/* =====================================================
+   IDENTIDADE
+===================================================== */
+
+.identidade-funcionario {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+
+.avatar-funcionario-admin {
+    width: 40px;
+    height: 40px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: var(--papel);
+
+    border: 1px solid var(--borda);
+
+    border-radius: 50%;
+
+    color: var(--vinho);
+
+    font-size: 17px;
+}
+
+
+.dados-funcionario strong {
+    display: block;
+
+    color: var(--marrom);
+
+    font-family: Georgia, serif;
+
+    font-size: 13px;
+}
+
+
+.dados-funcionario span {
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--marrom-claro);
+
+    font-size: 10px;
+}
+
+
+/* =====================================================
+   ACESSO
+===================================================== */
+
+.acesso-funcionario {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+
+.rotulo-funcionario {
+    color: var(--marrom-claro);
+
+    font-size: 8px;
+
+    letter-spacing: 1px;
+}
+
+
+.acesso-funcionario strong {
+    color: var(--marrom);
+
+    font-size: 11px;
+
+    font-weight: normal;
+}
+
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+.status-funcionario {
+    min-width: 75px;
+
+    text-align: center;
+}
+
+
+.status-ativo,
+.status-inativo {
+    display: inline-block;
+
+    padding: 6px 8px;
+
+    border: 1px solid;
+
+    border-radius: 4px;
+
+    font-size: 8px;
+
+    font-weight: bold;
+
+    letter-spacing: .5px;
+}
+
+
+.status-ativo {
+    color: #3e603d;
+
+    background: rgba(92, 125, 91, .12);
+
+    border-color: #789477;
+}
+
+
+.status-inativo {
+    color: var(--vinho);
+
+    background: rgba(104, 29, 20, .08);
+
+    border-color: rgba(104, 29, 20, .35);
+}
+
+
+/* =====================================================
+   BOTÃO STATUS
+===================================================== */
+
+.acao-funcionario {
+    min-width: 150px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 7px;
+}
+
+
+.botao-status-funcionario {
+    padding: 7px 10px;
+
+    border: 1px solid;
+
+    border-radius: 4px;
+
+    font-family: Georgia, serif;
+
+    font-size: 9px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: .2s ease;
+}
+
+
+.botao-desativar {
+    color: var(--vinho);
+
+    background: rgba(104, 29, 20, .06);
+
+    border-color: rgba(104, 29, 20, .35);
+}
+
+
+.botao-desativar:hover {
+    background: rgba(104, 29, 20, .12);
+}
+
+
+.botao-ativar {
+    color: #3e603d;
+
+    background: rgba(92, 125, 91, .08);
+
+    border-color: #789477;
+}
+
+
+.botao-ativar:hover {
+    background: rgba(92, 125, 91, .16);
+}
+
+
+.admin-protegido {
+    color: var(--dourado);
+
+    background: rgba(184, 139, 64, .08);
+
+    border-color: var(--borda);
+
+    cursor: default;
+}
+
+
+/* =====================================================
+   VAZIO
+===================================================== */
+
+.funcionarios-vazio {
+    padding: 38px 20px;
+
+    background: rgba(255, 250, 240, .55);
+
+    border: 1px dashed var(--borda);
+
+    border-radius: 5px;
+
+    text-align: center;
+}
+
+
+.icone-vazio-funcionarios {
+    margin-bottom: 8px;
+
+    color: var(--dourado);
+
+    font-size: 26px;
+}
+
+
+.funcionarios-vazio strong {
+    display: block;
+
+    color: var(--marrom);
+
+    font-family: Georgia, serif;
+
+    font-size: 15px;
+}
+
+
+.funcionarios-vazio p {
+    margin: 5px 0 0;
+
+    color: var(--marrom-claro);
+
+    font-size: 11px;
+}
+
+
+/* =====================================================
+   RESPONSIVO
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .card-funcionario {
+        grid-template-columns:
+            1fr 1fr;
+    }
+
+    .acao-funcionario {
+        text-align: left;
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .form-funcionario {
+        grid-template-columns: 1fr;
+    }
+
+    .acoes-cadastro,
+    .mensagem-funcionario {
+        grid-column: auto;
+    }
+
+
+    .resumo-funcionarios {
+        grid-template-columns: 1fr;
+    }
+
+
+    .card-funcionario {
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+    }
+
+
+    .status-funcionario,
+    .acao-funcionario {
+        text-align: left;
+    }
+
+}
+
+/* =====================================================
+   BOTÃO EDITAR FUNCIONÁRIO
+===================================================== */
+
+.acao-funcionario {
+    min-width: 150px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 7px;
+}
+
+
+.botao-editar-funcionario {
+    padding: 7px 10px;
+
+    background: rgba(184, 139, 64, .08);
+
+    border: 1px solid var(--borda);
+
+    border-radius: 4px;
+
+    color: var(--marrom);
+
+    font-family: Georgia, serif;
+
+    font-size: 9px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: .2s ease;
+}
+
+
+.botao-editar-funcionario:hover {
+    background: rgba(184, 139, 64, .16);
+
+    border-color: var(--dourado);
+
+    color: var(--vinho);
+
+    transform: translateY(-1px);
+}
+
+
+/* =====================================================
+   BOTÃO CANCELAR EDIÇÃO
+===================================================== */
+
+.botao-cancelar-edicao {
+    padding: 11px 16px;
+
+    background: transparent;
+
+    border: 1px solid var(--borda);
+
+    border-radius: 4px;
+
+    color: var(--marrom-claro);
+
+    font-family: Georgia, serif;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: .2s ease;
+}
+
+
+.botao-cancelar-edicao:hover {
+    background: rgba(104, 29, 20, .06);
+
+    border-color: rgba(104, 29, 20, .35);
+
+    color: var(--vinho);
+}
+
+
+/* =====================================================
+   BOTÕES DO FORMULÁRIO
+===================================================== */
+
+.acoes-cadastro {
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+}
+
+
+/* =====================================================
+   RESPONSIVO DOS BOTÕES
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .acao-funcionario {
+        justify-content: flex-start;
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .acao-funcionario {
+        min-width: 0;
+
+        justify-content: flex-start;
+
+        flex-wrap: wrap;
+    }
+
+}

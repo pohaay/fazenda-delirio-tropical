@@ -1,0 +1,1741 @@
+/* =========================================================
+   PRODUÇÕES — FAZENDA DELÍRIO TROPICAL
+========================================================= */
+
+
+/* =========================================================
+   CONTEÚDO PRINCIPAL
+========================================================= */
+
+.conteudo-producoes {
+
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 42px 36px 70px;
+
+    color: var(--marrom);
+
+}
+
+
+/* =========================================================
+   CABEÇALHO
+========================================================= */
+
+.cabecalho-pagina {
+
+    margin-bottom: 28px;
+
+}
+
+
+.cabecalho-pagina h1 {
+
+    margin: 4px 0 5px;
+
+    color: var(--verde);
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 34px;
+
+    font-weight: 700;
+
+}
+
+
+.cabecalho-pagina p {
+
+    margin: 0;
+
+    color: var(--marrom-claro);
+
+    font-size: 14px;
+
+}
+
+
+/* =========================================================
+   MARCADOR DE SEÇÃO
+========================================================= */
+
+.marcador-secao {
+
+    display: inline-block;
+
+    color: var(--vinho);
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.8px;
+
+}
+
+
+/* =========================================================
+   RESUMO
+========================================================= */
+
+.resumo-producoes {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 14px;
+
+    margin-bottom: 26px;
+
+}
+
+
+.card-resumo {
+
+    min-height: 108px;
+
+    padding: 19px 20px;
+
+    background:
+        rgba(255, 250, 240, .92);
+
+    border: 1px solid var(--borda);
+
+    border-top: 2px solid var(--dourado);
+
+    box-shadow:
+        0 3px 10px rgba(70, 45, 20, .06);
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+}
+
+
+.titulo-resumo {
+
+    color: var(--marrom-claro);
+
+    font-size: 11px;
+
+    text-transform: uppercase;
+
+    letter-spacing: .7px;
+
+}
+
+
+.card-resumo strong {
+
+    margin: 5px 0 2px;
+
+    color: var(--verde);
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 25px;
+
+}
+
+
+.card-resumo small {
+
+    color: var(--marrom-claro);
+
+    font-size: 11px;
+
+}
+
+
+/* =========================================================
+   PAINEL DE FILTROS
+========================================================= */
+
+.painel-filtros {
+
+    margin-bottom: 28px;
+
+    padding: 24px;
+
+    background:
+        rgba(255, 250, 240, .88);
+
+    border: 1px solid var(--borda);
+
+    border-top: 2px solid var(--dourado);
+
+}
+
+
+.titulo-painel {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding-bottom: 16px;
+
+    margin-bottom: 18px;
+
+    border-bottom: 1px solid var(--borda);
+
+}
+
+
+.titulo-painel h2 {
+
+    margin: 3px 0 0;
+
+    color: var(--verde);
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 22px;
+
+}
+
+
+.filtros-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 15px;
+
+}
+
+
+.campo-filtro {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+
+}
+
+
+.campo-filtro label {
+
+    color: var(--marrom);
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: .5px;
+
+}
+
+
+.campo-filtro select,
+.campo-filtro input {
+
+    width: 100%;
+
+    height: 40px;
+
+    padding: 0 12px;
+
+    box-sizing: border-box;
+
+    background: #fffdf7;
+
+    border: 1px solid var(--borda);
+
+    border-radius: 3px;
+
+    color: var(--marrom);
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    outline: none;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+
+}
+
+
+.campo-filtro select:focus,
+.campo-filtro input:focus {
+
+    border-color: var(--dourado);
+
+    box-shadow:
+        0 0 0 2px rgba(184, 139, 64, .12);
+
+}
+
+
+.acoes-filtros {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-top: 18px;
+
+}
+
+
+.botao-secundario {
+
+    min-height: 36px;
+
+    padding: 8px 16px;
+
+    background: transparent;
+
+    border: 1px solid var(--borda);
+
+    border-radius: 3px;
+
+    color: var(--vinho);
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        border-color .2s ease;
+
+}
+
+
+.botao-secundario:hover {
+
+    background:
+        rgba(104, 29, 20, .07);
+
+    border-color:
+        var(--vinho);
+
+}
+
+
+#resultado-filtros {
+
+    color: var(--marrom-claro);
+
+    font-size: 12px;
+
+}
+
+
+/* =========================================================
+   LISTA
+========================================================= */
+
+.painel-lista-producoes {
+
+    padding: 24px;
+
+    background:
+        rgba(255, 250, 240, .88);
+
+    border: 1px solid var(--borda);
+
+    border-top: 2px solid var(--dourado);
+
+}
+
+
+.titulo-lista {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding-bottom: 16px;
+
+    margin-bottom: 18px;
+
+    border-bottom: 1px solid var(--borda);
+
+}
+
+
+.titulo-lista h2 {
+
+    margin: 3px 0 0;
+
+    color: var(--verde);
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 22px;
+
+}
+
+
+.contador-producoes {
+
+    padding: 6px 12px;
+
+    background:
+        rgba(184, 139, 64, .10);
+
+    border: 1px solid var(--borda);
+
+    border-radius: 20px;
+
+    color: var(--marrom);
+
+    font-size: 11px;
+
+    white-space: nowrap;
+
+}
+
+
+/* =========================================================
+   CARD DE PRODUÇÃO
+========================================================= */
+
+.lista-producoes {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 13px;
+
+}
+
+
+.card-producao {
+
+    overflow: hidden;
+
+    background:
+        #fffdf7;
+
+    border: 1px solid var(--borda);
+
+    box-shadow:
+        0 2px 8px rgba(70, 45, 20, .05);
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+
+}
+
+
+.card-producao:hover {
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 5px 15px rgba(70, 45, 20, .09);
+
+}
+
+
+/* =========================================================
+   TOPO DO CARD
+========================================================= */
+
+.topo-card-producao {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 14px 17px;
+
+    background:
+        rgba(239, 222, 185, .30);
+
+    border-bottom: 1px solid var(--borda);
+
+}
+
+
+.identificacao-producao {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+}
+
+
+.identificacao-producao strong {
+
+    display: block;
+
+    color: var(--marrom);
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 15px;
+
+}
+
+
+.identificacao-producao span {
+
+    display: block;
+
+    margin-top: 3px;
+
+    color: var(--marrom-claro);
+
+    font-size: 10px;
+
+}
+
+
+.icone-funcionario {
+
+    width: 36px;
+
+    height: 36px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    background:
+        #f5e4b9;
+
+    border: 1px solid var(--borda);
+
+    border-radius: 50%;
+
+    color: var(--vinho);
+
+    font-size: 17px;
+
+}
+
+
+.selo-producao {
+
+    padding: 5px 9px;
+
+    background:
+        rgba(48, 69, 47, .08);
+
+    border: 1px solid rgba(48, 69, 47, .20);
+
+    color: var(--verde);
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: .7px;
+
+}
+
+
+/* =========================================================
+   CORPO DO CARD
+========================================================= */
+
+.corpo-card-producao {
+
+    padding: 18px;
+
+}
+
+
+.produto-producao {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr auto;
+
+    align-items: end;
+
+    gap: 15px;
+
+    padding-bottom: 16px;
+
+    border-bottom: 1px solid var(--borda);
+
+}
+
+
+.produto-producao .rotulo-card {
+
+    grid-column: 1 / -1;
+
+}
+
+
+.rotulo-card {
+
+    display: block;
+
+    color: var(--marrom-claro);
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+
+}
+
+
+.produto-producao h3 {
+
+    margin: 0;
+
+    color: var(--verde);
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 20px;
+
+}
+
+
+.quantidade-producao {
+
+    color: var(--vinho);
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 20px;
+
+    white-space: nowrap;
+
+}
+
+
+.quantidade-producao small {
+
+    color: var(--marrom-claro);
+
+    font-family: inherit;
+
+    font-size: 10px;
+
+    font-weight: normal;
+
+}
+
+
+/* =========================================================
+   DADOS FINANCEIROS
+========================================================= */
+
+.dados-financeiros {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 12px;
+
+    padding: 15px 0;
+
+}
+
+
+.dados-financeiros > div {
+
+    padding: 12px;
+
+    background:
+        rgba(239, 222, 185, .23);
+
+    border: 1px solid rgba(210, 189, 145, .65);
+
+}
+
+
+.dados-financeiros span {
+
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: var(--marrom-claro);
+
+    font-size: 10px;
+
+}
+
+
+.dados-financeiros strong {
+
+    color: var(--marrom);
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 16px;
+
+}
+
+
+.dados-financeiros .valor-funcionario {
+
+    background:
+        rgba(48, 69, 47, .055);
+
+    border-color:
+        rgba(48, 69, 47, .18);
+
+}
+
+
+.valor-funcionario strong {
+
+    color: var(--verde);
+
+}
+
+
+/* =========================================================
+   DISTRIBUIÇÃO
+========================================================= */
+
+.distribuicao {
+
+    margin-top: 3px;
+
+    padding: 14px;
+
+    background:
+        rgba(255, 250, 240, .65);
+
+    border: 1px dashed var(--borda);
+
+}
+
+
+.cabecalho-distribuicao {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 9px;
+
+}
+
+
+.cabecalho-distribuicao > span:last-child {
+
+    color: var(--marrom-claro);
+
+    font-size: 10px;
+
+}
+
+
+.lista-distribuicao {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+
+}
+
+
+.item-distribuicao {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 8px 9px;
+
+    background:
+        rgba(239, 222, 185, .24);
+
+    border: 1px solid rgba(210, 189, 145, .55);
+
+}
+
+
+.item-distribuicao div {
+
+    min-width: 0;
+
+}
+
+
+.item-distribuicao strong {
+
+    color: var(--marrom);
+
+    font-size: 11px;
+
+}
+
+
+.item-distribuicao span {
+
+    margin-left: 8px;
+
+    color: var(--marrom-claro);
+
+    font-size: 10px;
+
+}
+
+
+.item-distribuicao > strong:last-child {
+
+    color: var(--verde);
+
+    white-space: nowrap;
+
+}
+
+
+.item-distribuicao.nao-distribuida {
+
+    background:
+        rgba(184, 139, 64, .07);
+
+}
+
+
+.item-distribuicao.nao-distribuida > strong:last-child {
+
+    color: var(--vinho);
+
+}
+
+
+.sem-distribuicao {
+
+    padding: 12px 14px;
+
+}
+
+
+.sem-distribuicao p {
+
+    margin: 7px 0 0;
+
+    color: var(--marrom-claro);
+
+    font-size: 11px;
+
+}
+
+
+/* =========================================================
+   RODAPÉ DO CARD
+========================================================= */
+
+.rodape-card-producao {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 11px 17px;
+
+    background:
+        rgba(239, 222, 185, .20);
+
+    border-top: 1px solid var(--borda);
+
+}
+
+
+.informacoes-rodape span {
+
+    color: var(--marrom-claro);
+
+    font-size: 9px;
+
+}
+
+
+.informacoes-rodape strong {
+
+    color: var(--marrom);
+
+}
+
+
+.acoes-producao {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+}
+
+
+.botao-card {
+
+    min-height: 32px;
+
+    padding: 6px 12px;
+
+    background: transparent;
+
+    border: 1px solid var(--borda);
+
+    border-radius: 3px;
+
+    color: var(--vinho);
+
+    font-family: inherit;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        color .2s ease,
+        border-color .2s ease;
+
+}
+
+
+.botao-card:hover {
+
+    background:
+        var(--vinho);
+
+    border-color:
+        var(--vinho);
+
+    color:
+        #fffaf0;
+
+}
+
+
+.botao-card.botao-detalhes {
+
+    background:
+        rgba(48, 69, 47, .07);
+
+    color: var(--verde);
+
+}
+
+
+.botao-card.botao-detalhes:hover {
+
+    background:
+        var(--verde);
+
+    border-color:
+        var(--verde);
+
+    color:
+        #fffaf0;
+
+}
+
+
+/* =========================================================
+   ESTADO VAZIO
+========================================================= */
+
+.estado-vazio {
+
+    min-height: 240px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 30px;
+
+    border: 1px dashed var(--borda);
+
+    background:
+        rgba(239, 222, 185, .15);
+
+}
+
+
+.icone-vazio {
+
+    margin-bottom: 8px;
+
+    color: var(--dourado);
+
+    font-size: 25px;
+
+}
+
+
+.estado-vazio h3 {
+
+    margin: 0 0 5px;
+
+    color: var(--verde);
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 17px;
+
+}
+
+
+.estado-vazio p {
+
+    max-width: 430px;
+
+    margin: 0;
+
+    color: var(--marrom-claro);
+
+    font-size: 11px;
+
+}
+
+
+/* =========================================================
+   MODAIS
+========================================================= */
+
+.modal-overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 1000;
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 25px;
+
+    background:
+        rgba(45, 28, 18, .60);
+
+}
+
+
+.modal-overlay.aberto {
+
+    display: flex;
+
+}
+
+
+.modal-detalhes {
+
+    position: relative;
+
+    width: min(650px, 100%);
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding: 28px;
+
+    background:
+        #fffaf0;
+
+    border: 1px solid var(--borda);
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, .22);
+
+}
+
+
+.modal-comprovante {
+
+    position: relative;
+
+    width: min(850px, 100%);
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding: 28px;
+
+    background:
+        #fffaf0;
+
+    border: 1px solid var(--borda);
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, .22);
+
+}
+
+
+.fechar-modal {
+
+    position: absolute;
+
+    top: 12px;
+
+    right: 15px;
+
+    width: 32px;
+
+    height: 32px;
+
+    border: 1px solid var(--borda);
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    color: var(--vinho);
+
+    font-size: 20px;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+}
+
+
+.fechar-modal:hover {
+
+    background:
+        rgba(104, 29, 20, .08);
+
+}
+
+
+.modal-cabecalho {
+
+    padding-right: 40px;
+
+    padding-bottom: 18px;
+
+    border-bottom: 1px solid var(--borda);
+
+}
+
+
+.modal-cabecalho h2 {
+
+    margin: 5px 0;
+
+    color: var(--verde);
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 25px;
+
+}
+
+
+.modal-cabecalho p {
+
+    margin: 0;
+
+    color: var(--marrom-claro);
+
+    font-size: 11px;
+
+}
+
+
+.grid-detalhes {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 10px;
+
+    margin-top: 18px;
+
+}
+
+
+.detalhe-modal {
+
+    padding: 13px;
+
+    background:
+        rgba(239, 222, 185, .22);
+
+    border: 1px solid var(--borda);
+
+}
+
+
+.detalhe-modal span {
+
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: var(--marrom-claro);
+
+    font-size: 10px;
+
+}
+
+
+.detalhe-modal strong {
+
+    color: var(--marrom);
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 15px;
+
+}
+
+
+.detalhe-modal.destaque {
+
+    background:
+        rgba(48, 69, 47, .06);
+
+}
+
+
+.detalhe-modal.destaque strong {
+
+    color: var(--verde);
+
+}
+
+
+.secao-modal {
+
+    margin-top: 22px;
+
+}
+
+
+.secao-modal h3 {
+
+    margin: 0 0 10px;
+
+    color: var(--verde);
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 17px;
+
+}
+
+
+.lista-modal {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+}
+
+
+.linha-modal {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 10px 12px;
+
+    background:
+        rgba(239, 222, 185, .20);
+
+    border: 1px solid var(--borda);
+
+    color: var(--marrom);
+
+    font-size: 11px;
+
+}
+
+
+.linha-modal strong {
+
+    color: var(--verde);
+
+    white-space: nowrap;
+
+}
+
+
+/* =========================================================
+   COMPROVANTE
+========================================================= */
+
+.imagem-comprovante {
+
+    margin-top: 20px;
+
+    text-align: center;
+
+}
+
+
+.imagem-comprovante img {
+
+    display: block;
+
+    max-width: 100%;
+
+    max-height: 65vh;
+
+    margin: 0 auto;
+
+    border: 1px solid var(--borda);
+
+    box-shadow:
+        0 5px 18px rgba(50, 30, 15, .12);
+
+}
+
+
+/* =========================================================
+   RESPONSIVO
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .resumo-producoes {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+
+    .filtros-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+@media (max-width: 800px) {
+
+    .conteudo-producoes {
+
+        padding: 30px 20px 50px;
+
+    }
+
+
+    .dados-financeiros {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .resumo-producoes {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .filtros-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .acoes-filtros {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+    }
+
+
+    .titulo-lista {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+    }
+
+
+    .topo-card-producao {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+    }
+
+
+    .selo-producao {
+
+        align-self: flex-start;
+
+    }
+
+
+    .produto-producao {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .quantidade-producao {
+
+        justify-self: start;
+
+    }
+
+
+    .rodape-card-producao {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+    }
+
+
+    .acoes-producao {
+
+        width: 100%;
+
+    }
+
+
+    .botao-card {
+
+        flex: 1;
+
+    }
+
+
+    .grid-detalhes {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+}
+
+/* =========================================
+   TOPO DO PAINEL
+========================================= */
+
+.topo-painel {
+    width: 100%;
+    height: 66px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 24px;
+
+    background: var(--vinho);
+
+    color: #fffaf0;
+
+    border-bottom: 1px solid rgba(184, 139, 64, 0.45);
+
+    box-sizing: border-box;
+
+    position: relative;
+    z-index: 10;
+}
+
+.logo-painel {
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    color: #fffaf0;
+
+    letter-spacing: 0.2px;
+}
+
+.usuario-painel {
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 13px;
+
+    color: #fffaf0;
+
+    white-space: nowrap;
+}
+
+.usuario-painel strong {
+    font-weight: 700;
+    color: #fffaf0;
+}
+
+/* =====================================================
+   PAGINAÇÃO
+===================================================== */
+
+.rodape-paginacao {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 18px;
+
+    margin-top: 22px;
+    padding: 14px 4px 4px;
+
+    border-top: 1px solid var(--borda);
+}
+
+
+/* =====================================================
+   INFORMAÇÃO
+===================================================== */
+
+.informacao-paginacao {
+    color: var(--marrom-claro);
+
+    font-size: 10px;
+
+    white-space: nowrap;
+}
+
+
+/* =====================================================
+   CONTROLES
+===================================================== */
+
+.controles-paginacao {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+}
+
+
+.botao-paginacao,
+.botao-numero-pagina {
+    min-width: 30px;
+    height: 30px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 8px;
+
+    background: rgba(255, 250, 240, .75);
+
+    border: 1px solid var(--borda);
+
+    border-radius: 4px;
+
+    color: var(--marrom);
+
+    font-family: Georgia, serif;
+
+    font-size: 10px;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        color .2s ease,
+        border-color .2s ease;
+}
+
+
+.botao-paginacao:hover:not(:disabled),
+.botao-numero-pagina:hover {
+    background: rgba(104, 29, 20, .08);
+
+    border-color: var(--dourado);
+
+    color: var(--vinho);
+}
+
+
+.botao-paginacao:disabled {
+    opacity: .35;
+
+    cursor: default;
+}
+
+
+.botao-numero-pagina.pagina-ativa {
+    background: var(--vinho);
+
+    border-color: var(--vinho-escuro);
+
+    color: var(--creme);
+
+    font-weight: bold;
+}
+
+
+.reticencias-paginacao {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 18px;
+
+    color: var(--marrom-claro);
+
+    font-size: 11px;
+}
+
+
+/* =====================================================
+   TEXTO DA PÁGINA
+===================================================== */
+
+.pagina-atual-texto {
+    color: var(--marrom-claro);
+
+    font-size: 10px;
+
+    white-space: nowrap;
+}
+
+
+/* =====================================================
+   RESPONSIVO
+===================================================== */
+
+@media (max-width: 800px) {
+
+    .rodape-paginacao {
+        flex-direction: column;
+
+        align-items: center;
+
+        gap: 10px;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .botao-paginacao span {
+        display: none;
+    }
+
+    .controles-paginacao {
+        gap: 3px;
+    }
+
+    .botao-numero-pagina,
+    .botao-paginacao {
+        min-width: 28px;
+        height: 28px;
+
+        padding: 0 6px;
+    }
+
+}

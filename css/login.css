@@ -1,0 +1,1111 @@
+/* ==================================================
+   FAZENDA DELÍRIO TROPICAL
+   PÁGINA — LOGIN
+================================================== */
+
+
+/* ==================================================
+   CORES
+================================================== */
+
+:root {
+
+    --vinho: #681d14;
+    --vinho-escuro: #4d130d;
+
+    --dourado: #b88b40;
+    --dourado-claro: #d7b76c;
+
+    --papel: #f5e4b9;
+    --papel-claro: #f8edcf;
+
+    --marrom: #3b2117;
+}
+
+
+/* ==================================================
+   RESET
+================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+
+body {
+
+    min-height: 100vh;
+
+    overflow-x: hidden;
+
+    background: #f1dfb5;
+
+    color: var(--marrom);
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+}
+
+
+/* ==================================================
+   PÁGINA
+================================================== */
+
+.pagina-login {
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 100vh;
+
+    overflow: hidden;
+
+    background:
+
+        radial-gradient(
+            ellipse at center,
+            #f9e9bf 0%,
+            #efd9a7 70%,
+            #dfc38e 100%
+        );
+}
+
+
+/* ==================================================
+   TEXTURA DO PAPEL
+================================================== */
+
+.pagina-login::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+        url("../assets/papel-fundo.png");
+
+    background-size:
+        100% 100%;
+
+    background-repeat:
+        no-repeat;
+
+    background-position:
+        center;
+
+    opacity:
+        0.45;
+
+    pointer-events:
+        none;
+}
+
+
+/* ==================================================
+   ORNAMENTOS SUPERIORES
+================================================== */
+
+.ornamento-login-esquerdo,
+.ornamento-login-direito {
+
+    position: absolute;
+
+    top: -6px;
+
+    width:
+        clamp(
+            150px,
+            17vw,
+            300px
+        );
+
+    height: auto;
+
+    z-index: 60;
+
+    pointer-events: none;
+}
+
+
+.ornamento-login-esquerdo {
+
+    left: -8px;
+
+}
+
+
+.ornamento-login-direito {
+
+    right: -8px;
+
+}
+
+
+/* ==================================================
+   CABEÇALHO
+================================================== */
+
+.cabecalho-login {
+
+    position: relative;
+
+    z-index: 20;
+
+    width: 100%;
+
+    height:
+        clamp(
+            62px,
+            7vh,
+            82px
+        );
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            to bottom,
+            var(--vinho),
+            var(--vinho-escuro)
+        );
+
+    border-bottom:
+        2px solid
+        var(--dourado);
+}
+
+
+/* ==================================================
+   MENU
+================================================== */
+
+.menu-login {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap:
+        clamp(
+            20px,
+            3vw,
+            55px
+        );
+
+    height: 100%;
+}
+
+
+.menu-login a {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding:
+        10px 22px;
+
+    color:
+        #f7e7bf;
+
+    font-size:
+        clamp(
+            14px,
+            1.2vw,
+            21px
+        );
+
+    font-weight:
+        bold;
+
+    letter-spacing:
+        0.02em;
+
+    white-space:
+        nowrap;
+
+    text-decoration:
+        none;
+
+    z-index:
+        2;
+}
+
+
+/* ==================================================
+   ORNAMENTO DO MENU
+================================================== */
+
+.menu-login a::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width:
+        calc(100% + 26px);
+
+    height:
+        calc(100% + 18px);
+
+    transform:
+        translate(
+            -50%,
+            -50%
+        );
+
+    background-image:
+        url("../assets/ornamento-menu.png");
+
+    background-repeat:
+        no-repeat;
+
+    background-position:
+        center;
+
+    background-size:
+        100% 100%;
+
+    opacity: 0;
+
+    pointer-events:
+        none;
+
+    z-index:
+        -1;
+
+    transition:
+        opacity 0.18s ease;
+}
+
+
+.menu-login a:hover::before {
+
+    opacity: 1;
+}
+
+
+.menu-login a:hover {
+
+    color:
+        #fff2cf;
+}
+
+
+/* ==================================================
+   CONTEÚDO
+================================================== */
+
+.conteudo-login {
+
+    position: relative;
+
+    z-index: 10;
+
+    width:
+        min(
+            1200px,
+            92vw
+        );
+
+    min-height:
+        calc(
+            100vh - 82px
+        );
+
+    margin:
+        0 auto;
+
+    padding:
+        45px 20px 90px;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        0.86fr;
+
+    gap:
+        60px;
+
+    align-items:
+        center;
+}
+
+
+/* ==================================================
+   LADO ESQUERDO
+================================================== */
+
+.lado-esquerdo-login {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    width:
+        100%;
+}
+
+
+/* ==================================================
+   ILUSTRAÇÃO
+================================================== */
+
+.ilustracao-login {
+    display: block;
+
+    width:
+        min(
+            100%,
+            600px
+        );
+
+    height: auto;
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(
+            0 8px 12px
+            rgba(
+                70,
+                35,
+                15,
+                0.16
+            )
+        );
+}
+
+
+/* ==================================================
+   LADO DIREITO
+================================================== */
+
+.lado-direito-login {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+}
+
+
+/* ==================================================
+   CARTÃO
+================================================== */
+
+.cartao-login {
+
+    position:
+        relative;
+
+    width:
+        min(
+            100%,
+            500px
+        );
+
+    padding:
+        45px 48px 38px;
+
+    background:
+        rgba(
+            248,
+            235,
+            202,
+            0.94
+        );
+
+    border:
+        2px solid
+        #8b5d2e;
+
+    box-shadow:
+
+        0 10px 25px
+        rgba(
+            74,
+            35,
+            15,
+            0.20
+        ),
+
+        inset 0 0 0 5px
+        rgba(
+            255,
+            239,
+            192,
+            0.35
+        );
+}
+
+
+/* ==================================================
+   BORDAS INTERNAS
+================================================== */
+
+.cartao-login::before {
+
+    content: "";
+
+    position:
+        absolute;
+
+    inset:
+        8px;
+
+    border:
+        1px solid
+        #b27b3b;
+
+    pointer-events:
+        none;
+}
+
+
+.cartao-login::after {
+
+    content: "";
+
+    position:
+        absolute;
+
+    inset:
+        14px;
+
+    border:
+        1px solid
+        rgba(
+            124,
+            82,
+            38,
+            0.35
+        );
+
+    pointer-events:
+        none;
+}
+
+
+/* ==================================================
+   TOPO DO CARTÃO
+================================================== */
+
+.cartao-topo {
+
+    position:
+        relative;
+
+    z-index:
+        2;
+
+    text-align:
+        center;
+}
+
+
+.laço-login {
+
+    font-size:
+        42px;
+
+    line-height:
+        1;
+
+    margin-bottom:
+        5px;
+}
+
+
+.cartao-topo h2 {
+
+    color:
+        #5b1a12;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:
+        clamp(
+            30px,
+            3vw,
+            45px
+        );
+
+    font-style:
+        italic;
+
+    font-weight:
+        normal;
+}
+
+
+.linha-decorativa {
+
+    margin:
+        12px 0;
+
+    color:
+        var(--dourado);
+
+    font-size:
+        16px;
+}
+
+
+.cartao-topo p {
+
+    color:
+        #4b3326;
+
+    font-size:
+        15px;
+
+    line-height:
+        1.5;
+}
+
+
+/* ==================================================
+   FORMULÁRIO
+================================================== */
+
+#form-login {
+
+    position:
+        relative;
+
+    z-index:
+        2;
+
+    margin-top:
+        35px;
+}
+
+
+/* ==================================================
+   CAMPOS
+================================================== */
+
+.campo-login {
+
+    margin-bottom:
+        22px;
+}
+
+
+.campo-login label {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        10px;
+
+    margin-bottom:
+        8px;
+
+    color:
+        #4b2419;
+
+    font-size:
+        16px;
+
+    font-weight:
+        bold;
+}
+
+
+.icone-campo {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+
+.campo-login input {
+
+    width:
+        100%;
+
+    height:
+        55px;
+
+    padding:
+        0 16px;
+
+    background:
+        rgba(
+            255,
+            247,
+            223,
+            0.72
+        );
+
+    border:
+        2px solid
+        #7b4b2b;
+
+    border-radius:
+        8px;
+
+    color:
+        #3d2117;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size:
+        17px;
+
+    outline:
+        none;
+}
+
+
+.campo-login input:focus {
+
+    border-color:
+        #9d5c32;
+
+    background:
+        rgba(
+            255,
+            250,
+            232,
+            0.95
+        );
+
+    box-shadow:
+        0 0 0 3px
+        rgba(
+            142,
+            77,
+            39,
+            0.10
+        );
+}
+
+
+/* ==================================================
+   SENHA
+================================================== */
+
+.campo-senha {
+
+    position:
+        relative;
+}
+
+
+.campo-senha input {
+
+    padding-right:
+        55px;
+}
+
+
+.botao-olho {
+
+    position:
+        absolute;
+
+    top:
+        50%;
+
+    right:
+        15px;
+
+    transform:
+        translateY(-50%);
+
+    border:
+        none;
+
+    background:
+        transparent;
+
+    color:
+        #5f2818;
+
+    font-size:
+        22px;
+
+    cursor:
+        pointer;
+}
+
+
+.botao-olho:hover {
+
+    opacity:
+        0.75;
+}
+
+
+/* ==================================================
+   DIVISOR
+================================================== */
+
+.divisor-login {
+
+    margin:
+        24px 0;
+
+    text-align:
+        center;
+
+    color:
+        var(--dourado);
+
+    font-size:
+        20px;
+}
+
+
+/* ==================================================
+   BOTÃO ENTRAR
+================================================== */
+
+.botao-entrar {
+
+    position:
+        relative;
+
+    z-index:
+        2;
+
+    width:
+        100%;
+
+    min-height:
+        60px;
+
+    border:
+        3px solid
+        #7d3b18;
+
+    border-radius:
+        8px;
+
+    background:
+
+        linear-gradient(
+            to bottom,
+            #8f2c0f 0%,
+            #6f1908 50%,
+            #551006 100%
+        );
+
+    color:
+        #f8e9bd;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:
+        20px;
+
+    font-weight:
+        bold;
+
+    cursor:
+        pointer;
+
+    box-shadow:
+
+        inset 0 1px 0
+        rgba(
+            255,
+            218,
+            154,
+            0.40
+        ),
+
+        0 4px 8px
+        rgba(
+            47,
+            18,
+            5,
+            0.25
+        );
+}
+
+
+.botao-entrar:hover {
+
+    filter:
+        brightness(
+            1.08
+        );
+}
+
+
+.botao-entrar:active {
+
+    transform:
+        translateY(1px);
+}
+
+
+/* ==================================================
+   ESQUECI SENHA
+================================================== */
+
+.link-esqueci {
+
+    display:
+        block;
+
+    margin:
+        18px auto 0;
+
+    padding:
+        0;
+
+    border:
+        none;
+
+    background:
+        transparent;
+
+    color:
+        #482319;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size:
+        15px;
+
+    font-style:
+        italic;
+
+    text-decoration:
+        underline;
+
+    cursor:
+        pointer;
+}
+
+
+.link-esqueci:hover {
+
+    color:
+        #7a2611;
+}
+
+
+/* ==================================================
+   MENSAGEM
+================================================== */
+
+.mensagem-login {
+
+    min-height:
+        25px;
+
+    margin-top:
+        14px;
+
+    color:
+        #5b291c;
+
+    font-size:
+        13px;
+
+    text-align:
+        center;
+}
+
+
+
+
+/* ==================================================
+   RESPONSIVO — TABLET
+================================================== */
+
+@media (max-width: 950px) {
+
+    .conteudo-login {
+
+        grid-template-columns:
+            1fr;
+
+        gap:
+            40px;
+
+        padding-top:
+            45px;
+    }
+
+
+    .lado-esquerdo-login {
+
+        width:
+            100%;
+    }
+
+
+    .ilustracao-login {
+
+        width:
+            min(
+                100%,
+                600px
+            );
+    }
+
+
+    .lado-direito-login {
+
+        width:
+            100%;
+    }
+
+
+    .cartao-login {
+
+        width:
+            min(
+                100%,
+                560px
+            );
+    }
+
+}
+
+
+/* ==================================================
+   RESPONSIVO — CELULAR
+================================================== */
+
+@media (max-width: 600px) {
+
+    .cabecalho-login {
+
+        height:
+            auto;
+
+        min-height:
+            70px;
+
+        padding:
+            10px;
+    }
+
+
+    .menu-login {
+
+        width:
+            100%;
+
+        gap:
+            6px;
+
+        flex-wrap:
+            wrap;
+    }
+
+
+    .menu-login a {
+
+        padding:
+            6px 8px;
+
+        font-size:
+            10px;
+    }
+
+
+    .ornamento-login-esquerdo,
+    .ornamento-login-direito {
+
+        width:
+            95px;
+    }
+
+
+    .conteudo-login {
+
+        width:
+            94vw;
+
+        min-height:
+            auto;
+
+        padding:
+            30px 10px 80px;
+    }
+
+
+    .ilustracao-login {
+
+        width:
+            min(
+                100%,
+                360px
+            );
+    }
+
+
+    .cartao-login {
+
+        padding:
+            38px 28px 30px;
+    }
+
+
+    .cartao-topo h2 {
+
+        font-size:
+            30px;
+    }
+
+}

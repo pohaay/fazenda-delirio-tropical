@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Pagamentos — Fazenda Delírio Tropical
+    </title>
+
+
+    <!-- CSS PRINCIPAL -->
+    <link
+        rel="stylesheet"
+        href="css/funcionario.css"
+    >
+
+    <!-- CSS ADMIN -->
+    <link
+        rel="stylesheet"
+        href="css/admin.css"
+    >
+
+    <!-- CSS PAGAMENTOS -->
+    <link
+        rel="stylesheet"
+        href="css/pagamentos-admin.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     PROTEÇÃO ADMINISTRATIVA
+===================================================== -->
+
+<script>
+
+    const funcionarioLogado =
+        JSON.parse(
+            localStorage.getItem(
+                "funcionarioLogado"
+            )
+        );
+
+    if (
+        !funcionarioLogado ||
+        funcionarioLogado.cargo !== "Admin"
+    ) {
+
+        window.location.href =
+            "funcionario.html";
+
+    }
+
+</script>
+
+
+
+<!-- =====================================================
+     CABEÇALHO
+===================================================== -->
+
+<header class="topo-funcionario">
+
+    <div class="nome-fazenda">
+        Fazenda Delírio Tropical
+    </div>
+
+
+    <div class="usuario-logado">
+
+        Olá,
+
+        <strong id="nome-admin">
+            Administrador
+        </strong>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     ESTRUTURA
+===================================================== -->
+
+<div class="estrutura-painel">
+
+
+    <!-- =================================================
+         MENU LATERAL
+    ================================================== -->
+
+    <aside class="menu-lateral">
+
+        <nav>
+
+
+            <!-- INÍCIO -->
+
+            <a
+                href="admin.html"
+                class="item-menu"
+            >
+
+                <span>⌂</span>
+
+                <span>
+                    Início
+                </span>
+
+            </a>
+
+
+
+            <!-- FUNCIONÁRIOS -->
+
+            <a
+                href="funcionarios.html"
+                class="item-menu"
+            >
+
+                <span>♙</span>
+
+                <span>
+                    Funcionários
+                </span>
+
+            </a>
+
+
+
+            <!-- PRODUTOS -->
+
+            <a
+                href="produtos.html"
+                class="item-menu"
+            >
+
+                <span>♢</span>
+
+                <span>
+                    Produtos
+                </span>
+
+            </a>
+
+
+
+            <!-- PRODUÇÕES -->
+
+            <a
+                href="producoes.html"
+                class="item-menu"
+            >
+
+                <span>☷</span>
+
+                <span>
+                    Produções
+                </span>
+
+            </a>
+
+
+
+            <!-- =================================================
+                 ENCOMENDAS
+            ================================================== -->
+
+            <div class="menu-encomendas">
+
+                <button
+                    type="button"
+                    class="item-menu item-menu-encomendas"
+                    id="botao-menu-encomendas"
+                    onclick="alternarMenuEncomendas()"
+                >
+
+                    <span>
+                        ✦
+                    </span>
+
+                    <span>
+                        Encomendas
+                    </span>
+
+                    <span
+                        class="seta-encomendas"
+                        id="seta-encomendas"
+                    >
+                        ⌄
+                    </span>
+
+                </button>
+
+
+                <div
+                    class="submenu-encomendas"
+                    id="submenu-encomendas"
+                >
+
+                    <a
+                        href="nova-encomenda.html"
+                        class="item-submenu"
+                    >
+
+                        <span>
+                            Registrar encomenda
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="encomendas.html"
+                        class="item-submenu"
+                    >
+
+                        <span>
+                            Mural
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PAGAMENTOS -->
+
+            <a
+                href="pagamentos-admin.html"
+                class="item-menu ativo"
+            >
+
+                <span>
+                    ◇
+                </span>
+
+                <span>
+                    Pagamentos
+                </span>
+
+            </a>
+
+
+
+            <!-- SAIR -->
+
+            <a
+                href="login.html"
+                class="item-menu"
+            >
+
+                <span>
+                    ↩
+                </span>
+
+                <span>
+                    Sair
+                </span>
+
+            </a>
+
+
+        </nav>
+
+    </aside>
+
+
+
+    <!-- =================================================
+         CONTEÚDO
+    ================================================== -->
+
+    <main class="conteudo-funcionario admin-conteudo">
+
+
+        <!-- =================================================
+             CABEÇALHO
+        ================================================== -->
+
+        <section class="admin-topo">
+
+            <div>
+
+                <p class="titulo-pequeno">
+                    FINANCEIRO
+                </p>
+
+                <h1>
+                    Pagamentos
+                </h1>
+
+                <p>
+                    Controle semanal dos pagamentos
+                    dos funcionários da Fazenda
+                    Delírio Tropical.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             FECHAMENTO SEMANAL
+        ================================================== -->
+
+        <section class="secao-admin pagamentos-secao">
+
+
+            <div class="titulo-secao-admin">
+
+                <div>
+
+                    <h2>
+                        Fechamento semanal
+                    </h2>
+
+                    <p id="periodo-atual">
+                        Semana de --
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 RESUMO
+            ================================================== -->
+
+            <div class="resumo-pagamentos">
+
+
+                <div class="resumo-pagamento-card">
+
+                    <span>
+                        Funcionários
+                    </span>
+
+                    <strong id="total-funcionarios">
+                        0
+                    </strong>
+
+                </div>
+
+
+
+                <div class="resumo-pagamento-card">
+
+                    <span>
+                        Total a pagar
+                    </span>
+
+                    <strong id="total-pagar">
+                        $ 0,00
+                    </strong>
+
+                </div>
+
+
+
+                <div class="resumo-pagamento-card">
+
+                    <span>
+                        Pagamento previsto
+                    </span>
+
+                    <strong id="data-pagamento">
+                        --
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 PAGAMENTOS DA SEMANA
+            ================================================== -->
+
+            <div
+                id="lista-pagamentos"
+                class="lista-pagamentos"
+            >
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             HISTÓRICO
+        ================================================== -->
+
+        <section class="secao-admin pagamentos-secao">
+
+
+            <div class="titulo-secao-admin">
+
+                <div>
+
+                    <h2>
+                        Pagamentos anteriores
+                    </h2>
+
+                    <p>
+                        Histórico dos pagamentos
+                        das semanas anteriores.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div
+                id="historico-lista"
+                class="historico-pagamentos"
+            >
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* =====================================================
+   NOME DO ADMIN
+===================================================== */
+
+const nomeAdmin =
+    document.getElementById(
+        "nome-admin"
+    );
+
+
+if (
+    nomeAdmin &&
+    funcionarioLogado &&
+    funcionarioLogado.nome
+) {
+
+    nomeAdmin.textContent =
+        funcionarioLogado.nome;
+
+}
+
+
+
+/* =====================================================
+   MENU ENCOMENDAS
+===================================================== */
+
+function alternarMenuEncomendas() {
+
+    const submenu =
+        document.getElementById(
+            "submenu-encomendas"
+        );
+
+    const botao =
+        document.getElementById(
+            "botao-menu-encomendas"
+        );
+
+
+    if (
+        !submenu ||
+        !botao
+    ) {
+
+        return;
+
+    }
+
+
+    submenu.classList.toggle(
+        "aberto"
+    );
+
+    botao.classList.toggle(
+        "aberto"
+    );
+
+}
+
+
+
+/* =====================================================
+   DATA ATUAL
+===================================================== */
+
+function obterHoje() {
+
+    const hoje =
+        new Date();
+
+    hoje.setHours(
+        0,
+        0,
+        0,
+        0
+    );
+
+    return hoje;
+
+}
+
+
+
+/* =====================================================
+   FORMATAR DATA
+===================================================== */
+
+function formatarDataCurta(
+    data
+) {
+
+    return data.toLocaleDateString(
+        "pt-BR",
+        {
+            day: "2-digit",
+            month: "2-digit"
+        }
+    );
+
+}
+
+
+
+/* =====================================================
+   FORMATAR DINHEIRO
+===================================================== */
+
+function formatarDinheiro(
+    valor
+) {
+
+    return Number(
+        valor || 0
+    ).toLocaleString(
+        "pt-BR",
+        {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }
+    );
+
+}
+
+
+
+/* =====================================================
+   SEMANA VIGENTE
+=====================================================
+
+   Segunda → Domingo
+
+   Exemplo:
+
+   Sexta 18/12
+   ↓
+   Semana:
+   14/12 → 20/12
+
+   Pagamento:
+   21/12
+
+===================================================== */
+
+function obterSemanaVigente() {
+
+    const hoje =
+        obterHoje();
+
+
+    const diaSemana =
+        hoje.getDay();
+
+
+    /*
+        Domingo = 0
+        Segunda = 1
+        Terça   = 2
+        Quarta  = 3
+        Quinta  = 4
+        Sexta   = 5
+        Sábado  = 6
+    */
+
+
+    const diasDesdeSegunda =
+        diaSemana === 0
+            ? 6
+            : diaSemana - 1;
+
+
+
+    /* ==========================
+       SEGUNDA
+    ========================== */
+
+    const inicio =
+        new Date(
+            hoje
+        );
+
+    inicio.setDate(
+        hoje.getDate()
+        -
+        diasDesdeSegunda
+    );
+
+
+
+    /* ==========================
+       DOMINGO
+    ========================== */
+
+    const fim =
+        new Date(
+            inicio
+        );
+
+    fim.setDate(
+        inicio.getDate()
+        +
+        6
+    );
+
+
+
+    /* ==========================
+       PAGAMENTO
+    ========================== */
+
+    const pagamento =
+        new Date(
+            inicio
+        );
+
+    pagamento.setDate(
+        inicio.getDate()
+        +
+        7
+    );
+
+
+    return {
+
+        inicio:
+            inicio,
+
+        fim:
+            fim,
+
+        pagamento:
+            pagamento
+
+    };
+
+}
+
+
+
+/* =====================================================
+   CHAVE DA SEMANA
+===================================================== */
+
+function gerarChaveSemana(
+    inicio,
+    fim
+) {
+
+    return (
+        formatarDataCurta(
+            inicio
+        )
+        +
+        "_"
+        +
+        formatarDataCurta(
+            fim
+        )
+    );
+
+}
+
+
+
+/* =====================================================
+   CONVERTER DATA DA PRODUÇÃO
+=====================================================
+
+   IMPORTANTE:
+
+   Suas produções são salvas assim:
+
+   18/12/1899
+
+   Como o RP é 1899, não podemos usar
+   diretamente new Date("18/12/1899").
+
+   Aqui pegamos apenas o dia e o mês
+   e colocamos no ano atual do sistema.
+
+===================================================== */
+
+function obterDataProducao(
+    producao
+) {
+
+    const valor =
+        producao.data ||
+        producao.dataHora ||
+        producao.criadoEm ||
+        producao.createdAt;
+
+
+    if (!valor) {
+
+        return null;
+
+    }
+
+
+
+    /* ==========================
+       FORMATO DO RP
+
+       dd/mm/yyyy
+    ========================== */
+
+    const partes =
+        String(
+            valor
+        ).split("/");
+
+
+    if (
+        partes.length === 3 &&
+        partes[0].length <= 2 &&
+        partes[1].length <= 2
+    ) {
+
+        const dia =
+            Number(
+                partes[0]
+            );
+
+        const mes =
+            Number(
+                partes[1]
+            ) - 1;
+
+
+        const hoje =
+            obterHoje();
+
+
+        const data =
+            new Date(
+                hoje.getFullYear(),
+                mes,
+                dia
+            );
+
+
+        data.setHours(
+            0,
+            0,
+            0,
+            0
+        );
+
+
+        return data;
+
+    }
+
+
+
+    /* ==========================
+       OUTROS FORMATOS
+    ========================== */
+
+    const data =
+        new Date(
+            valor
+        );
+
+
+    if (
+        Number.isNaN(
+            data.getTime()
+        )
+    ) {
+
+        return null;
+
+    }
+
+
+    data.setHours(
+        0,
+        0,
+        0,
+        0
+    );
+
+
+    return data;
+
+}
+
+
+
+/* =====================================================
+   VERIFICAR SEMANA DA PRODUÇÃO
+===================================================== */
+
+function producaoEstaNaSemana(
+    producao,
+    inicio,
+    fim
+) {
+
+    const data =
+        obterDataProducao(
+            producao
+        );
+
+
+    if (!data) {
+
+        return false;
+
+    }
+
+
+    return (
+        data >= inicio &&
+        data <= fim
+    );
+
+}
+
+
+
+/* =====================================================
+   OBTER PAGAMENTOS
+===================================================== */
+
+function obterPagamentos() {
+
+    return JSON.parse(
+        localStorage.getItem(
+            "pagamentos"
+        ) || "[]"
+    );
+
+}
+
+
+
+/* =====================================================
+   SALVAR PAGAMENTOS
+===================================================== */
+
+function salvarPagamentos(
+    pagamentos
+) {
+
+    localStorage.setItem(
+        "pagamentos",
+        JSON.stringify(
+            pagamentos
+        )
+    );
+
+}
+
+
+
+/* =====================================================
+   CALCULAR VALOR DA PRODUÇÃO
+===================================================== */
+
+function calcularPagamentoProducao(
+    producao,
+    produtos
+) {
+
+    const produto =
+        produtos.find(
+            function(item) {
+
+                return (
+                    String(
+                        item.id
+                    )
+                    ===
+                    String(
+                        producao.produtoId
+                    )
+                );
+
+            }
+        );
+
+
+    if (!produto) {
+
+        return 0;
+
+    }
+
+
+    const pagamento =
+        produto.pagamentoFuncionario;
+
+
+    if (!pagamento) {
+
+        return 0;
+
+    }
+
+
+    const quantidadeBase =
+        Number(
+            pagamento.quantidade
+        );
+
+
+    const valorBase =
+        Number(
+            pagamento.valor
+        );
+
+
+    const quantidadeProduzida =
+        Number(
+            producao.quantidade ||
+            0
+        );
+
+
+    if (
+        !quantidadeBase ||
+        !valorBase ||
+        !quantidadeProduzida
+    ) {
+
+        return 0;
+
+    }
+
+
+    return (
+        quantidadeProduzida /
+        quantidadeBase
+    )
+    *
+    valorBase;
+
+}
+
+
+
+/* =====================================================
+   GERAR / ATUALIZAR PAGAMENTOS DA SEMANA
+===================================================== */
+
+function gerarPagamentosSemana() {
+
+    const semana =
+        obterSemanaVigente();
+
+
+    const chaveSemana =
+        gerarChaveSemana(
+            semana.inicio,
+            semana.fim
+        );
+
+
+    const produtos =
+        JSON.parse(
+            localStorage.getItem(
+                "produtos"
+            ) || "[]"
+        );
+
+
+    const producoes =
+        JSON.parse(
+            localStorage.getItem(
+                "producoes"
+            ) || "[]"
+        );
+
+
+    let pagamentos =
+        obterPagamentos();
+
+
+
+    /* =================================================
+       PRODUÇÕES DA SEMANA
+    ================================================= */
+
+    const producoesSemana =
+        producoes.filter(
+            function(producao) {
+
+                return producaoEstaNaSemana(
+                    producao,
+                    semana.inicio,
+                    semana.fim
+                );
+
+            }
+        );
+
+
+
+    /* =================================================
+       AGRUPAR POR FUNCIONÁRIO
+    ================================================= */
+
+    const valoresPorFuncionario =
+        {};
+
+
+
+    producoesSemana.forEach(
+        function(producao) {
+
+            const funcionarioId =
+                producao.funcionarioId;
+
+
+            const funcionarioNome =
+                producao.funcionarioNome ||
+                "Funcionário";
+
+
+            if (
+                funcionarioId === undefined ||
+                funcionarioId === null
+            ) {
+
+                return;
+
+            }
+
+
+            const valor =
+                calcularPagamentoProducao(
+                    producao,
+                    produtos
+                );
+
+
+            if (
+                !valoresPorFuncionario[
+                    funcionarioId
+                ]
+            ) {
+
+                valoresPorFuncionario[
+                    funcionarioId
+                ] = {
+
+                    funcionarioId:
+                        funcionarioId,
+
+                    funcionarioNome:
+                        funcionarioNome,
+
+                    valor:
+                        0
+
+                };
+
+            }
+
+
+            valoresPorFuncionario[
+                funcionarioId
+            ].valor +=
+                valor;
+
+        }
+    );
+
+
+
+    /* =================================================
+       CRIAR / ATUALIZAR PAGAMENTO
+    ================================================= */
+
+    Object.values(
+        valoresPorFuncionario
+    ).forEach(
+        function(dados) {
+
+
+            let pagamento =
+                pagamentos.find(
+                    function(item) {
+
+                        return (
+
+                            String(
+                                item.funcionarioId
+                            )
+                            ===
+                            String(
+                                dados.funcionarioId
+                            )
+
+                            &&
+
+                            item.semana
+                            ===
+                            chaveSemana
+
+                        );
+
+                    }
+                );
+
+
+
+            /* ==========================================
+               CRIAR NOVO PAGAMENTO
+            ========================================== */
+
+            if (!pagamento) {
+
+                pagamento = {
+
+                    id:
+                        Date.now()
+                        +
+                        Math.random(),
+
+                    funcionarioId:
+                        dados.funcionarioId,
+
+                    funcionarioNome:
+                        dados.funcionarioNome,
+
+                    semana:
+                        chaveSemana,
+
+                    periodo:
+                        `${formatarDataCurta(
+                            semana.inicio
+                        )} à ${formatarDataCurta(
+                            semana.fim
+                        )}`,
+
+                    valor:
+                        Number(
+                            dados.valor.toFixed(
+                                2
+                            )
+                        ),
+
+                    status:
+                        "Pendente",
+
+                    dataPagamento:
+                        formatarDataCurta(
+                            semana.pagamento
+                        ),
+
+                    criadoEm:
+                        new Date()
+                        .toISOString()
+
+                };
+
+
+                pagamentos.push(
+                    pagamento
+                );
+
+            }
+
+
+
+            /* ==========================================
+               ATUALIZAR PAGAMENTO PENDENTE
+            ========================================== */
+
+            else if (
+                pagamento.status !==
+                "Pago"
+            ) {
+
+                pagamento.valor =
+                    Number(
+                        dados.valor.toFixed(
+                            2
+                        )
+                    );
+
+
+                pagamento.funcionarioNome =
+                    dados.funcionarioNome;
+
+
+                pagamento.periodo =
+                    `${formatarDataCurta(
+                        semana.inicio
+                    )} à ${formatarDataCurta(
+                        semana.fim
+                    )}`;
+
+
+                pagamento.dataPagamento =
+                    formatarDataCurta(
+                        semana.pagamento
+                    );
+
+            }
+
+        }
+    );
+
+
+
+    salvarPagamentos(
+        pagamentos
+    );
+
+
+    return pagamentos;
+
+}
+
+
+
+/* =====================================================
+   MOSTRAR SEMANA ATUAL
+===================================================== */
+
+function mostrarSemanaAtual() {
+
+    const semana =
+        obterSemanaVigente();
+
+
+    document.getElementById(
+        "periodo-atual"
+    ).textContent =
+
+        `Semana de ${
+            formatarDataCurta(
+                semana.inicio
+            )
+        } à ${
+            formatarDataCurta(
+                semana.fim
+            )
+        }`;
+
+
+    document.getElementById(
+        "data-pagamento"
+    ).textContent =
+
+        formatarDataCurta(
+            semana.pagamento
+        );
+
+}
+
+
+
+/* =====================================================
+   MOSTRAR PAGAMENTOS DA SEMANA
+===================================================== */
+
+function mostrarPagamentos() {
+
+    const lista =
+        document.getElementById(
+            "lista-pagamentos"
+        );
+
+
+    const semana =
+        obterSemanaVigente();
+
+
+    const chaveSemana =
+        gerarChaveSemana(
+            semana.inicio,
+            semana.fim
+        );
+
+
+    const pagamentos =
+        obterPagamentos();
+
+
+    const pagamentosSemana =
+        pagamentos
+            .filter(
+                function(item) {
+
+                    return (
+                        item.semana
+                        ===
+                        chaveSemana
+                    );
+
+                }
+            )
+            .sort(
+                function(a, b) {
+
+                    return (
+                        a.funcionarioNome ||
+                        ""
+                    ).localeCompare(
+                        b.funcionarioNome ||
+                        "",
+                        "pt-BR"
+                    );
+
+                }
+            );
+
+
+
+    /* =================================================
+       RESUMO
+    ================================================= */
+
+    document.getElementById(
+        "total-funcionarios"
+    ).textContent =
+        pagamentosSemana.length;
+
+
+    const total =
+        pagamentosSemana.reduce(
+            function(
+                soma,
+                pagamento
+            ) {
+
+                return (
+                    soma +
+                    Number(
+                        pagamento.valor ||
+                        0
+                    )
+                );
+
+            },
+            0
+        );
+
+
+    document.getElementById(
+        "total-pagar"
+    ).textContent =
+        `$ ${formatarDinheiro(
+            total
+        )}`;
+
+
+
+    /* =================================================
+       NENHUM PAGAMENTO
+    ================================================= */
+
+    if (
+        pagamentosSemana.length ===
+        0
+    ) {
+
+        lista.innerHTML = `
+
+            <div class="pagamentos-vazio">
+
+                <div class="icone-vazio-pagamentos">
+                    ♧
+                </div>
+
+                <strong>
+                    Nenhum pagamento nesta semana
+                </strong>
+
+                <p>
+                    Ainda não existem produções
+                    registradas para este período.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+
+    /* =================================================
+       CARDS
+    ================================================= */
+
+    lista.innerHTML = "";
+
+
+    pagamentosSemana.forEach(
+        function(pagamento) {
+
+            const card =
+                document.createElement(
+                    "div"
+                );
+
+
+            card.className =
+                "card-pagamento";
+
+
+            const statusPago =
+                pagamento.status ===
+                "Pago";
+
+
+            card.innerHTML = `
+
+                <div class="identidade-pagamento">
+
+                    <div class="avatar-pagamento">
+                        ♙
+                    </div>
+
+                    <div class="dados-pagamento">
+
+                        <strong>
+                            ${
+                                pagamento.funcionarioNome ||
+                                "Funcionário"
+                            }
+                        </strong>
+
+                        <span>
+                            Semana de
+                            ${
+                                pagamento.periodo ||
+                                `${formatarDataCurta(
+                                    semana.inicio
+                                )} à ${formatarDataCurta(
+                                    semana.fim
+                                )}`
+                            }
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="valor-pagamento">
+
+                    <span>
+                        VALOR
+                    </span>
+
+                    <strong>
+                        $
+                        ${
+                            formatarDinheiro(
+                                pagamento.valor
+                            )
+                        }
+                    </strong>
+
+                </div>
+
+
+                <div class="status-pagamento">
+
+                    <span
+                        class="${
+                            statusPago
+                                ? "status-pago"
+                                : "status-pendente"
+                        }"
+                    >
+
+                        ${
+                            statusPago
+                                ? "PAGO"
+                                : "PENDENTE"
+                        }
+
+                    </span>
+
+                </div>
+
+
+                <div class="acao-pagamento">
+
+                    ${
+                        statusPago
+
+                        ?
+
+                        `
+                            <span
+                                class="pagamento-realizado"
+                            >
+                                ✓ Pagamento realizado
+                            </span>
+                        `
+
+                        :
+
+                        `
+                            <button
+                                type="button"
+                                class="botao-pagar"
+                                onclick="
+                                    alterarStatus(
+                                        '${pagamento.id}'
+                                    )
+                                "
+                            >
+                                Marcar como pago
+                            </button>
+                        `
+                    }
+
+                </div>
+
+            `;
+
+
+            lista.appendChild(
+                card
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =====================================================
+   MARCAR COMO PAGO
+===================================================== */
+
+function alterarStatus(
+    pagamentoId
+) {
+
+    const pagamentos =
+        obterPagamentos();
+
+
+    const pagamento =
+        pagamentos.find(
+            function(item) {
+
+                return (
+                    String(
+                        item.id
+                    )
+                    ===
+                    String(
+                        pagamentoId
+                    )
+                );
+
+            }
+        );
+
+
+    if (!pagamento) {
+
+        return;
+
+    }
+
+
+    const confirmar =
+        confirm(
+            `Marcar o pagamento de ${
+                pagamento.funcionarioNome
+            } como PAGO?`
+        );
+
+
+    if (!confirmar) {
+
+        return;
+
+    }
+
+
+    pagamento.status =
+        "Pago";
+
+
+    pagamento.pagoEm =
+        new Date()
+        .toISOString();
+
+
+    pagamento.pagoPor =
+        funcionarioLogado.nome ||
+        "Administrador";
+
+
+    salvarPagamentos(
+        pagamentos
+    );
+
+
+    mostrarPagamentos();
+
+    mostrarHistorico();
+
+}
+
+
+
+/* =====================================================
+   HISTÓRICO
+===================================================== */
+
+function mostrarHistorico() {
+
+    const lista =
+        document.getElementById(
+            "historico-lista"
+        );
+
+
+    const pagamentos =
+        obterPagamentos();
+
+
+    const semanaAtual =
+        obterSemanaVigente();
+
+
+    const chaveAtual =
+        gerarChaveSemana(
+            semanaAtual.inicio,
+            semanaAtual.fim
+        );
+
+
+
+    /*
+       Tudo que não pertence à semana atual
+       fica no histórico.
+
+       Isso inclui:
+
+       PAGO
+       PENDENTE
+    */
+
+    const historico =
+        pagamentos
+            .filter(
+                function(item) {
+
+                    return (
+                        item.semana
+                        !==
+                        chaveAtual
+                    );
+
+                }
+            )
+            .sort(
+                function(a, b) {
+
+                    return (
+                        new Date(
+                            b.criadoEm ||
+                            0
+                        )
+                        -
+                        new Date(
+                            a.criadoEm ||
+                            0
+                        )
+                    );
+
+                }
+            );
+
+
+
+    /* =================================================
+       VAZIO
+    ================================================= */
+
+    if (
+        historico.length ===
+        0
+    ) {
+
+        lista.innerHTML = `
+
+            <div class="pagamentos-vazio">
+
+                <div class="icone-vazio-pagamentos">
+                    ◇
+                </div>
+
+                <strong>
+                    Nenhum pagamento registrado
+                </strong>
+
+                <p>
+                    O histórico aparecerá aqui
+                    conforme os pagamentos forem
+                    realizados.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+
+    lista.innerHTML = "";
+
+
+
+    /* =================================================
+       CARDS DO HISTÓRICO
+    ================================================= */
+
+    historico.forEach(
+        function(pagamento) {
+
+            const card =
+                document.createElement(
+                    "div"
+                );
+
+
+            card.className =
+                "card-pagamento historico";
+
+
+            const statusPago =
+                pagamento.status ===
+                "Pago";
+
+
+            card.innerHTML = `
+
+                <div class="identidade-pagamento">
+
+                    <div class="avatar-pagamento">
+                        ♙
+                    </div>
+
+                    <div class="dados-pagamento">
+
+                        <strong>
+                            ${
+                                pagamento.funcionarioNome ||
+                                "Funcionário"
+                            }
+                        </strong>
+
+                        <span>
+                            Semana de
+                            ${
+                                pagamento.periodo ||
+                                "Período não informado"
+                            }
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="valor-pagamento">
+
+                    <span>
+                        VALOR
+                    </span>
+
+                    <strong>
+                        $
+                        ${
+                            formatarDinheiro(
+                                pagamento.valor
+                            )
+                        }
+                    </strong>
+
+                </div>
+
+
+                <div class="status-pagamento">
+
+                    <span
+                        class="${
+                            statusPago
+                                ? "status-pago"
+                                : "status-pendente"
+                        }"
+                    >
+
+                        ${
+                            statusPago
+                                ? "PAGO"
+                                : "PENDENTE"
+                        }
+
+                    </span>
+
+                </div>
+
+
+                <div class="acao-pagamento">
+
+                    ${
+                        statusPago
+
+                        ?
+
+                        `
+                            <span
+                                class="pagamento-realizado"
+                            >
+                                ✓ Pagamento realizado
+                            </span>
+                        `
+
+                        :
+
+                        `
+                            <span
+                                class="pagamento-pendente-texto"
+                            >
+                                Pagamento pendente
+                            </span>
+                        `
+                    }
+
+                </div>
+
+            `;
+
+
+            lista.appendChild(
+                card
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =====================================================
+   CARREGAR PÁGINA
+===================================================== */
+
+function carregarPagina() {
+
+    /*
+       Primeiro cria/atualiza
+       o pagamento da semana atual.
+    */
+
+    gerarPagamentosSemana();
+
+
+    /*
+       Mostra a semana atual.
+    */
+
+    mostrarSemanaAtual();
+
+
+    /*
+       Mostra pagamentos atuais.
+    */
+
+    mostrarPagamentos();
+
+
+    /*
+       Mostra semanas anteriores.
+    */
+
+    mostrarHistorico();
+
+}
+
+
+
+/* =====================================================
+   INICIAR
+===================================================== */
+
+carregarPagina();
+
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registrar Produção — Fazenda Delírio Tropical</title>
+
+    <link rel="stylesheet" href="css/registrar-producao.css">
+
+</head>
+
+
+<body>
+
+
+<div class="painel-funcionario">
+
+
+    <!-- ==========================================
+         CABEÇALHO
+    =========================================== -->
+
+    <header class="topo-funcionario">
+
+        <div class="nome-fazenda">
+            Fazenda Delírio Tropical
+        </div>
+
+        <div class="usuario-logado">
+
+            Olá,
+
+            <strong id="nome-funcionario">
+                Funcionário
+            </strong>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ==========================================
+         ESTRUTURA
+    ========================================== -->
+
+    <div class="estrutura-painel">
+
+
+        <!-- ======================================
+             MENU LATERAL
+        ======================================= -->
+
+        <aside class="menu-lateral">
+
+            <nav>
+
+
+                <!-- INÍCIO -->
+
+                <a
+                    href="funcionario.html"
+                    class="item-menu"
+                >
+
+                    <span class="icone-menu">
+                        🏠
+                    </span>
+
+                    <span>
+                        Início
+                    </span>
+
+                </a>
+
+
+
+                <!-- REGISTRAR PRODUÇÃO -->
+
+                <a
+                    href="registrar-producao.html"
+                    class="item-menu ativo"
+                >
+
+                    <span class="icone-menu">
+                        🌱
+                    </span>
+
+                    <span>
+                        Registrar Produção
+                    </span>
+
+                </a>
+
+
+
+                <!-- MINHAS PRODUÇÕES -->
+
+                <a
+                    href="minhas-producoes.html"
+                    class="item-menu"
+                >
+
+                    <span class="icone-menu">
+                        📋
+                    </span>
+
+                    <span>
+                        Minhas Produções
+                    </span>
+
+                </a>
+
+
+
+                <!-- MEUS PAGAMENTOS -->
+
+                <a
+                    href="pagamentos.html"
+                    class="item-menu"
+                >
+
+                    <span class="icone-menu">
+                        💰
+                    </span>
+
+                    <span>
+                        Meus Pagamentos
+                    </span>
+
+                </a>
+
+
+
+                <!-- SAIR -->
+
+                <a
+                    href="login.html"
+                    class="item-menu item-sair"
+                >
+
+                    <span class="icone-menu">
+
+                        <img
+                            src="assets/icones/sair.svg"
+                            alt=""
+                        >
+
+                    </span>
+
+                    <span>
+                        Sair
+                    </span>
+
+                </a>
+
+
+            </nav>
+
+        </aside>
+
+
+
+        <!-- ======================================
+             CONTEÚDO
+        ======================================= -->
+
+        <main class="conteudo-funcionario">
+
+
+            <!-- CABEÇALHO DA PÁGINA -->
+
+            <section class="cabecalho-pagina">
+
+                <h1>
+                    Registrar produção
+                </h1>
+
+                <p>
+                    Informe os dados da produção realizada.
+                </p>
+
+            </section>
+
+
+
+            <!-- ==================================
+                 FORMULÁRIO
+            =================================== -->
+
+            <section class="area-formulario">
+
+
+                <form
+                    id="form-producao"
+                    onsubmit="registrarProducao(event)"
+                >
+
+
+                    <!-- FUNCIONÁRIO -->
+
+                    <input
+                        type="hidden"
+                        id="funcionario"
+                    >
+
+
+
+                    <!-- PRODUTO -->
+
+                    <div class="campo-formulario">
+
+                        <label for="produto">
+                            Produto
+                        </label>
+
+                        <select
+                            id="produto"
+                            name="produto"
+                            required
+                        >
+
+                            <option value="">
+                                Selecione o produto
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- QUANTIDADE -->
+
+                    <div class="campo-formulario">
+
+                        <label for="quantidade">
+                            Quantidade produzida
+                        </label>
+
+                        <input
+                            type="number"
+                            id="quantidade"
+                            min="1"
+                            step="1"
+                            placeholder="Digite a quantidade"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- COMPROVANTE -->
+
+                    <div class="campo-formulario">
+
+                        <label>
+                            Comprovante da produção
+                        </label>
+
+
+                        <label
+                            for="comprovante"
+                            class="area-comprovante"
+                            id="area-comprovante"
+                        >
+
+
+                            <div
+                                class="mensagem-comprovante"
+                                id="mensagem-comprovante"
+                            >
+
+                                <strong>
+                                    📋 Cole seu print aqui
+                                </strong>
+
+                                <span>
+                                    Clique aqui para escolher uma imagem
+                                </span>
+
+                                <small>
+                                    ou use Ctrl + V para colar um print
+                                </small>
+
+                            </div>
+
+
+                            <img
+                                id="preview-comprovante"
+                                class="preview-comprovante"
+                                alt="Pré-visualização do comprovante"
+                            >
+
+
+                        </label>
+
+
+                        <input
+                            type="file"
+                            id="comprovante"
+                            accept="image/*"
+                        >
+
+
+                        <p class="ajuda-comprovante">
+
+                            Você pode colar diretamente um print
+                            ou escolher uma imagem do computador.
+
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- AVISO -->
+
+                    <div class="aviso-permanente">
+
+                        <strong>
+                            🔒 Atenção
+                        </strong>
+
+                        <p>
+
+                            Após o envio, este registro será permanente.
+                            Não será possível editar, excluir ou substituir
+                            o comprovante.
+
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- BOTÃO -->
+
+                    <button
+                        type="submit"
+                        class="botao-principal"
+                    >
+
+                        Registrar produção
+
+                    </button>
+
+
+
+                    <!-- VOLTAR -->
+
+                    <a
+                        href="funcionario.html"
+                        class="botao-voltar"
+                    >
+
+                        Voltar para início
+
+                    </a>
+
+
+                </form>
+
+
+            </section>
+
+
+        </main>
+
+
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+
+/* ==========================================
+   ELEMENTOS
+========================================== */
+
+const inputComprovante =
+    document.getElementById("comprovante");
+
+
+const previewComprovante =
+    document.getElementById("preview-comprovante");
+
+
+const mensagemComprovante =
+    document.getElementById("mensagem-comprovante");
+
+
+let imagemComprovante = null;
+
+let nomeComprovante = null;
+
+
+
+/* ==========================================
+   CARREGAR PRODUTOS CADASTRADOS PELO ADMIN
+========================================== */
+
+function carregarProdutos() {
+
+    const select =
+        document.getElementById("produto");
+
+
+    if (!select) {
+
+        return;
+
+    }
+
+
+    const produtos =
+        JSON.parse(
+            localStorage.getItem("produtos")
+        ) || [];
+
+
+    select.innerHTML = `
+
+        <option value="">
+            Selecione o produto
+        </option>
+
+    `;
+
+
+    /*
+        Mostra somente produtos ativos.
+    */
+
+    produtos
+        .filter(function(produto) {
+
+            return produto.ativo !== false;
+
+        })
+        .forEach(function(produto) {
+
+
+            const opcao =
+                document.createElement("option");
+
+
+            opcao.value =
+                produto.id;
+
+
+            opcao.textContent =
+                produto.nome;
+
+
+            select.appendChild(opcao);
+
+        });
+
+}
+
+
+
+/* ==========================================
+   CARREGAR FUNCIONÁRIO LOGADO
+========================================== */
+
+function carregarFuncionarioLogado() {
+
+
+    /*
+        Carrega os produtos.
+    */
+
+    carregarProdutos();
+
+
+    const usuarioLogado =
+        JSON.parse(
+            localStorage.getItem("funcionarioLogado")
+        );
+
+
+    if (!usuarioLogado) {
+
+        window.location.href =
+            "login.html";
+
+        return;
+
+    }
+
+
+    /*
+        Garante que esta página seja
+        acessada por funcionário.
+    */
+
+    if (usuarioLogado.tipo !== "funcionario") {
+
+        window.location.href =
+            "login.html";
+
+        return;
+
+    }
+
+
+    /*
+        Guarda o ID do funcionário.
+    */
+
+    document.getElementById("funcionario").value =
+        usuarioLogado.id;
+
+
+    /*
+        Mostra o nome no cabeçalho.
+    */
+
+    const nomeFuncionario =
+        document.getElementById(
+            "nome-funcionario"
+        );
+
+
+    nomeFuncionario.textContent =
+        usuarioLogado.nome ||
+        "Funcionário";
+
+}
+
+
+carregarFuncionarioLogado();
+
+
+
+/* ==========================================
+   ESCOLHER IMAGEM DO COMPUTADOR
+========================================== */
+
+inputComprovante.addEventListener(
+    "change",
+    function() {
+
+
+        const arquivo =
+            inputComprovante.files[0];
+
+
+        if (!arquivo) {
+
+            return;
+
+        }
+
+
+        mostrarComprovante(arquivo);
+
+    }
+);
+
+
+
+/* ==========================================
+   MOSTRAR COMPROVANTE
+========================================== */
+
+function mostrarComprovante(arquivo) {
+
+
+    if (!arquivo.type.startsWith("image/")) {
+
+        alert(
+            "O comprovante precisa ser uma imagem."
+        );
+
+        return;
+
+    }
+
+
+    const leitor =
+        new FileReader();
+
+
+    leitor.onload =
+        function(event) {
+
+
+            imagemComprovante =
+                event.target.result;
+
+
+            nomeComprovante =
+                arquivo.name;
+
+
+            previewComprovante.src =
+                imagemComprovante;
+
+
+            previewComprovante.style.display =
+                "block";
+
+
+            mensagemComprovante.style.display =
+                "none";
+
+        };
+
+
+    leitor.readAsDataURL(arquivo);
+
+}
+
+
+
+/* ==========================================
+   CTRL + V
+========================================== */
+
+document.addEventListener(
+    "paste",
+    function(event) {
+
+
+        const itens =
+            event.clipboardData.items;
+
+
+        for (
+            let i = 0;
+            i < itens.length;
+            i++
+        ) {
+
+
+            const item =
+                itens[i];
+
+
+            if (
+                item.type.startsWith("image/")
+            ) {
+
+
+                const arquivo =
+                    item.getAsFile();
+
+
+                mostrarComprovante(
+                    arquivo
+                );
+
+
+                event.preventDefault();
+
+                return;
+
+            }
+
+        }
+
+    }
+);
+
+
+
+/* =========================================================
+   DISTRIBUIR PRODUÇÃO NAS ENCOMENDAS
+========================================================= */
+
+/*
+    Esta função recebe:
+
+        produtoId
+        quantidadeProduzida
+
+    e distribui automaticamente essa quantidade
+    entre as encomendas abertas.
+
+    REGRA:
+
+    1. A encomenda mais antiga recebe primeiro.
+    2. Quando ela estiver completa, passa para a próxima.
+    3. Se a produção for maior que o necessário,
+       o restante continua sendo produção do funcionário,
+       mas não é colocado em nenhuma encomenda.
+*/
+
+function distribuirProducaoNasEncomendas(
+    produtoId,
+    quantidadeProduzida
+) {
+
+
+    /*
+        Recupera as encomendas atuais.
+    */
+
+    const encomendas =
+        JSON.parse(
+            localStorage.getItem("encomendas")
+        ) || [];
+
+
+    /*
+        Quantidade que ainda pode ser
+        distribuída.
+    */
+
+    let quantidadeRestante =
+        quantidadeProduzida;
+
+
+    /*
+        Guarda o detalhamento da distribuição.
+
+        Exemplo:
+
+        [
+            {
+                numero: 127,
+                quantidade: 500
+            },
+            {
+                numero: 128,
+                quantidade: 300
+            }
+        ]
+    */
+
+    const distribuicoes = [];
+
+
+    /*
+        Percorre as encomendas na ordem em que
+        foram cadastradas.
+
+        Isso garante que a mais antiga
+        seja atendida primeiro.
+    */
+
+    for (
+        let i = 0;
+        i < encomendas.length;
+        i++
+    ) {
+
+
+        /*
+            Se já distribuímos toda a produção,
+            não precisamos continuar.
+        */
+
+        if (quantidadeRestante <= 0) {
+
+            break;
+
+        }
+
+
+        const encomenda =
+            encomendas[i];
+
+
+        /*
+            Encomendas entregues não recebem
+            novas produções.
+        */
+
+        if (
+            encomenda.status === "Entregue"
+        ) {
+
+            continue;
+
+        }
+
+
+        /*
+            Algumas encomendas antigas podem não
+            possuir o novo campo "produzido".
+
+            Para evitar problemas com encomendas
+            criadas antes desta atualização,
+            inicializamos o campo automaticamente.
+        */
+
+        if (!Array.isArray(encomenda.produtos)) {
+
+            continue;
+
+        }
+
+
+        /*
+            Procura o produto dentro da encomenda.
+        */
+
+        for (
+            let j = 0;
+            j < encomenda.produtos.length;
+            j++
+        ) {
+
+
+            if (quantidadeRestante <= 0) {
+
+                break;
+
+            }
+
+
+            const item =
+                encomenda.produtos[j];
+
+
+            /*
+                Compara pelo ID do produto.
+
+                Isso é mais seguro do que comparar
+                somente o nome.
+            */
+
+            if (
+                String(item.produtoId) !==
+                String(produtoId)
+            ) {
+
+                continue;
+
+            }
+
+
+            /*
+                Garante que encomendas antigas
+                também funcionem.
+            */
+
+            if (
+                typeof item.solicitado !== "number"
+            ) {
+
+                /*
+                    Compatibilidade com o formato antigo:
+
+                    quantidade → solicitado
+                */
+
+                if (
+                    typeof item.quantidade === "number"
+                ) {
+
+                    item.solicitado =
+                        item.quantidade;
+
+                } else {
+
+                    continue;
+
+                }
+
+            }
+
+
+            if (
+                typeof item.produzido !== "number"
+            ) {
+
+                item.produzido = 0;
+
+            }
+
+
+            /*
+                Quanto ainda falta deste produto
+                nesta encomenda?
+            */
+
+            const falta =
+                Math.max(
+                    0,
+                    item.solicitado -
+                    item.produzido
+                );
+
+
+            /*
+                Se este item já está completo,
+                pula para o próximo.
+            */
+
+            if (falta <= 0) {
+
+                continue;
+
+            }
+
+
+            /*
+                Descobre quanto podemos colocar
+                nesta encomenda.
+
+                Exemplo:
+
+                Falta 500
+                Produção restante 1000
+
+                → coloca 500
+                → sobra 500
+            */
+
+            const quantidadeAlocada =
+                Math.min(
+                    quantidadeRestante,
+                    falta
+                );
+
+
+            /*
+                Atualiza o produzido.
+            */
+
+            item.produzido +=
+                quantidadeAlocada;
+
+
+            /*
+                Diminui o restante.
+            */
+
+            quantidadeRestante -=
+                quantidadeAlocada;
+
+
+            /*
+                Guarda o histórico da distribuição.
+            */
+
+            distribuicoes.push({
+
+                encomendaId:
+                    encomenda.id,
+
+                numero:
+                    encomenda.numero,
+
+                cliente:
+                    encomenda.cliente,
+
+                produtoId:
+                    item.produtoId,
+
+                produto:
+                    item.produto,
+
+                quantidade:
+                    quantidadeAlocada
+
+            });
+
+
+            /*
+                Depois de atualizar um item,
+                verificamos se a encomenda inteira
+                ficou pronta.
+            */
+
+            atualizarStatusDaEncomenda(
+                encomenda
+            );
+
+        }
+
+    }
+
+
+    /*
+        Salva todas as alterações.
+    */
+
+    localStorage.setItem(
+        "encomendas",
+        JSON.stringify(encomendas)
+    );
+
+
+    /*
+        Retorna o detalhamento para que
+        possamos guardar na produção.
+    */
+
+    return {
+
+        distribuicoes:
+            distribuicoes,
+
+        quantidadeDistribuida:
+            quantidadeProduzida -
+            quantidadeRestante,
+
+        quantidadeNaoDistribuida:
+            quantidadeRestante
+
+    };
+
+}
+
+
+
+/* =========================================================
+   VERIFICAR SE A ENCOMENDA ESTÁ COMPLETA
+========================================================= */
+
+function atualizarStatusDaEncomenda(
+    encomenda
+) {
+
+
+    /*
+        Encomenda sem produtos não pode
+        ser considerada pronta.
+    */
+
+    if (
+        !Array.isArray(encomenda.produtos) ||
+        encomenda.produtos.length === 0
+    ) {
+
+        encomenda.status =
+            "Em produção";
+
+        return;
+
+    }
+
+
+    /*
+        Verifica se TODOS os produtos
+        chegaram à quantidade solicitada.
+    */
+
+    const completa =
+        encomenda.produtos.every(
+            function(item) {
+
+
+                const solicitado =
+                    Number(
+                        item.solicitado ||
+                        item.quantidade ||
+                        0
+                    );
+
+
+                const produzido =
+                    Number(
+                        item.produzido ||
+                        0
+                    );
+
+
+                return produzido >= solicitado;
+
+            }
+        );
+
+
+    if (completa) {
+
+        encomenda.status =
+            "Pronto para entrega";
+
+    } else {
+
+        encomenda.status =
+            "Em produção";
+
+    }
+
+}
+
+
+
+/* ==========================================
+   REGISTRAR PRODUÇÃO
+========================================== */
+
+function registrarProducao(event) {
+
+
+    event.preventDefault();
+
+
+
+    /* ======================================
+       FUNCIONÁRIO
+    ======================================= */
+
+    const funcionarioId =
+        Number(
+            document.getElementById(
+                "funcionario"
+            ).value
+        );
+
+
+    const funcionarios =
+        JSON.parse(
+            localStorage.getItem(
+                "funcionarios"
+            )
+        ) || [];
+
+
+    const funcionario =
+        funcionarios.find(
+            function(item) {
+
+                return item.id === funcionarioId;
+
+            }
+        );
+
+
+    if (!funcionario) {
+
+        alert(
+            "Funcionário não encontrado."
+        );
+
+        return;
+
+    }
+
+
+
+    /* ======================================
+       PRODUTO
+    ======================================= */
+
+    const produto =
+        document.getElementById(
+            "produto"
+        ).value;
+
+
+    const produtos =
+        JSON.parse(
+            localStorage.getItem(
+                "produtos"
+            )
+        ) || [];
+
+
+    const produtoSelecionado =
+        produtos.find(
+            function(item) {
+
+                return String(item.id) ===
+                    String(produto);
+
+            }
+        );
+
+
+    if (!produtoSelecionado) {
+
+        alert(
+            "Selecione um produto válido."
+        );
+
+        return;
+
+    }
+
+
+
+    /* ======================================
+       QUANTIDADE
+    ======================================= */
+
+    const quantidade =
+        Number(
+            document.getElementById(
+                "quantidade"
+            ).value
+        );
+
+
+    if (
+        !quantidade ||
+        quantidade <= 0
+    ) {
+
+        alert(
+            "Informe uma quantidade válida."
+        );
+
+        return;
+
+    }
+
+
+
+    /* ======================================
+       COMPROVANTE
+    ======================================= */
+
+    if (!imagemComprovante) {
+
+        alert(
+            "Adicione um comprovante da produção."
+        );
+
+        return;
+
+    }
+
+
+
+    /* ======================================
+       DATA DO RP
+    ======================================= */
+
+    const agora =
+        new Date();
+
+
+    const dataRP =
+
+        agora
+            .getDate()
+            .toString()
+            .padStart(2, "0")
+
+        +
+
+        "/"
+
+        +
+
+        (
+            agora.getMonth() + 1
+        )
+            .toString()
+            .padStart(2, "0")
+
+        +
+
+        "/1899";
+
+
+
+    /* ======================================
+       CRIA PRODUÇÃO
+    ======================================= */
+
+    const novaProducao = {
+
+
+        funcionarioId:
+            funcionario.id,
+
+
+        funcionarioNome:
+            funcionario.nome,
+
+
+        produto:
+            produto,
+
+
+        nomeProduto:
+            produtoSelecionado.nome,
+
+
+        quantidade:
+            quantidade,
+
+
+        comprovante:
+            nomeComprovante,
+
+
+        imagemComprovante:
+            imagemComprovante,
+
+
+        data:
+            dataRP,
+
+
+        /*
+            Este campo será preenchido logo abaixo
+            com as encomendas que receberam esta
+            produção.
+        */
+
+        distribuicoes:
+            []
+
+
+    };
+
+
+
+    /* ======================================
+       RECUPERA PRODUÇÕES
+    ====================================== */
+
+    const producoesSalvas =
+
+        JSON.parse(
+            localStorage.getItem(
+                "producoes"
+            ) || "[]"
+        );
+
+
+
+    /* ======================================
+       DISTRIBUI AUTOMATICAMENTE
+       NAS ENCOMENDAS
+    ====================================== */
+
+    const resultadoDistribuicao =
+        distribuirProducaoNasEncomendas(
+            produto,
+            quantidade
+        );
+
+
+    /*
+        Guarda na produção exatamente
+        onde aquela produção foi utilizada.
+    */
+
+    novaProducao.distribuicoes =
+        resultadoDistribuicao.distribuicoes;
+
+
+
+    /*
+        Quantidade que realmente entrou
+        em encomendas.
+    */
+
+    novaProducao.quantidadeDistribuida =
+        resultadoDistribuicao.quantidadeDistribuida;
+
+
+    /*
+        Quantidade que foi produzida mas
+        ainda não foi necessária para nenhuma
+        encomenda.
+    */
+
+    novaProducao.quantidadeNaoDistribuida =
+        resultadoDistribuicao.quantidadeNaoDistribuida;
+
+
+
+    /* ======================================
+       ADICIONA PRODUÇÃO
+    ====================================== */
+
+    producoesSalvas.push(
+        novaProducao
+    );
+
+
+
+    /* ======================================
+       SALVA PRODUÇÕES
+    ====================================== */
+
+    localStorage.setItem(
+
+        "producoes",
+
+        JSON.stringify(
+            producoesSalvas
+        )
+
+    );
+
+
+
+    /* ======================================
+       MENSAGEM DE CONFIRMAÇÃO
+    ====================================== */
+
+    let mensagem =
+        "Produção registrada com sucesso!\n\n" +
+
+        novaProducao.funcionarioNome +
+
+        "\n" +
+
+        novaProducao.nomeProduto +
+
+        ": " +
+
+        novaProducao.quantidade +
+
+        " unidades.";
+
+
+    /*
+        Se houve distribuição para encomendas,
+        mostramos isso no aviso.
+    */
+
+    if (
+        resultadoDistribuicao.distribuicoes.length > 0
+    ) {
+
+
+        mensagem +=
+            "\n\n📦 Distribuição nas encomendas:";
+
+
+        resultadoDistribuicao.distribuicoes.forEach(
+            function(distribuicao) {
+
+
+                mensagem +=
+                    "\nEncomenda #" +
+
+                    distribuicao.numero +
+
+                    " → " +
+
+                    distribuicao.quantidade +
+
+                    " unidades";
+
+            }
+        );
+
+    }
+
+
+    /*
+        Se sobrou produção que não era
+        necessária para nenhuma encomenda,
+        informamos também.
+    */
+
+    if (
+        resultadoDistribuicao.quantidadeNaoDistribuida > 0
+    ) {
+
+        mensagem +=
+
+            "\n\n🌱 " +
+
+            resultadoDistribuicao.quantidadeNaoDistribuida +
+
+            " unidades não foram destinadas a nenhuma encomenda.";
+
+    }
+
+
+    alert(
+        mensagem
+    );
+
+
+
+    /* ======================================
+       VOLTA PARA INÍCIO
+    ====================================== */
+
+    window.location.href =
+        "funcionario.html";
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

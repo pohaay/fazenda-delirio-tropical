@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administração — Fazenda Delírio Tropical</title>
+
+    <link rel="stylesheet" href="css/funcionario.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="topo-funcionario">
+
+        <div class="nome-fazenda">
+            Fazenda Delírio Tropical
+        </div>
+
+        <div class="usuario-logado">
+            Olá, <strong id="nome-admin">Administrador</strong>
+        </div>
+
+    </header>
+
+
+    <!-- ESTRUTURA -->
+
+    <div class="estrutura-painel">
+
+        <!-- MENU LATERAL -->
+
+        <aside class="menu-lateral">
+
+            <nav>
+
+                <a href="admin.html" class="item-menu ativo">
+                    <span>⌂</span>
+                    <span>Início</span>
+                </a>
+
+                <a href="funcionarios.html" class="item-menu">
+                    <span>♙</span>
+                    <span>Funcionários</span>
+                </a>
+
+                <a href="produtos.html" class="item-menu">
+                    <span>♧</span>
+                    <span>Produtos</span>
+                </a>
+
+                <a href="producoes.html" class="item-menu">
+                    <span>☷</span>
+                    <span>Produções</span>
+                </a>
+
+                <div class="menu-encomendas">
+
+    <button
+        type="button"
+        class="item-menu item-menu-encomendas"
+        id="botao-menu-encomendas"
+        onclick="alternarMenuEncomendas()"
+    >
+
+        <span>✦</span>
+
+        <span>Encomendas</span>
+
+        <span class="seta-encomendas" id="seta-encomendas">
+            ⌄
+        </span>
+
+    </button>
+
+
+    <div
+        class="submenu-encomendas"
+        id="submenu-encomendas"
+    >
+
+        <a
+            href="nova-encomenda.html"
+            class="item-submenu"
+        >
+            <span>Registrar encomenda</span>
+        </a>
+
+        <a
+            href="encomendas.html"
+            class="item-submenu"
+        >
+            <span>Mural</span>
+        </a>
+
+    </div>
+
+</div>
+
+                <a href="pagamentos-admin.html" class="item-menu">
+                    <span>◇</span>
+                    <span>Pagamentos</span>
+                </a>
+
+                <a href="login.html" class="item-menu">
+                    <span>↩</span>
+                    <span>Sair</span>
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- CONTEÚDO -->
+
+        <main class="conteudo-funcionario admin-conteudo">
+
+            <!-- TOPO -->
+
+            <section class="admin-topo">
+
+                <div>
+
+                    <p class="titulo-pequeno">
+                        PAINEL ADMINISTRATIVO
+                    </p>
+
+                    <h1>
+                        Início
+                    </h1>
+
+                    <p>
+                        Acompanhe o funcionamento da Fazenda Delírio Tropical
+                        e gerencie suas atividades.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- RESUMO -->
+
+            <section class="resumo-admin">
+
+                <div class="card-admin">
+
+                    <div class="icone-card">
+                        ♙
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Funcionários
+                        </span>
+
+                        <strong id="total-funcionarios">
+                            0
+                        </strong>
+
+                        <small>
+                            cadastrados
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card-admin">
+
+                    <div class="icone-card">
+                        ♧
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Produtos
+                        </span>
+
+                        <strong id="total-produtos">
+                            0
+                        </strong>
+
+                        <small>
+                            ativos
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card-admin">
+
+                    <div class="icone-card">
+                        ☷
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Produções
+                        </span>
+
+                        <strong id="total-producoes">
+                            0
+                        </strong>
+
+                        <small>
+                            registradas
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card-admin">
+
+                    <div class="icone-card">
+                        ◇
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Pagamentos
+                        </span>
+
+                        <strong id="total-pagamentos">
+                            0
+                        </strong>
+
+                        <small>
+                            registros
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ACESSOS RÁPIDOS -->
+
+            <section class="painel-admin">
+
+                <div class="titulo-secao-admin">
+
+                    <h2>
+                        Acessos rápidos
+                    </h2>
+
+                    <p>
+                        Gerencie as principais áreas da Fazenda.
+                    </p>
+
+                </div>
+
+
+                <div class="atalhos-admin">
+
+                    <a href="funcionarios.html" class="atalho-admin">
+
+                        <span class="icone-atalho">
+                            ♙
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Funcionários
+                            </strong>
+
+                            <small>
+                                Gerencie os funcionários da Fazenda.
+                            </small>
+
+                        </div>
+
+                        <span class="seta-atalho">
+                            →
+                        </span>
+
+                    </a>
+
+
+                    <a href="produtos.html" class="atalho-admin">
+
+                        <span class="icone-atalho">
+                            ♧
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Produtos
+                            </strong>
+
+                            <small>
+                                Cadastre produtos e defina seus valores.
+                            </small>
+
+                        </div>
+
+                        <span class="seta-atalho">
+                            →
+                        </span>
+
+                    </a>
+
+
+                    <a href="producoes.html" class="atalho-admin">
+
+                        <span class="icone-atalho">
+                            ☷
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Produções
+                            </strong>
+
+                            <small>
+                                Acompanhe tudo o que foi produzido.
+                            </small>
+
+                        </div>
+
+                        <span class="seta-atalho">
+                            →
+                        </span>
+
+                    </a>
+
+
+                    <a href="encomendas.html" class="atalho-admin">
+
+                        <span class="icone-atalho">
+                            ✦
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Encomendas
+                            </strong>
+
+                            <small>
+                                Acompanhe os pedidos da Fazenda.
+                            </small>
+
+                        </div>
+
+                        <span class="seta-atalho">
+                            →
+                        </span>
+
+                    </a>
+
+
+                    <a href="pagamentos-admin.html" class="atalho-admin">
+
+                        <span class="icone-atalho">
+                            ◇
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Pagamentos
+                            </strong>
+
+                            <small>
+                                Consulte valores devidos e pagamentos.
+                            </small>
+
+                        </div>
+
+                        <span class="seta-atalho">
+                            →
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- ATIVIDADE RECENTE -->
+
+            <section class="painel-admin">
+
+                <div class="titulo-secao-admin">
+
+                    <h2>
+                        Atividade recente
+                    </h2>
+
+                    <p>
+                        Últimas produções registradas na Fazenda.
+                    </p>
+
+                </div>
+
+
+                <div id="atividades-recentes">
+
+                    <div class="atividade-vazia">
+                        Nenhuma produção registrada ainda.
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script>
+
+        /* =====================================================
+           PROTEÇÃO DO ADMIN
+        ===================================================== */
+
+        const funcionarioLogado =
+            JSON.parse(
+                localStorage.getItem("funcionarioLogado")
+            );
+
+
+        if (
+            !funcionarioLogado ||
+            funcionarioLogado.cargo !== "Admin"
+        ) {
+
+            window.location.href = "funcionario.html";
+
+        }
+
+
+        /* =====================================================
+           NOME DO ADMIN
+        ===================================================== */
+
+        if (
+            funcionarioLogado &&
+            funcionarioLogado.nome
+        ) {
+
+            document.getElementById(
+                "nome-admin"
+            ).textContent =
+                funcionarioLogado.nome;
+
+        }
+
+
+        /* =====================================================
+           DADOS DO SISTEMA
+        ===================================================== */
+
+        const funcionarios =
+            JSON.parse(
+                localStorage.getItem("funcionarios")
+            ) || [];
+
+
+        const produtos =
+            JSON.parse(
+                localStorage.getItem("produtos")
+            ) || [];
+
+
+        const producoes =
+            JSON.parse(
+                localStorage.getItem("producoes")
+            ) || [];
+
+
+        const pagamentos =
+            JSON.parse(
+                localStorage.getItem("pagamentos")
+            ) || [];
+
+
+        /* =====================================================
+           RESUMO
+        ===================================================== */
+
+        const funcionariosAtivos =
+            funcionarios.filter(function(funcionario) {
+
+                return funcionario.ativo !== false;
+
+            });
+
+
+        const produtosAtivos =
+            produtos.filter(function(produto) {
+
+                return produto.ativo !== false;
+
+            });
+
+
+        document.getElementById(
+            "total-funcionarios"
+        ).textContent =
+            funcionariosAtivos.length;
+
+
+        document.getElementById(
+            "total-produtos"
+        ).textContent =
+            produtosAtivos.length;
+
+
+        document.getElementById(
+            "total-producoes"
+        ).textContent =
+            producoes.length;
+
+
+        document.getElementById(
+            "total-pagamentos"
+        ).textContent =
+            pagamentos.length;
+
+
+        /* =====================================================
+           PRODUÇÕES RECENTES
+        ===================================================== */
+
+        const areaAtividades =
+            document.getElementById(
+                "atividades-recentes"
+            );
+
+
+        const producoesRecentes =
+            [...producoes]
+                .reverse()
+                .slice(0, 5);
+
+
+        if (producoesRecentes.length > 0) {
+
+            areaAtividades.innerHTML = "";
+
+
+            producoesRecentes.forEach(
+                function(producao) {
+
+                    const atividade =
+                        document.createElement("div");
+
+
+                    atividade.className =
+                        "atividade-admin";
+
+
+                    atividade.innerHTML = `
+
+                        <div class="atividade-icone">
+                            ♧
+                        </div>
+
+                        <div class="atividade-info">
+
+                            <strong>
+                                ${producao.funcionarioNome || "Funcionário"}
+                            </strong>
+
+                            <span>
+                                registrou
+                                ${producao.quantidade || 0}
+                                ${producao.nomeProduto || producao.produto || "produto"}
+                            </span>
+
+                        </div>
+
+                        <div class="atividade-data">
+                            ${producao.data || ""}
+                        </div>
+
+                    `;
+
+
+                    areaAtividades.appendChild(
+                        atividade
+                    );
+
+                }
+            );
+
+        }
+
+
+    </script>
+
+<script>
+
+function alternarMenuEncomendas() {
+
+    const submenu =
+        document.getElementById(
+            "submenu-encomendas"
+        );
+
+    const botao =
+        document.getElementById(
+            "botao-menu-encomendas"
+        );
+
+    if (!submenu || !botao) {
+        return;
+    }
+
+    submenu.classList.toggle("aberto");
+
+    botao.classList.toggle("aberto");
+
+}
+
+
+/* =========================================================
+   ABRIR AUTOMATICAMENTE QUANDO ESTIVER EM UMA PÁGINA
+   DE ENCOMENDAS
+========================================================= */
+
+const paginaAtual =
+    window.location.pathname
+        .split("/")
+        .pop();
+
+
+if (
+    paginaAtual === "nova-encomenda.html" ||
+    paginaAtual === "encomendas.html"
+) {
+
+    const submenu =
+        document.getElementById(
+            "submenu-encomendas"
+        );
+
+    const botao =
+        document.getElementById(
+            "botao-menu-encomendas"
+        );
+
+
+    if (submenu) {
+        submenu.classList.add("aberto");
+    }
+
+
+    if (botao) {
+        botao.classList.add("aberto");
+    }
+
+
+    /* Marca a página atual */
+
+    const links =
+        document.querySelectorAll(
+            ".item-submenu"
+        );
+
+
+    links.forEach(
+        function(link) {
+
+            const href =
+                link.getAttribute("href");
+
+            if (href === paginaAtual) {
+
+                link.classList.add("ativo");
+
+            }
+
+        }
+    );
+
+}
+
+</script>
+
+</body>
+
+</html>

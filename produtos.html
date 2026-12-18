@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Produtos e valores — Fazenda Delírio Tropical</title>
+
+    <link rel="stylesheet" href="css/funcionario.css">
+    <link rel="stylesheet" href="css/produtos.css">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="topo-funcionario">
+
+        <div class="nome-fazenda">
+            Fazenda Delírio Tropical
+        </div>
+
+        <div class="usuario-logado">
+            Olá, <strong id="nome-funcionario">Administrador</strong>
+        </div>
+
+    </header>
+
+
+    <!-- ESTRUTURA -->
+
+    <div class="estrutura-painel">
+
+        <!-- MENU LATERAL -->
+
+        <aside class="menu-lateral">
+
+            <nav>
+
+                <a href="admin.html" class="item-menu ativo">
+                    <span>⌂</span>
+                    <span>Início</span>
+                </a>
+
+                <a href="funcionarios.html" class="item-menu">
+                    <span>♙</span>
+                    <span>Funcionários</span>
+                </a>
+
+                <a href="produtos.html" class="item-menu">
+                    <span>♧</span>
+                    <span>Produtos</span>
+                </a>
+
+                <a href="producoes.html" class="item-menu">
+                    <span>☷</span>
+                    <span>Produções</span>
+                </a>
+
+                <div class="menu-encomendas">
+
+    <button
+        type="button"
+        class="item-menu item-menu-encomendas"
+        id="botao-menu-encomendas"
+        onclick="alternarMenuEncomendas()"
+    >
+
+        <span>✦</span>
+
+        <span>Encomendas</span>
+
+        <span class="seta-encomendas" id="seta-encomendas">
+            ⌄
+        </span>
+
+    </button>
+
+
+    <div
+        class="submenu-encomendas"
+        id="submenu-encomendas"
+    >
+
+        <a
+            href="nova-encomenda.html"
+            class="item-submenu"
+        >
+            <span>Registrar encomenda</span>
+        </a>
+
+        <a
+            href="encomendas.html"
+            class="item-submenu"
+        >
+            <span>Mural</span>
+        </a>
+
+    </div>
+
+</div>
+
+                <a href="pagamentos-admin.html" class="item-menu">
+                    <span>◇</span>
+                    <span>Pagamentos</span>
+                </a>
+
+                <a href="login.html" class="item-menu">
+                    <span>↩</span>
+                    <span>Sair</span>
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- CONTEÚDO -->
+
+        <main class="conteudo-funcionario produtos-conteudo">
+
+            <section class="produtos-topo">
+
+                <div>
+
+                    <p class="titulo-pequeno">
+                        ADMINISTRAÇÃO DA FAZENDA
+                    </p>
+
+                    <h1>
+                        Produtos e valores
+                    </h1>
+
+                    <p>
+                        Cadastre os produtos da fazenda e defina seus valores
+                        de venda e produção.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- NOVO PRODUTO -->
+
+            <section class="painel-produtos">
+
+                <div class="titulo-secao">
+
+                    <h2>Novo produto</h2>
+
+                    <p>
+                        Cadastre o produto e defina separadamente seu valor
+                        de venda e o pagamento destinado ao funcionário.
+                    </p>
+
+                </div>
+
+
+                <form onsubmit="cadastrarProduto(event)">
+
+                    <!-- NOME -->
+
+                    <div class="campo-formulario">
+
+                        <label for="nome-produto">
+                            Nome do produto
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nome-produto"
+                            placeholder="Ex.: Abóbora"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- CATEGORIA -->
+
+                    <div class="campo-formulario">
+
+                        <label for="categoria">
+                            Categoria
+                        </label>
+
+                        <select id="categoria" required>
+
+                            <option value="">
+                                Selecione uma categoria
+                            </option>
+
+                            <option value="Da nossa terra">
+                                Da nossa terra
+                            </option>
+
+                            <option value="Do nosso apiário">
+                                Do nosso apiário
+                            </option>
+
+                            <option value="Da nossa produção">
+                                Da nossa produção
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- IMAGEM -->
+
+                    <div class="campo-formulario">
+
+                        <label for="imagem">
+                            Imagem do produto
+                        </label>
+
+                        <input
+                            type="file"
+                            id="imagem"
+                            accept="image/*"
+                        >
+
+                        <small>
+                            Opcional. A imagem poderá ser usada futuramente
+                            na identificação do produto.
+                        </small>
+
+                    </div>
+
+
+                    <!-- VALOR DE VENDA -->
+
+                    <div class="bloco-valor">
+
+                        <div class="titulo-subsecao">
+
+                            <h3>💰 Valor de venda</h3>
+
+                            <p>
+                                Valor que será cobrado do cliente.
+                            </p>
+
+                        </div>
+
+
+                        <div class="linha-valores">
+
+                            <div class="campo-formulario">
+
+                                <label for="quantidade-venda">
+                                    Quantidade
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="quantidade-venda"
+                                    min="1"
+                                    placeholder="Ex.: 100"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="campo-formulario">
+
+                                <label for="valor-venda">
+                                    Valor da venda
+                                </label>
+
+                                <div class="campo-dinheiro">
+
+                                    <span>$</span>
+
+                                    <input
+                                        type="text"
+                                        id="valor-venda"
+                                        inputmode="decimal"
+                                        placeholder="0,00"
+                                        required
+                                    >
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PAGAMENTO FUNCIONÁRIO -->
+
+                    <div class="bloco-valor">
+
+                        <div class="titulo-subsecao">
+
+                            <h3>👷 Pagamento ao funcionário</h3>
+
+                            <p>
+                                Valor que o funcionário receberá pela produção.
+                            </p>
+
+                        </div>
+
+
+                        <div class="linha-valores">
+
+                            <div class="campo-formulario">
+
+                                <label for="quantidade-pagamento">
+                                    Quantidade
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="quantidade-pagamento"
+                                    min="1"
+                                    placeholder="Ex.: 100"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="campo-formulario">
+
+                                <label for="valor-funcionario">
+                                    Pagamento
+                                </label>
+
+                                <div class="campo-dinheiro">
+
+                                    <span>$</span>
+
+                                    <input
+                                        type="text"
+                                        id="valor-funcionario"
+                                        inputmode="decimal"
+                                        placeholder="0,00"
+                                        required
+                                    >
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- BOTÃO -->
+
+                    <div class="acoes-formulario">
+
+                        <button
+                            type="submit"
+                            class="botao-principal"
+                        >
+                            Cadastrar produto
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- PRODUTOS CADASTRADOS -->
+
+            <section class="painel-produtos lista-produtos">
+
+                <div class="titulo-secao">
+
+                    <h2>Produtos cadastrados</h2>
+
+                    <p>
+                        Produtos disponíveis e seus respectivos valores.
+                    </p>
+
+                </div>
+
+
+                <div id="produtos-cadastrados">
+
+                    <div class="produto-vazio">
+                        Nenhum produto cadastrado ainda.
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script>
+
+const funcionarioLogado =
+    JSON.parse(localStorage.getItem("funcionarioLogado"));
+
+if (
+    !funcionarioLogado ||
+    funcionarioLogado.cargo !== "Admin"
+) {
+    window.location.href = "funcionario.html";
+}
+
+        /* =====================================================
+           CADASTRAR PRODUTO
+        ===================================================== */
+
+        function cadastrarProduto(event) {
+
+            event.preventDefault();
+
+
+            /* ---------------------------------------------
+               EDIÇÃO
+            --------------------------------------------- */
+
+            if (window.produtoEditandoId) {
+
+                const produtos =
+                    JSON.parse(
+                        localStorage.getItem("produtos")
+                    ) || [];
+
+
+                const indice =
+                    produtos.findIndex(function(produto) {
+
+                        return produto.id ===
+                            window.produtoEditandoId;
+
+                    });
+
+
+                if (indice !== -1) {
+
+                    produtos[indice].nome =
+                        document
+                            .getElementById("nome-produto")
+                            .value
+                            .trim();
+
+
+                    produtos[indice].categoria =
+                        document
+                            .getElementById("categoria")
+                            .value;
+
+
+                    produtos[indice].venda.quantidade =
+                        Number(
+                            document
+                                .getElementById("quantidade-venda")
+                                .value
+                        );
+
+
+                    produtos[indice].venda.valor =
+                        Number(
+                            document
+                                .getElementById("valor-venda")
+                                .value
+                                .replace(",", ".")
+                        );
+
+
+                    produtos[indice].pagamentoFuncionario.quantidade =
+                        Number(
+                            document
+                                .getElementById("quantidade-pagamento")
+                                .value
+                        );
+
+
+                    produtos[indice].pagamentoFuncionario.valor =
+                        Number(
+                            document
+                                .getElementById("valor-funcionario")
+                                .value
+                                .replace(",", ".")
+                        );
+
+
+                    localStorage.setItem(
+                        "produtos",
+                        JSON.stringify(produtos)
+                    );
+
+
+                    alert("Produto atualizado com sucesso!");
+
+
+                    window.produtoEditandoId = null;
+
+
+                    event.target.reset();
+
+
+                    document
+                        .querySelector(".botao-principal")
+                        .textContent = "Cadastrar produto";
+
+
+                    carregarProdutos();
+
+
+                    return;
+
+                }
+
+            }
+
+
+            /* ---------------------------------------------
+               NOVO PRODUTO
+            --------------------------------------------- */
+
+            const nome =
+                document
+                    .getElementById("nome-produto")
+                    .value
+                    .trim();
+
+
+            const quantidadeVenda =
+                document
+                    .getElementById("quantidade-venda")
+                    .value;
+
+
+            const valorVenda =
+                document
+                    .getElementById("valor-venda")
+                    .value;
+
+
+            const quantidadePagamento =
+                document
+                    .getElementById("quantidade-pagamento")
+                    .value;
+
+
+            const valorFuncionario =
+                document
+                    .getElementById("valor-funcionario")
+                    .value;
+
+
+            const categoria =
+                document
+                    .getElementById("categoria")
+                    .value;
+
+
+            const produto = {
+
+                id: Date.now(),
+
+                nome: nome,
+
+                categoria: categoria,
+
+                ativo: true,
+
+                venda: {
+
+                    quantidade:
+                        Number(quantidadeVenda),
+
+                    valor:
+                        Number(
+                            valorVenda
+                                .replace(",", ".")
+                        )
+
+                },
+
+                pagamentoFuncionario: {
+
+                    quantidade:
+                        Number(quantidadePagamento),
+
+                    valor:
+                        Number(
+                            valorFuncionario
+                                .replace(",", ".")
+                        )
+
+                }
+
+            };
+
+
+            const produtos =
+                JSON.parse(
+                    localStorage.getItem("produtos")
+                ) || [];
+
+
+            produtos.push(produto);
+
+
+            localStorage.setItem(
+                "produtos",
+                JSON.stringify(produtos)
+            );
+
+
+            alert("Produto cadastrado com sucesso!");
+
+
+            event.target.reset();
+
+
+            carregarProdutos();
+
+        }
+
+
+        /* =====================================================
+           CARREGAR PRODUTOS
+        ===================================================== */
+
+        function carregarProdutos() {
+
+            const area =
+                document.getElementById(
+                    "produtos-cadastrados"
+                );
+
+
+            const produtos =
+                JSON.parse(
+                    localStorage.getItem("produtos")
+                ) || [];
+
+
+            if (produtos.length === 0) {
+
+                area.innerHTML = `
+                    <div class="produto-vazio">
+                        Nenhum produto cadastrado ainda.
+                    </div>
+                `;
+
+                return;
+
+            }
+
+
+            area.innerHTML = `
+
+                <div class="tabela-wrapper">
+
+                    <table class="tabela-produtos">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Produto</th>
+
+                                <th>Valor de venda</th>
+
+                                <th>
+                                    Pagamento ao funcionário
+                                </th>
+
+                                <th>Status</th>
+
+                                <th>Ações</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="corpo-tabela-produtos">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            `;
+
+
+            const tabela =
+                document.getElementById(
+                    "corpo-tabela-produtos"
+                );
+
+
+            produtos.forEach(function(produto) {
+
+                const valorVenda =
+                    produto.venda.valor
+                        .toFixed(2)
+                        .replace(".", ",");
+
+
+                const valorFuncionario =
+                    produto.pagamentoFuncionario.valor
+                        .toFixed(2)
+                        .replace(".", ",");
+
+
+                const status =
+                    produto.ativo !== false
+                        ? "🟢 Ativo"
+                        : "🔴 Inativo";
+
+
+                const linha =
+                    document.createElement("tr");
+
+
+                linha.innerHTML = `
+
+                    <td>
+
+                        <strong>
+                            ${produto.nome}
+                        </strong>
+
+                        <small>
+                            ${produto.categoria || ""}
+                        </small>
+
+                    </td>
+
+
+                    <td class="valor">
+
+                        ${produto.venda.quantidade}
+                        un. →
+
+                        <strong>
+                            $ ${valorVenda}
+                        </strong>
+
+                    </td>
+
+
+                    <td class="valor">
+
+                        ${produto.pagamentoFuncionario.quantidade}
+                        un. →
+
+                        <strong>
+                            $ ${valorFuncionario}
+                        </strong>
+
+                    </td>
+
+
+                    <td>
+                        ${status}
+                    </td>
+
+
+                    <td class="acoes-produto">
+
+                        <button
+                            type="button"
+                            class="botao-editar"
+                            onclick="editarProduto(${produto.id})"
+                        >
+                            Editar
+                        </button>
+
+
+                        ${
+                            produto.ativo !== false
+
+                                ? `
+
+                                    <button
+                                        type="button"
+                                        class="botao-desativar"
+                                        onclick="desativarProduto(${produto.id})"
+                                    >
+                                        Desativar
+                                    </button>
+
+                                `
+
+                                : `
+
+                                    <button
+                                        type="button"
+                                        class="botao-ativar"
+                                        onclick="ativarProduto(${produto.id})"
+                                    >
+                                        Ativar
+                                    </button>
+
+                                `
+                        }
+
+                    </td>
+
+                `;
+
+
+                tabela.appendChild(linha);
+
+            });
+
+        }
+
+
+        /* =====================================================
+           EDITAR
+        ===================================================== */
+
+        function editarProduto(id) {
+
+            const produtos =
+                JSON.parse(
+                    localStorage.getItem("produtos")
+                ) || [];
+
+
+            const produto =
+                produtos.find(function(item) {
+
+                    return item.id === id;
+
+                });
+
+
+            if (!produto) {
+                return;
+            }
+
+
+            document
+                .getElementById("nome-produto")
+                .value = produto.nome;
+
+
+            document
+                .getElementById("categoria")
+                .value = produto.categoria || "";
+
+
+            document
+                .getElementById("quantidade-venda")
+                .value =
+                    produto.venda.quantidade;
+
+
+            document
+                .getElementById("valor-venda")
+                .value =
+                    produto.venda.valor
+                        .toFixed(2)
+                        .replace(".", ",");
+
+
+            document
+                .getElementById("quantidade-pagamento")
+                .value =
+                    produto.pagamentoFuncionario.quantidade;
+
+
+            document
+                .getElementById("valor-funcionario")
+                .value =
+                    produto.pagamentoFuncionario.valor
+                        .toFixed(2)
+                        .replace(".", ",");
+
+
+            window.produtoEditandoId = id;
+
+
+            document
+                .querySelector(".botao-principal")
+                .textContent =
+                    "Salvar alterações";
+
+
+            window.scrollTo({
+
+                top: 0,
+
+                behavior: "smooth"
+
+            });
+
+        }
+
+
+        /* =====================================================
+           DESATIVAR
+        ===================================================== */
+
+        function desativarProduto(id) {
+
+            const produtos =
+                JSON.parse(
+                    localStorage.getItem("produtos")
+                ) || [];
+
+
+            const produto =
+                produtos.find(function(item) {
+
+                    return item.id === id;
+
+                });
+
+
+            if (!produto) {
+                return;
+            }
+
+
+            const confirmar =
+                confirm(
+                    "Deseja desativar o produto " +
+                    produto.nome +
+                    "?"
+                );
+
+
+            if (!confirmar) {
+                return;
+            }
+
+
+            produto.ativo = false;
+
+
+            localStorage.setItem(
+                "produtos",
+                JSON.stringify(produtos)
+            );
+
+
+            alert(
+                "Produto desativado com sucesso!"
+            );
+
+
+            carregarProdutos();
+
+        }
+
+
+        /* =====================================================
+           ATIVAR
+        ===================================================== */
+
+        function ativarProduto(id) {
+
+            const produtos =
+                JSON.parse(
+                    localStorage.getItem("produtos")
+                ) || [];
+
+
+            const produto =
+                produtos.find(function(item) {
+
+                    return item.id === id;
+
+                });
+
+
+            if (!produto) {
+                return;
+            }
+
+
+            produto.ativo = true;
+
+
+            localStorage.setItem(
+                "produtos",
+                JSON.stringify(produtos)
+            );
+
+
+            alert(
+                "Produto ativado com sucesso!"
+            );
+
+
+            carregarProdutos();
+
+        }
+
+
+        /* =====================================================
+           INICIALIZAÇÃO
+        ===================================================== */
+
+        carregarProdutos();
+
+    </script>
+
+<script>
+
+function alternarMenuEncomendas() {
+
+    const submenu =
+        document.getElementById(
+            "submenu-encomendas"
+        );
+
+    const botao =
+        document.getElementById(
+            "botao-menu-encomendas"
+        );
+
+    if (!submenu || !botao) {
+        return;
+    }
+
+    submenu.classList.toggle("aberto");
+
+    botao.classList.toggle("aberto");
+
+}
+
+
+/* =========================================================
+   ABRIR AUTOMATICAMENTE QUANDO ESTIVER EM UMA PÁGINA
+   DE ENCOMENDAS
+========================================================= */
+
+const paginaAtual =
+    window.location.pathname
+        .split("/")
+        .pop();
+
+
+if (
+    paginaAtual === "nova-encomenda.html" ||
+    paginaAtual === "encomendas.html"
+) {
+
+    const submenu =
+        document.getElementById(
+            "submenu-encomendas"
+        );
+
+    const botao =
+        document.getElementById(
+            "botao-menu-encomendas"
+        );
+
+
+    if (submenu) {
+        submenu.classList.add("aberto");
+    }
+
+
+    if (botao) {
+        botao.classList.add("aberto");
+    }
+
+
+    /* Marca a página atual */
+
+    const links =
+        document.querySelectorAll(
+            ".item-submenu"
+        );
+
+
+    links.forEach(
+        function(link) {
+
+            const href =
+                link.getAttribute("href");
+
+            if (href === paginaAtual) {
+
+                link.classList.add("ativo");
+
+            }
+
+        }
+    );
+
+}
+
+</script>
+
+</body>
+
+</html>

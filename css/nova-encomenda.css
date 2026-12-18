@@ -1,0 +1,536 @@
+/* =========================================================
+   NOVA ENCOMENDA
+   Fazenda Delírio Tropical
+========================================================= */
+
+
+/* =========================================================
+   ROLAGEM
+========================================================= */
+
+html,
+body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+
+/* =========================================================
+   ESTRUTURA
+========================================================= */
+
+.nova-encomenda-conteudo {
+    padding-bottom: 70px;
+}
+
+
+/* =========================================================
+   PAINEL PRINCIPAL
+========================================================= */
+
+.painel-nova-encomenda {
+    width: min(900px, 100%);
+    margin: 8px auto 0;
+    padding: 30px 34px 34px;
+}
+
+
+/* =========================================================
+   TÍTULO
+========================================================= */
+
+.painel-nova-encomenda .titulo-secao-admin {
+    margin-bottom: 28px;
+}
+
+
+/* =========================================================
+   CAMPOS
+========================================================= */
+
+.campo-encomenda {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.campo-encomenda label,
+.campo-produto-encomenda label,
+.campo-quantidade-encomenda label {
+    color: var(--marrom);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   INPUTS
+========================================================= */
+
+.campo-encomenda input,
+.campo-encomenda textarea,
+.campo-produto-encomenda select,
+.campo-quantidade-encomenda input {
+    width: 100%;
+    box-sizing: border-box;
+
+    border: 1px solid var(--borda);
+    border-radius: 4px;
+
+    background: #fffdf7;
+
+    color: var(--marrom);
+
+    font-family: inherit;
+    font-size: 14px;
+
+    padding: 11px 13px;
+
+    outline: none;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease,
+        background .2s ease;
+}
+
+
+.campo-encomenda input:focus,
+.campo-encomenda textarea:focus,
+.campo-produto-encomenda select:focus,
+.campo-quantidade-encomenda input:focus {
+
+    border-color: var(--dourado);
+
+    background: #fffefb;
+
+    box-shadow:
+        0 0 0 2px rgba(184, 139, 64, .10);
+
+}
+
+
+/* =========================================================
+   CLIENTE
+========================================================= */
+
+.campo-cliente {
+    margin-bottom: 32px;
+}
+
+
+/* =========================================================
+   SEÇÃO DE PRODUTOS
+========================================================= */
+
+.secao-produtos-encomenda {
+
+    border-top: 1px solid var(--borda);
+
+    padding-top: 25px;
+
+    margin-bottom: 30px;
+}
+
+
+.titulo-produtos-encomenda {
+    margin-bottom: 18px;
+}
+
+
+.titulo-produtos-encomenda h3 {
+    margin: 0 0 5px;
+
+    color: var(--verde);
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 18px;
+}
+
+
+.titulo-produtos-encomenda p {
+    margin: 0;
+
+    color: var(--marrom-claro);
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   LISTA DE PRODUTOS
+========================================================= */
+
+.lista-produtos-encomenda {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+    margin-bottom: 15px;
+}
+
+
+/* =========================================================
+   LINHA DE PRODUTO
+========================================================= */
+
+.linha-produto-encomenda {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        180px
+        38px;
+
+    align-items: end;
+
+    gap: 13px;
+
+    padding: 16px;
+
+    background: rgba(245, 228, 185, .28);
+
+    border: 1px solid var(--borda);
+
+    border-radius: 4px;
+}
+
+
+/* =========================================================
+   CAMPOS DO PRODUTO
+========================================================= */
+
+.campo-produto-encomenda,
+.campo-quantidade-encomenda {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+
+/* =========================================================
+   BOTÃO REMOVER
+========================================================= */
+
+.botao-remover-produto {
+
+    width: 38px;
+    height: 38px;
+
+    border: 1px solid #c8a99f;
+
+    border-radius: 4px;
+
+    background: transparent;
+
+    color: var(--vinho);
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 22px;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        color .2s ease,
+        border-color .2s ease;
+}
+
+
+.botao-remover-produto:hover {
+
+    background: var(--vinho);
+
+    color: #fff;
+
+    border-color: var(--vinho);
+
+}
+
+
+/* =========================================================
+   ADICIONAR PRODUTO
+========================================================= */
+
+.botao-adicionar-produto {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 38px;
+
+    padding: 8px 15px;
+
+    border: 1px solid var(--dourado);
+
+    border-radius: 4px;
+
+    background: transparent;
+
+    color: var(--verde);
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        color .2s ease;
+}
+
+
+.botao-adicionar-produto:hover {
+
+    background: var(--dourado);
+
+    color: #fff;
+
+}
+
+
+/* =========================================================
+   OBSERVAÇÃO
+========================================================= */
+
+.campo-observacao {
+
+    margin-bottom: 25px;
+}
+
+
+.campo-observacao textarea {
+
+    min-height: 120px;
+
+    resize: vertical;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   MENSAGENS
+========================================================= */
+
+.mensagem-produtos,
+.mensagem-encomenda {
+
+    min-height: 18px;
+
+    margin: 10px 0 0;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+
+.mensagem-produtos.erro,
+.mensagem-encomenda.erro {
+
+    color: var(--vinho);
+
+}
+
+
+.mensagem-produtos.aviso {
+
+    color: #806329;
+
+}
+
+
+.mensagem-encomenda.sucesso {
+
+    color: var(--verde);
+
+}
+
+
+/* =========================================================
+   AÇÕES
+========================================================= */
+
+.acoes-encomenda {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid var(--borda);
+}
+
+
+.botao-cancelar-encomenda {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 42px;
+
+    padding: 9px 18px;
+
+    border: 1px solid var(--borda);
+
+    border-radius: 4px;
+
+    background: transparent;
+
+    color: var(--marrom);
+
+    font-size: 13px;
+
+    text-decoration: none;
+
+    transition:
+        background .2s ease,
+        border-color .2s ease;
+}
+
+
+.botao-cancelar-encomenda:hover {
+
+    background: rgba(245, 228, 185, .55);
+
+    border-color: var(--dourado);
+
+}
+
+
+/* =========================================================
+   CRIAR ENCOMENDA
+========================================================= */
+
+.botao-criar-encomenda {
+
+    min-height: 42px;
+
+    padding: 10px 24px;
+
+    border: 1px solid var(--verde);
+
+    border-radius: 4px;
+
+    background: var(--verde);
+
+    color: #fff;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        transform .15s ease;
+}
+
+
+.botao-criar-encomenda:hover {
+
+    background: #253923;
+
+    border-color: #253923;
+
+}
+
+
+.botao-criar-encomenda:active {
+
+    transform: translateY(1px);
+
+}
+
+
+/* =========================================================
+   RESPONSIVO
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .painel-nova-encomenda {
+
+        padding:
+            25px 22px 28px;
+
+    }
+
+
+    .linha-produto-encomenda {
+
+        grid-template-columns:
+            1fr
+            150px
+            38px;
+
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .linha-produto-encomenda {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .botao-remover-produto {
+
+        width: 100%;
+
+    }
+
+
+    .acoes-encomenda {
+
+        flex-direction: column-reverse;
+
+        align-items: stretch;
+
+    }
+
+
+    .botao-cancelar-encomenda,
+    .botao-criar-encomenda {
+
+        width: 100%;
+
+    }
+
+}

@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Meu Painel — Fazenda Delírio Tropical
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="css/funcionario.css"
+    >
+
+</head>
+
+
+<body>
+
+    <div class="painel-funcionario">
+
+
+        <!-- =========================================
+             TOPO
+        ========================================== -->
+
+        <header class="topo-funcionario">
+
+            <div class="nome-fazenda">
+                Fazenda Delírio Tropical
+            </div>
+
+
+            <div class="usuario-logado">
+
+                Olá,
+
+                <strong id="nome-funcionario">
+                    Funcionário
+                </strong>
+
+                
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================================
+             ESTRUTURA
+        ========================================== -->
+
+        <div class="estrutura-painel">
+
+
+            <!-- =====================================
+                 MENU LATERAL
+            ====================================== -->
+
+            <aside class="menu-lateral">
+
+    <nav>
+
+        <!-- INÍCIO -->
+
+        <a
+            href="funcionario.html"
+            class="item-menu ativo"
+        >
+
+            <span class="icone-menu">
+                🏠
+            </span>
+
+            <span>
+                Início
+            </span>
+
+        </a>
+
+
+        <!-- REGISTRAR PRODUÇÃO -->
+
+        <a
+            href="registrar-producao.html"
+            class="item-menu"
+        >
+
+            <span class="icone-menu">
+                🌱
+            </span>
+
+            <span>
+                Registrar Produção
+            </span>
+
+        </a>
+
+
+        <!-- MINHAS PRODUÇÕES -->
+
+        <a
+            href="minhas-producoes.html"
+            class="item-menu"
+        >
+
+            <span class="icone-menu">
+                📋
+            </span>
+
+            <span>
+                Minhas Produções
+            </span>
+
+        </a>
+
+
+        <!-- MEUS PAGAMENTOS -->
+
+        <a
+            href="pagamentos.html"
+            class="item-menu"
+        >
+
+            <span class="icone-menu">
+                💰
+            </span>
+
+            <span>
+                Meus Pagamentos
+            </span>
+
+        </a>
+
+
+        <!-- SAIR -->
+
+        <a
+            href="login.html"
+            class="item-menu item-sair"
+        >
+
+            <span class="icone-menu">
+
+                <img
+                    src="assets/icones/sair.svg"
+                    alt=""
+                >
+
+            </span>
+
+            <span>
+                Sair
+            </span>
+
+        </a>
+
+    </nav>
+
+
+</aside>
+
+
+            <!-- =====================================
+                 CONTEÚDO
+            ====================================== -->
+
+            <main class="conteudo-funcionario">
+
+
+                <!-- =================================
+                     CABEÇALHO
+                ================================== -->
+
+                <section class="cabecalho-painel">
+
+    <h1>
+        Bom trabalho,
+        <span id="nome-funcionario-painel">
+            Funcionário
+        </span>!
+    </h1>
+
+    <p>
+        Acompanhe sua produção e os pedidos da fazenda.
+    </p>
+
+</section>
+
+
+                <!-- =================================
+                     RESUMO
+                ================================== -->
+
+                <section class="resumo-funcionario">
+
+
+                    <!-- PRODUÇÃO -->
+
+                    <article class="card-resumo">
+
+                        <img
+    src="assets/lavanda.png"
+    class="icone-resumo"
+    alt=""
+>
+
+                        <div class="texto-resumo">
+
+                            <span>
+                                Produção da Semana
+                            </span>
+
+                            <strong id="producao-semana">
+                                0
+                            </strong><small>
+                                unidades
+                            </small>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- A RECEBER -->
+
+                    <article class="card-resumo">
+
+                        <img
+    src="assets/moeda.png"
+    class="icone-resumo"
+    alt=""
+>
+
+                        <div class="texto-resumo">
+
+                            <span>
+                                A Receber
+                            </span>
+
+                            <strong id="valor-a-receber">
+                                $ 0,00
+                            </strong>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- ENCOMENDAS -->
+
+                    <article class="card-resumo">
+
+                        <img
+    src="assets/encomendas.png"
+    class="icone-resumo"
+    alt=""
+>
+
+                        <div class="texto-resumo">
+
+                            <span>
+                                Encomendas em Andamento
+                            </span>
+
+                            <strong id="encomendas-andamento">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- =================================
+                     ÚLTIMAS PRODUÇÕES
+                ================================== -->
+
+                <section class="ultimas-producoes">
+
+
+                    <div class="titulo-secao">
+
+                        <div>
+
+                            <h2>
+                                Últimas Produções
+                            </h2>
+
+                            <p>
+                                Suas cinco produções mais recentes.
+                            </p>
+
+                        </div>
+
+
+                        <a
+                            href="minhas-producoes.html"
+                            class="link-ver-todas"
+                        >
+                            Ver todas
+                        </a>
+
+                    </div>
+
+
+                    <div class="tabela-producoes">
+
+
+                        <div
+                            class="linha-tabela cabecalho-tabela"
+                        >
+
+                            <span>
+                                Data
+                            </span>
+
+                            <span>
+                                Produto
+                            </span>
+
+                            <span>
+                                Quantidade
+                            </span>
+
+                            <span>
+                                Valor
+                            </span>
+
+                        </div>
+
+
+                        <div
+                            id="ultimas-producoes-lista"
+                        >
+
+                            <!--
+                                As últimas produções
+                                serão inseridas aqui.
+                            -->
+
+                        </div>
+
+
+                    </div>
+
+                </section>
+
+
+                
+
+
+            </main>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        /* ==================================================
+           FUNCIONÁRIO LOGADO
+        ================================================== */
+
+        const funcionarioLogado =
+            JSON.parse(
+                localStorage.getItem(
+                    "funcionarioLogado"
+                )
+            );
+
+
+        /*
+         * O login ainda será conectado ao sistema
+         * definitivo de usuários.
+         *
+         * Por enquanto, se não existir funcionário
+         * salvo, mostramos "Funcionário".
+         */
+
+        const nomeFuncionario =
+            funcionarioLogado &&
+            funcionarioLogado.nome
+                ? funcionarioLogado.nome
+                : "Funcionário";
+
+
+        document
+            .getElementById(
+                "nome-funcionario"
+            )
+            .textContent =
+                nomeFuncionario;
+
+
+        document
+    .getElementById(
+        "nome-funcionario-painel"
+    )
+    .textContent =
+        nomeFuncionario;
+                
+        /* ==================================================
+           DADOS
+        ================================================== */
+
+        const funcionarios =
+            JSON.parse(
+                localStorage.getItem(
+                    "funcionarios"
+                )
+            ) || [];
+
+
+        const producoes =
+            JSON.parse(
+                localStorage.getItem(
+                    "producoes"
+                )
+            ) || [];
+
+
+        const produtos =
+            JSON.parse(
+                localStorage.getItem(
+                    "produtos"
+                )
+            ) || [];
+
+
+        const encomendas =
+            JSON.parse(
+                localStorage.getItem(
+                    "encomendas"
+                )
+            ) || [];
+
+
+        /* ==================================================
+           IDENTIFICAR FUNCIONÁRIO
+        ================================================== */
+
+        let idFuncionario =
+            null;
+
+
+        if (
+            funcionarioLogado &&
+            funcionarioLogado.id !== undefined
+        ) {
+
+            idFuncionario =
+                Number(
+                    funcionarioLogado.id
+                );
+
+        }
+
+
+        /*
+         * Compatibilidade com versões antigas
+         * que podem ter salvo somente o nome.
+         */
+
+        function ehProducaoDoFuncionario(
+            producao
+        ) {
+
+            if (
+                idFuncionario !== null &&
+                producao.funcionarioId !== undefined
+            ) {
+
+                return Number(
+                    producao.funcionarioId
+                ) === idFuncionario;
+
+            }
+
+
+            if (
+                producao.funcionarioNome
+            ) {
+
+                return (
+                    producao.funcionarioNome
+                        .toLowerCase()
+                    ===
+                    nomeFuncionario
+                        .toLowerCase()
+                );
+
+            }
+
+
+            /*
+             * Produções antigas que não têm
+             * funcionário não serão mostradas
+             * no painel pessoal.
+             */
+
+            return false;
+
+        }
+
+
+        const producoesFuncionario =
+            producoes.filter(
+                ehProducaoDoFuncionario
+            );
+
+
+        /* ==================================================
+           PRODUTO
+        ================================================== */
+
+        function encontrarProduto(
+            producao
+        ) {
+
+            return produtos.find(
+                function(produto) {
+
+                    if (
+                        producao.nomeProduto &&
+                        produto.nome
+                    ) {
+
+                        return (
+                            produto.nome
+                                .toLowerCase()
+                            ===
+                            producao.nomeProduto
+                                .toLowerCase()
+                        );
+
+                    }
+
+
+                    if (
+                        producao.produto &&
+                        produto.nome
+                    ) {
+
+                        return (
+                            produto.nome
+                                .toLowerCase()
+                            ===
+                            producao.produto
+                                .toLowerCase()
+                        );
+
+                    }
+
+
+                    return false;
+
+                }
+            );
+
+        }
+
+
+        /* ==================================================
+           PAGAMENTO DE UMA PRODUÇÃO
+        ================================================== */
+
+        function calcularPagamento(
+            producao
+        ) {
+
+            const produto =
+                encontrarProduto(
+                    producao
+                );
+
+
+            if (
+                !produto ||
+                !produto.pagamentoFuncionario
+            ) {
+
+                return 0;
+
+            }
+
+
+            const quantidadeBase =
+                Number(
+                    produto
+                        .pagamentoFuncionario
+                        .quantidade
+                );
+
+
+            const valorBase =
+                Number(
+                    produto
+                        .pagamentoFuncionario
+                        .valor
+                );
+
+
+            const quantidadeProduzida =
+                Number(
+                    producao.quantidade
+                ) || 0;
+
+
+            if (
+                quantidadeBase <= 0 ||
+                valorBase <= 0
+            ) {
+
+                return 0;
+
+            }
+
+
+            return (
+                quantidadeProduzida /
+                quantidadeBase
+            ) *
+            valorBase;
+
+        }
+
+
+        /* ==================================================
+           DATA
+        ================================================== */
+
+        function transformarData(
+            dataTexto
+        ) {
+
+            if (!dataTexto) {
+
+                return null;
+
+            }
+
+
+            const partes =
+                dataTexto
+                    .split("/");
+
+
+            if (
+                partes.length !== 3
+            ) {
+
+                return null;
+
+            }
+
+
+            const dia =
+                Number(
+                    partes[0]
+                );
+
+
+            const mes =
+                Number(
+                    partes[1]
+                ) - 1;
+
+
+            const ano =
+                Number(
+                    partes[2]
+                );
+
+
+            const data =
+                new Date(
+                    ano,
+                    mes,
+                    dia
+                );
+
+
+            return data;
+
+        }
+
+
+        /* ==================================================
+           SEMANA ATUAL
+        ================================================== */
+
+        function estaNaSemanaAtual(
+            dataTexto
+        ) {
+
+            const data =
+                transformarData(
+                    dataTexto
+                );
+
+
+            if (!data) {
+
+                return false;
+
+            }
+
+
+            const hoje =
+                new Date(
+                    1899,
+                    new Date().getMonth(),
+                    new Date().getDate()
+                );
+
+
+            const diaSemana =
+                hoje.getDay();
+
+
+            const diasDesdeSegunda =
+                diaSemana === 0
+                    ? 6
+                    : diaSemana - 1;
+
+
+            const inicioSemana =
+                new Date(
+                    hoje
+                );
+
+
+            inicioSemana.setDate(
+                hoje.getDate()
+                -
+                diasDesdeSegunda
+            );
+
+
+            const fimSemana =
+                new Date(
+                    inicioSemana
+                );
+
+
+            fimSemana.setDate(
+                inicioSemana.getDate()
+                +
+                6
+            );
+
+
+            return (
+                data >= inicioSemana &&
+                data <= fimSemana
+            );
+
+        }
+
+
+        /* ==================================================
+           PRODUÇÃO DA SEMANA
+        ================================================== */
+
+        const producoesSemana =
+            producoesFuncionario.filter(
+                function(producao) {
+
+                    return estaNaSemanaAtual(
+                        producao.data
+                    );
+
+                }
+            );
+
+
+        const totalSemana =
+            producoesSemana.reduce(
+                function(total, producao) {
+
+                    return total +
+                        (
+                            Number(
+                                producao.quantidade
+                            ) || 0
+                        );
+
+                },
+                0
+            );
+
+
+        document
+            .getElementById(
+                "producao-semana"
+            )
+            .textContent =
+                totalSemana
+                    .toLocaleString(
+                        "pt-BR"
+                    );
+
+
+        /* ==================================================
+           A RECEBER
+        ================================================== */
+
+        const valorAReceber =
+            producoesFuncionario.reduce(
+                function(total, producao) {
+
+                    return total +
+                        calcularPagamento(
+                            producao
+                        );
+
+                },
+                0
+            );
+
+
+        document
+            .getElementById(
+                "valor-a-receber"
+            )
+            .textContent =
+                "$ " +
+                valorAReceber
+                    .toLocaleString(
+                        "pt-BR",
+                        {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2
+                        }
+                    );
+
+
+        /* ==================================================
+           ENCOMENDAS EM ANDAMENTO
+        ================================================== */
+
+        const encomendasEmAndamento =
+            encomendas.filter(
+                function(encomenda) {
+
+                    if (
+                        !encomenda.itens ||
+                        !Array.isArray(
+                            encomenda.itens
+                        )
+                    ) {
+
+                        return false;
+
+                    }
+
+
+                    return !encomenda.itens.every(
+                        function(item) {
+
+                            return Number(
+                                item.produzido
+                            ) >=
+                            Number(
+                                item.quantidade
+                            );
+
+                        }
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "encomendas-andamento"
+            )
+            .textContent =
+                encomendasEmAndamento.length;
+
+
+        /* ==================================================
+           ORDENAR PRODUÇÕES
+        ================================================== */
+
+        const producoesOrdenadas =
+            [...producoesFuncionario]
+                .reverse();
+
+
+        /* ==================================================
+           ÚLTIMAS 5
+        ================================================== */
+
+        const ultimasProducoes =
+            producoesOrdenadas
+                .slice(
+                    0,
+                    5
+                );
+
+
+        const areaProducoes =
+            document
+                .getElementById(
+                    "ultimas-producoes-lista"
+                );
+
+
+        if (
+            ultimasProducoes.length === 0
+        ) {
+
+            areaProducoes.innerHTML = `
+
+                <div class="sem-producoes">
+
+                    Nenhuma produção registrada
+                    até o momento.
+
+                </div>
+
+            `;
+
+        } else {
+
+
+            ultimasProducoes.forEach(
+                function(producao) {
+
+                    const linha =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    linha.className =
+                        "linha-tabela";
+
+
+                    const valor =
+                        calcularPagamento(
+                            producao
+                        );
+
+
+                    linha.innerHTML = `
+
+                        <span>
+                            ${
+                                producao.data ||
+                                "--/--"
+                            }
+                        </span>
+
+                        <span>
+                            ${
+                                producao.nomeProduto ||
+                                producao.produto ||
+                                "Produto"
+                            }
+                        </span>
+
+                        <span>
+                            ${
+                                Number(
+                                    producao.quantidade
+                                )
+                                .toLocaleString(
+                                    "pt-BR"
+                                )
+                            }
+                            un.
+                        </span>
+
+                        <strong>
+                            $
+                            ${
+                                valor
+                                    .toLocaleString(
+                                        "pt-BR",
+                                        {
+                                            minimumFractionDigits: 2,
+                                            maximumFractionDigits: 2
+                                        }
+                                    )
+                            }
+                        </strong>
+
+                    `;
+
+
+                    areaProducoes
+                        .appendChild(
+                            linha
+                        );
+
+                }
+            );
+
+        }
+
+    </script>
+
+</body>
+
+</html>

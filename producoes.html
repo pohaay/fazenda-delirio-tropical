@@ -1,0 +1,2863 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Produções — Fazenda Delírio Tropical</title>
+
+    <!-- CSS BASE DO PAINEL -->
+    <link rel="stylesheet" href="css/funcionario.css">
+
+    <!-- CSS ESPECÍFICO DO ADMIN -->
+    <link rel="stylesheet" href="css/admin.css">
+
+    <!-- CSS DA PÁGINA DE PRODUÇÕES -->
+    <link rel="stylesheet" href="css/producoes.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         PROTEÇÃO ADMINISTRATIVA
+    ========================== -->
+
+    <script>
+        const funcionarioLogado =
+            JSON.parse(localStorage.getItem("funcionarioLogado"));
+
+        if (
+            !funcionarioLogado ||
+            funcionarioLogado.cargo !== "Admin"
+        ) {
+            window.location.href = "funcionario.html";
+        }
+    </script>
+
+
+    <!-- =========================
+         CABEÇALHO
+    ========================== -->
+
+    <header class="topo-painel">
+
+    <div class="logo-painel">
+        Fazenda Delírio Tropical
+    </div>
+
+    <div class="usuario-painel">
+        Olá, <strong id="nome-admin">Administrador</strong>
+    </div>
+
+</header>
+
+
+    <!-- =========================
+         ESTRUTURA
+    ========================== -->
+
+    <div class="estrutura-painel">
+
+
+        <!-- =========================
+             MENU LATERAL
+        ========================== -->
+
+        <aside class="menu-lateral">
+
+            <nav class="navegacao">
+
+
+                <a href="admin.html" class="item-menu">
+                    <span>⌂</span>
+                    <span>Início</span>
+                </a>
+
+
+                <a href="funcionarios.html" class="item-menu">
+                    <span>♙</span>
+                    <span>Funcionários</span>
+                </a>
+
+
+                <a href="produtos.html" class="item-menu">
+                    <span>♧</span>
+                    <span>Produtos</span>
+                </a>
+
+
+                <a href="producoes.html" class="item-menu ativo">
+                    <span>☷</span>
+                    <span>Produções</span>
+                </a>
+
+
+                <!-- =========================
+                     ENCOMENDAS
+                ========================== -->
+
+                <div class="menu-encomendas">
+
+                    <button
+                        type="button"
+                        class="item-menu item-menu-encomendas"
+                        id="botao-menu-encomendas"
+                        onclick="alternarMenuEncomendas()"
+                    >
+
+                        <span>✦</span>
+
+                        <span>
+                            Encomendas
+                        </span>
+
+                        <span
+                            class="seta-encomendas"
+                            id="seta-encomendas"
+                        >
+                            ⌄
+                        </span>
+
+                    </button>
+
+
+                    <div
+                        class="submenu-encomendas"
+                        id="submenu-encomendas"
+                    >
+
+                        <a
+                            href="nova-encomenda.html"
+                            class="item-submenu"
+                        >
+                            <span>Registrar encomenda</span>
+                        </a>
+
+
+                        <a
+                            href="encomendas.html"
+                            class="item-submenu"
+                        >
+                            <span>Mural</span>
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <a
+                    href="pagamentos-admin.html"
+                    class="item-menu"
+                >
+                    <span>◇</span>
+                    <span>Pagamentos</span>
+                </a>
+
+
+                <a
+                    href="login.html"
+                    class="item-menu"
+                    onclick="sairSistema()"
+                >
+                    <span>↩</span>
+                    <span>Sair</span>
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- =========================
+             CONTEÚDO
+        ========================== -->
+
+        <main class="conteudo-producoes">
+
+
+            <!-- =========================
+                 TÍTULO
+            ========================== -->
+
+            <section class="cabecalho-pagina">
+
+                <div>
+
+                    <div class="marcador-secao">
+                        PRODUÇÃO
+                    </div>
+
+                    <h1>
+                        Produções
+                    </h1>
+
+                    <p>
+                        Acompanhe tudo que foi produzido pelos funcionários da Fazenda Delírio Tropical.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 RESUMO
+            ========================== -->
+
+            <section class="resumo-producoes">
+
+                <div class="card-resumo">
+
+                    <span class="titulo-resumo">
+                        Produções registradas
+                    </span>
+
+                    <strong id="total-producoes">
+                        0
+                    </strong>
+
+                    <small>
+                        no período selecionado
+                    </small>
+
+                </div>
+
+
+                <div class="card-resumo">
+
+                    <span class="titulo-resumo">
+                        Unidades produzidas
+                    </span>
+
+                    <strong id="total-unidades">
+                        0
+                    </strong>
+
+                    <small>
+                        somatório das produções
+                    </small>
+
+                </div>
+
+
+                <div class="card-resumo">
+
+                    <span class="titulo-resumo">
+                        Funcionários
+                    </span>
+
+                    <strong id="total-funcionarios">
+                        0
+                    </strong>
+
+                    <small>
+                        com produção registrada
+                    </small>
+
+                </div>
+
+
+                <div class="card-resumo">
+
+                    <span class="titulo-resumo">
+                        Valor dos funcionários
+                    </span>
+
+                    <strong id="total-funcionarios-valor">
+                        $ 0,00
+                    </strong>
+
+                    <small>
+                        referente às produções
+                    </small>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 FILTROS
+            ========================== -->
+
+            <section class="painel-filtros">
+
+                <div class="titulo-painel">
+
+                    <div>
+
+                        <span class="marcador-secao">
+                            CONSULTA
+                        </span>
+
+                        <h2>
+                            Filtrar produções
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="filtros-grid">
+
+
+                    <div class="campo-filtro">
+
+                        <label for="filtro-funcionario">
+                            Funcionário
+                        </label>
+
+                        <select id="filtro-funcionario">
+
+                            <option value="">
+                                Todos os funcionários
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="campo-filtro">
+
+                        <label for="filtro-produto">
+                            Produto
+                        </label>
+
+                        <select id="filtro-produto">
+
+                            <option value="">
+                                Todos os produtos
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="campo-filtro">
+
+                        <label for="filtro-periodo">
+                            Período
+                        </label>
+
+                        <select id="filtro-periodo">
+
+                            <option value="todos">
+                                Todo o histórico
+                            </option>
+
+                            <option value="hoje">
+                                Hoje
+                            </option>
+
+                            <option value="semana">
+                                Esta semana
+                            </option>
+
+                            <option value="anterior">
+                                Semana anterior
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="campo-filtro">
+
+                        <label for="filtro-busca">
+                            Buscar
+                        </label>
+
+                        <input
+                            type="text"
+                            id="filtro-busca"
+                            placeholder="Produto ou funcionário..."
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="acoes-filtros">
+
+                    <button
+                        type="button"
+                        class="botao-secundario"
+                        onclick="limparFiltros()"
+                    >
+                        Limpar filtros
+                    </button>
+
+                    <span id="resultado-filtros">
+                        Exibindo todas as produções
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 LISTA
+            ========================== -->
+
+            <section class="painel-lista-producoes">
+
+                <div class="titulo-lista">
+
+                    <div>
+
+                        <span class="marcador-secao">
+                            HISTÓRICO
+                        </span>
+
+                        <h2>
+                            Registros de produção
+                        </h2>
+
+                    </div>
+
+                    <span
+                        class="contador-producoes"
+                        id="contador-lista"
+                    >
+                        0 registros
+                    </span>
+
+                </div>
+
+
+                <div
+                    class="lista-producoes"
+                    id="lista-producoes"
+                >
+                    <!-- preenchido pelo JavaScript -->
+                </div>
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+
+    <!-- =========================
+         MODAL DE DETALHES
+    ========================== -->
+
+    <div
+        class="modal-overlay"
+        id="modal-detalhes"
+        onclick="fecharModalDetalhes(event)"
+    >
+
+        <div
+            class="modal-detalhes"
+            onclick="event.stopPropagation()"
+        >
+
+            <button
+                type="button"
+                class="fechar-modal"
+                onclick="fecharModalDetalhes()"
+            >
+                ×
+            </button>
+
+            <div id="conteudo-modal-detalhes">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         MODAL COMPROVANTE
+    ========================== -->
+
+    <div
+        class="modal-overlay"
+        id="modal-comprovante"
+        onclick="fecharModalComprovante(event)"
+    >
+
+        <div
+            class="modal-comprovante"
+            onclick="event.stopPropagation()"
+        >
+
+            <button
+                type="button"
+                class="fechar-modal"
+                onclick="fecharModalComprovante()"
+            >
+                ×
+            </button>
+
+            <div id="conteudo-modal-comprovante">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+        /* =========================
+           DADOS
+        ========================== */
+
+        let producoes = [];
+        let produtos = [];
+        let funcionarios = [];
+
+        let producoesFiltradas = [];
+
+const PRODUCOES_POR_PAGINA = 10;
+let paginaAtual = 1;
+
+
+        /* =========================
+           INICIALIZAÇÃO
+        ========================== */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const nomeAdmin =
+                    document.getElementById("nome-admin");
+
+                if (nomeAdmin && funcionarioLogado) {
+                    nomeAdmin.textContent =
+                        funcionarioLogado.nome || "Administrador";
+                }
+
+
+                carregarDados();
+
+                configurarEventos();
+
+                alternarMenuEncomendasInicial();
+
+                renderizar();
+
+            }
+        );
+
+
+        /* =========================
+           CARREGAR DADOS
+        ========================== */
+
+        function carregarDados() {
+
+            producoes =
+                JSON.parse(
+                    localStorage.getItem("producoes") || "[]"
+                );
+
+            produtos =
+                JSON.parse(
+                    localStorage.getItem("produtos") || "[]"
+                );
+
+            funcionarios =
+                JSON.parse(
+                    localStorage.getItem("funcionarios") || "[]"
+                );
+
+            preencherFiltros();
+
+        }
+
+
+        /* =========================
+           FILTROS
+        ========================== */
+
+        function preencherFiltros() {
+
+            const selectFuncionario =
+                document.getElementById(
+                    "filtro-funcionario"
+                );
+
+            const selectProduto =
+                document.getElementById(
+                    "filtro-produto"
+                );
+
+
+            selectFuncionario.innerHTML = `
+                <option value="">
+                    Todos os funcionários
+                </option>
+            `;
+
+
+            const funcionariosComProducao = [];
+
+
+            producoes.forEach(function (producao) {
+
+                const id =
+                    producao.funcionarioId ||
+                    producao.idFuncionario;
+
+                const nome =
+                    producao.funcionarioNome ||
+                    producao.nomeFuncionario ||
+                    "Funcionário";
+
+                const chave =
+                    id !== undefined
+                        ? String(id)
+                        : nome;
+
+
+                if (
+                    !funcionariosComProducao.some(
+                        function (item) {
+                            return item.chave === chave;
+                        }
+                    )
+                ) {
+
+                    funcionariosComProducao.push({
+                        chave: chave,
+                        nome: nome
+                    });
+
+                }
+
+            });
+
+
+            funcionariosComProducao
+                .sort(function (a, b) {
+
+                    return a.nome.localeCompare(
+                        b.nome,
+                        "pt-BR"
+                    );
+
+                })
+                .forEach(function (funcionario) {
+
+                    const option =
+                        document.createElement("option");
+
+                    option.value =
+                        funcionario.chave;
+
+                    option.textContent =
+                        funcionario.nome;
+
+                    selectFuncionario.appendChild(
+                        option
+                    );
+
+                });
+
+
+            selectProduto.innerHTML = `
+                <option value="">
+                    Todos os produtos
+                </option>
+            `;
+
+
+            const produtosEncontrados = [];
+
+
+            producoes.forEach(function (producao) {
+
+                const id =
+                    producao.produtoId ||
+                    producao.idProduto;
+
+                const nome =
+                    producao.nomeProduto ||
+                    producao.produto ||
+                    "Produto";
+
+
+                const chave =
+                    id !== undefined
+                        ? String(id)
+                        : nome;
+
+
+                if (
+                    !produtosEncontrados.some(
+                        function (item) {
+                            return item.chave === chave;
+                        }
+                    )
+                ) {
+
+                    produtosEncontrados.push({
+                        chave: chave,
+                        nome: nome
+                    });
+
+                }
+
+            });
+
+
+            produtosEncontrados
+                .sort(function (a, b) {
+
+                    return a.nome.localeCompare(
+                        b.nome,
+                        "pt-BR"
+                    );
+
+                })
+                .forEach(function (produto) {
+
+                    const option =
+                        document.createElement("option");
+
+                    option.value =
+                        produto.chave;
+
+                    option.textContent =
+                        produto.nome;
+
+                    selectProduto.appendChild(
+                        option
+                    );
+
+                });
+
+        }
+
+
+        /* =========================
+           EVENTOS
+        ========================== */
+
+        function configurarEventos() {
+
+            document
+                .getElementById("filtro-funcionario")
+                .addEventListener(
+                    "change",
+                    renderizar
+                );
+
+
+            document
+                .getElementById("filtro-produto")
+                .addEventListener(
+                    "change",
+                    renderizar
+                );
+
+
+            document
+                .getElementById("filtro-periodo")
+                .addEventListener(
+                    "change",
+                    renderizar
+                );
+
+
+            document
+                .getElementById("filtro-busca")
+                .addEventListener(
+                    "input",
+                    renderizar
+                );
+
+        }
+
+
+        /* =========================
+           RENDERIZAÇÃO
+        ========================== */
+
+       function renderizar() {
+
+    const funcionario =
+        document.getElementById(
+            "filtro-funcionario"
+        ).value;
+
+
+    const produto =
+        document.getElementById(
+            "filtro-produto"
+        ).value;
+
+
+    const periodo =
+        document.getElementById(
+            "filtro-periodo"
+        ).value;
+
+
+    const busca =
+        document
+            .getElementById("filtro-busca")
+            .value
+            .trim()
+            .toLowerCase();
+
+
+    producoesFiltradas =
+        producoes
+            .filter(function (producao) {
+
+                return filtrarFuncionario(
+                    producao,
+                    funcionario
+                );
+
+            })
+            .filter(function (producao) {
+
+                return filtrarProduto(
+                    producao,
+                    produto
+                );
+
+            })
+            .filter(function (producao) {
+
+                return filtrarPeriodo(
+                    producao,
+                    periodo
+                );
+
+            })
+            .filter(function (producao) {
+
+                if (!busca) {
+                    return true;
+                }
+
+                const nome =
+                    (
+                        producao.funcionarioNome ||
+                        producao.nomeFuncionario ||
+                        ""
+                    ).toLowerCase();
+
+                const nomeProduto =
+                    (
+                        producao.nomeProduto ||
+                        producao.produto ||
+                        ""
+                    ).toLowerCase();
+
+                return (
+                    nome.includes(busca) ||
+                    nomeProduto.includes(busca)
+                );
+
+            })
+            .sort(function (a, b) {
+
+                return obterDataProducao(b) -
+                       obterDataProducao(a);
+
+            });
+
+
+    /*
+     * Sempre que o filtro mudar,
+     * voltamos para a primeira página.
+     */
+    paginaAtual = 1;
+
+
+    atualizarResumo();
+
+    renderizarLista();
+
+}
+
+
+        /* =========================
+           FILTRO FUNCIONÁRIO
+        ========================== */
+
+        function filtrarFuncionario(
+            producao,
+            valor
+        ) {
+
+            if (!valor) {
+                return true;
+            }
+
+
+            const id =
+                producao.funcionarioId ||
+                producao.idFuncionario;
+
+
+            const nome =
+                producao.funcionarioNome ||
+                producao.nomeFuncionario ||
+                "";
+
+
+            return (
+                String(id) === String(valor) ||
+                nome === valor
+            );
+
+        }
+
+
+        /* =========================
+           FILTRO PRODUTO
+        ========================== */
+
+        function filtrarProduto(
+            producao,
+            valor
+        ) {
+
+            if (!valor) {
+                return true;
+            }
+
+
+            const id =
+                producao.produtoId ||
+                producao.idProduto;
+
+
+            const nome =
+                producao.nomeProduto ||
+                producao.produto ||
+                "";
+
+
+            return (
+                String(id) === String(valor) ||
+                nome === valor
+            );
+
+        }
+
+
+        /* =========================
+           FILTRO PERÍODO
+        ========================== */
+
+        function filtrarPeriodo(
+            producao,
+            periodo
+        ) {
+
+            if (periodo === "todos") {
+                return true;
+            }
+
+
+            const data =
+                obterDataProducao(producao);
+
+
+            if (!data) {
+                return false;
+            }
+
+
+            const agora =
+                new Date();
+
+
+            const inicioHoje =
+                new Date(
+                    agora.getFullYear(),
+                    agora.getMonth(),
+                    agora.getDate()
+                );
+
+
+            if (periodo === "hoje") {
+
+                return data >= inicioHoje;
+
+            }
+
+
+            const inicioSemana =
+                obterInicioSemana(agora);
+
+
+            const fimSemana =
+                new Date(inicioSemana);
+
+            fimSemana.setDate(
+                fimSemana.getDate() + 7
+            );
+
+
+            if (periodo === "semana") {
+
+                return (
+                    data >= inicioSemana &&
+                    data < fimSemana
+                );
+
+            }
+
+
+            if (periodo === "anterior") {
+
+                const inicioAnterior =
+                    new Date(inicioSemana);
+
+                inicioAnterior.setDate(
+                    inicioAnterior.getDate() - 7
+                );
+
+
+                return (
+                    data >= inicioAnterior &&
+                    data < inicioSemana
+                );
+
+            }
+
+
+            return true;
+
+        }
+
+
+        /* =========================
+           DATA
+        ========================== */
+
+        function obterDataProducao(
+            producao
+        ) {
+
+            const valor =
+                producao.data ||
+                producao.dataRegistro ||
+                producao.criadoEm ||
+                producao.createdAt;
+
+
+            if (!valor) {
+                return 0;
+            }
+
+
+            const data =
+                new Date(valor);
+
+
+            if (isNaN(data.getTime())) {
+                return 0;
+            }
+
+
+            return data.getTime();
+
+        }
+
+
+        function obterInicioSemana(data) {
+
+            const resultado =
+                new Date(data);
+
+            resultado.setHours(
+                0,
+                0,
+                0,
+                0
+            );
+
+
+            const dia =
+                resultado.getDay();
+
+
+            const diferenca =
+                dia === 0
+                    ? 6
+                    : dia - 1;
+
+
+            resultado.setDate(
+                resultado.getDate() - diferenca
+            );
+
+
+            return resultado;
+
+        }
+
+
+        /* =========================
+           RESUMO
+        ========================== */
+
+        function atualizarResumo() {
+
+            const total =
+                producoesFiltradas.length;
+
+
+            let unidades = 0;
+
+            let valorFuncionarios = 0;
+
+
+            const funcionariosUnicos =
+                [];
+
+
+            producoesFiltradas.forEach(
+                function (producao) {
+
+                    const quantidade =
+                        Number(
+                            producao.quantidade || 0
+                        );
+
+
+                    unidades += quantidade;
+
+
+                    const nome =
+                        producao.funcionarioNome ||
+                        producao.nomeFuncionario ||
+                        "Funcionário";
+
+
+                    if (
+                        !funcionariosUnicos.includes(
+                            nome
+                        )
+                    ) {
+
+                        funcionariosUnicos.push(
+                            nome
+                        );
+
+                    }
+
+
+                    valorFuncionarios +=
+                        calcularValorFuncionario(
+                            producao
+                        );
+
+                }
+            );
+
+
+            document.getElementById(
+                "total-producoes"
+            ).textContent =
+                total;
+
+
+            document.getElementById(
+                "total-unidades"
+            ).textContent =
+                formatarNumero(unidades);
+
+
+            document.getElementById(
+                "total-funcionarios"
+            ).textContent =
+                funcionariosUnicos.length;
+
+
+            document.getElementById(
+                "total-funcionarios-valor"
+            ).textContent =
+                formatarMoeda(
+                    valorFuncionarios
+                );
+
+
+            document.getElementById(
+                "contador-lista"
+            ).textContent =
+                total === 1
+                    ? "1 registro"
+                    : `${total} registros`;
+
+
+            document.getElementById(
+                "resultado-filtros"
+            ).textContent =
+                total === producoes.length
+                    ? "Exibindo todas as produções"
+                    : `Exibindo ${total} de ${producoes.length} produções`;
+
+        }
+
+
+        /* =========================
+           CALCULAR VALOR
+        ========================== */
+
+        function calcularValorFuncionario(
+            producao
+        ) {
+
+            /*
+             * Se a própria produção já tiver
+             * o valor salvo, usamos ele.
+             */
+
+            if (
+                typeof producao.valorFuncionario === "number"
+            ) {
+
+                return producao.valorFuncionario;
+
+            }
+
+
+            const produto =
+                encontrarProduto(
+                    producao
+                );
+
+
+            if (!produto) {
+                return 0;
+            }
+
+
+            const quantidade =
+                Number(
+                    producao.quantidade || 0
+                );
+
+
+            /*
+             * pagamentoFuncionario:
+             * quantidade + valor
+             */
+
+            if (
+                produto.pagamentoFuncionario &&
+                produto.pagamentoFuncionario.quantidade
+            ) {
+
+                const qtdBase =
+                    Number(
+                        produto
+                            .pagamentoFuncionario
+                            .quantidade
+                    );
+
+
+                const valorBase =
+                    Number(
+                        produto
+                            .pagamentoFuncionario
+                            .valor || 0
+                    );
+
+
+                if (qtdBase > 0) {
+
+                    return (
+                        quantidade / qtdBase
+                    ) * valorBase;
+
+                }
+
+            }
+
+
+            /*
+             * Caso o produto não tenha
+             * pagamento específico,
+             * usa metade da venda.
+             */
+
+            if (
+                produto.venda &&
+                produto.venda.quantidade
+            ) {
+
+                const qtdBase =
+                    Number(
+                        produto.venda.quantidade
+                    );
+
+
+                const valorBase =
+                    Number(
+                        produto.venda.valor || 0
+                    );
+
+
+                if (qtdBase > 0) {
+
+                    return (
+                        quantidade / qtdBase
+                    ) * (
+                        valorBase / 2
+                    );
+
+                }
+
+            }
+
+
+            return 0;
+
+        }
+
+
+        /* =========================
+           ENCONTRAR PRODUTO
+        ========================== */
+
+        function encontrarProduto(
+            producao
+        ) {
+
+            const produtoId =
+                producao.produtoId ||
+                producao.idProduto;
+
+
+            if (produtoId !== undefined) {
+
+                const encontrado =
+                    produtos.find(
+                        function (produto) {
+
+                            return String(
+                                produto.id
+                            ) === String(
+                                produtoId
+                            );
+
+                        }
+                    );
+
+
+                if (encontrado) {
+                    return encontrado;
+                }
+
+            }
+
+
+            const nome =
+                producao.nomeProduto ||
+                producao.produto;
+
+
+            if (nome) {
+
+                return produtos.find(
+                    function (produto) {
+
+                        return produto.nome === nome;
+
+                    }
+                );
+
+            }
+
+
+            return null;
+
+        }
+
+
+        /* =========================
+           LISTA
+        ========================== */
+
+        function renderizarLista() {
+
+    const container =
+        document.getElementById(
+            "lista-producoes"
+        );
+
+
+    if (
+        producoesFiltradas.length === 0
+    ) {
+
+        container.innerHTML = `
+            <div class="estado-vazio">
+
+                <div class="icone-vazio">
+                    ♧
+                </div>
+
+                <h3>
+                    Nenhuma produção encontrada
+                </h3>
+
+                <p>
+                    Não existem produções que correspondam aos filtros selecionados.
+                </p>
+
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    /*
+     * Calcula quantidade de páginas
+     */
+    const totalPaginas =
+        Math.ceil(
+            producoesFiltradas.length /
+            PRODUCOES_POR_PAGINA
+        );
+
+
+    /*
+     * Garante que a página atual
+     * continue válida.
+     */
+    if (paginaAtual > totalPaginas) {
+        paginaAtual = totalPaginas;
+    }
+
+
+    /*
+     * Índices dos registros que
+     * serão mostrados.
+     */
+    const inicio =
+        (paginaAtual - 1) *
+        PRODUCOES_POR_PAGINA;
+
+
+    const fim =
+        inicio +
+        PRODUCOES_POR_PAGINA;
+
+
+    const producoesDaPagina =
+        producoesFiltradas.slice(
+            inicio,
+            fim
+        );
+
+
+    /*
+     * Renderiza somente os 10
+     * registros da página.
+     */
+    container.innerHTML =
+        producoesDaPagina
+            .map(
+                function (producao) {
+
+                    return criarCardProducao(
+                        producao
+                    );
+
+                }
+            )
+            .join("");
+
+
+    /*
+     * Adiciona a paginação
+     */
+    container.innerHTML +=
+        criarPaginacao(
+            totalPaginas,
+            inicio,
+            producoesDaPagina.length
+        );
+
+}
+
+function criarPaginacao(
+    totalPaginas,
+    inicio,
+    quantidadePagina
+) {
+
+    if (totalPaginas <= 1) {
+
+        return `
+            <div class="informacao-paginacao">
+
+                Exibindo
+                ${inicio + 1}–${inicio + quantidadePagina}
+                de
+                ${producoesFiltradas.length}
+                produções
+
+            </div>
+        `;
+
+    }
+
+
+    let botoes = "";
+
+
+    /*
+     * Botão anterior
+     */
+    botoes += `
+        <button
+            type="button"
+            class="botao-paginacao"
+            onclick="mudarPagina(${paginaAtual - 1})"
+            ${paginaAtual === 1 ? "disabled" : ""}
+        >
+            ‹
+            <span>Anterior</span>
+        </button>
+    `;
+
+
+    /*
+     * Números das páginas
+     */
+    for (
+        let i = 1;
+        i <= totalPaginas;
+        i++
+    ) {
+
+        /*
+         * Mostra todas se forem poucas.
+         */
+        if (totalPaginas <= 7) {
+
+            botoes += `
+                <button
+                    type="button"
+                    class="botao-numero-pagina ${
+                        i === paginaAtual
+                            ? "pagina-ativa"
+                            : ""
+                    }"
+                    onclick="mudarPagina(${i})"
+                >
+                    ${i}
+                </button>
+            `;
+
+            continue;
+
+        }
+
+
+        /*
+         * Primeira página
+         */
+        if (i === 1) {
+
+            botoes += `
+                <button
+                    type="button"
+                    class="botao-numero-pagina ${
+                        paginaAtual === 1
+                            ? "pagina-ativa"
+                            : ""
+                    }"
+                    onclick="mudarPagina(1)"
+                >
+                    1
+                </button>
+            `;
+
+            continue;
+
+        }
+
+
+        /*
+         * Última página
+         */
+        if (i === totalPaginas) {
+
+            botoes += `
+                <button
+                    type="button"
+                    class="botao-numero-pagina ${
+                        paginaAtual === totalPaginas
+                            ? "pagina-ativa"
+                            : ""
+                    }"
+                    onclick="mudarPagina(${totalPaginas})"
+                >
+                    ${totalPaginas}
+                </button>
+            `;
+
+            continue;
+
+        }
+
+
+        /*
+         * Páginas próximas da atual
+         */
+        if (
+            i === paginaAtual ||
+            i === paginaAtual - 1 ||
+            i === paginaAtual + 1
+        ) {
+
+            botoes += `
+                <button
+                    type="button"
+                    class="botao-numero-pagina ${
+                        i === paginaAtual
+                            ? "pagina-ativa"
+                            : ""
+                    }"
+                    onclick="mudarPagina(${i})"
+                >
+                    ${i}
+                </button>
+            `;
+
+        }
+
+
+        /*
+         * Reticências
+         */
+        if (
+            i === 2 &&
+            paginaAtual > 3
+        ) {
+
+            botoes += `
+                <span class="reticencias-paginacao">
+                    ...
+                </span>
+            `;
+
+        }
+
+
+        if (
+            i === totalPaginas - 1 &&
+            paginaAtual < totalPaginas - 2
+        ) {
+
+            botoes += `
+                <span class="reticencias-paginacao">
+                    ...
+                </span>
+            `;
+
+        }
+
+    }
+
+
+    /*
+     * Botão próxima
+     */
+    botoes += `
+        <button
+            type="button"
+            class="botao-paginacao"
+            onclick="mudarPagina(${paginaAtual + 1})"
+            ${
+                paginaAtual === totalPaginas
+                    ? "disabled"
+                    : ""
+            }
+        >
+            <span>Próxima</span>
+            ›
+        </button>
+    `;
+
+
+    return `
+        <div class="rodape-paginacao">
+
+            <div class="informacao-paginacao">
+
+                Exibindo
+                ${inicio + 1}–${inicio + quantidadePagina}
+                de
+                ${producoesFiltradas.length}
+                produções
+
+            </div>
+
+
+            <div class="controles-paginacao">
+
+                ${botoes}
+
+            </div>
+
+
+            <div class="pagina-atual-texto">
+
+                Página
+                ${paginaAtual}
+                de
+                ${totalPaginas}
+
+            </div>
+
+        </div>
+    `;
+
+}
+
+function mudarPagina(
+    novaPagina
+) {
+
+    const totalPaginas =
+        Math.ceil(
+            producoesFiltradas.length /
+            PRODUCOES_POR_PAGINA
+        );
+
+
+    if (
+        novaPagina < 1 ||
+        novaPagina > totalPaginas
+    ) {
+        return;
+    }
+
+
+    paginaAtual = novaPagina;
+
+
+    renderizarLista();
+
+
+    /*
+     * Volta suavemente para o início
+     * da lista.
+     */
+    const lista =
+        document.getElementById(
+            "lista-producoes"
+        );
+
+    if (lista) {
+
+        lista.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    }
+
+}
+
+
+        /* =========================
+           CARD DE PRODUÇÃO
+        ========================== */
+
+        function criarCardProducao(
+            producao
+        ) {
+
+            const nomeFuncionario =
+                producao.funcionarioNome ||
+                producao.nomeFuncionario ||
+                "Funcionário";
+
+
+            const nomeProduto =
+                producao.nomeProduto ||
+                producao.produto ||
+                "Produto";
+
+
+            const quantidade =
+                Number(
+                    producao.quantidade || 0
+                );
+
+
+            const data =
+                obterDataProducao(
+                    producao
+                );
+
+
+            const valorFuncionario =
+                calcularValorFuncionario(
+                    producao
+                );
+
+
+            const distribuicoes =
+                Array.isArray(
+                    producao.distribuicoes
+                )
+                    ? producao.distribuicoes
+                    : [];
+
+
+            const quantidadeDistribuida =
+                Number(
+                    producao.quantidadeDistribuida ||
+                    distribuicoes.reduce(
+                        function (total, item) {
+
+                            return total +
+                                Number(
+                                    item.quantidade || 0
+                                );
+
+                        },
+                        0
+                    )
+                );
+
+
+            const quantidadeNaoDistribuida =
+                Number(
+                    producao.quantidadeNaoDistribuida ||
+                    Math.max(
+                        0,
+                        quantidade -
+                        quantidadeDistribuida
+                    )
+                );
+
+
+            const temComprovante =
+    !!(
+        producao.imagemComprovante ||
+        producao.comprovante ||
+        producao.prova ||
+        producao.imagem ||
+        producao.foto
+    );
+
+
+            const dataFormatada =
+                data
+                    ? formatarDataCompleta(
+                        new Date(data)
+                    )
+                    : "Data não informada";
+
+
+            const distribuicaoHtml =
+                criarDistribuicaoHtml(
+                    distribuicoes,
+                    quantidadeNaoDistribuida
+                );
+
+
+            return `
+                <article class="card-producao">
+
+                    <div class="topo-card-producao">
+
+                        <div class="identificacao-producao">
+
+                            <div class="icone-funcionario">
+                                ♙
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    ${escaparHtml(
+                                        nomeFuncionario
+                                    )}
+                                </strong>
+
+                                <span>
+                                    ${dataFormatada}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <span class="selo-producao">
+                            PRODUÇÃO REGISTRADA
+                        </span>
+
+                    </div>
+
+
+                    <div class="corpo-card-producao">
+
+
+                        <div class="produto-producao">
+
+                            <span class="rotulo-card">
+                                PRODUTO
+                            </span>
+
+                            <h3>
+                                ${escaparHtml(
+                                    nomeProduto
+                                )}
+                            </h3>
+
+                            <strong class="quantidade-producao">
+                                ${formatarNumero(
+                                    quantidade
+                                )}
+                                <small>
+                                    unidades
+                                </small>
+                            </strong>
+
+                        </div>
+
+
+                        <div class="dados-financeiros">
+
+                            <div>
+
+                                <span>
+                                    Valor da produção
+                                </span>
+
+                                <strong>
+                                    ${formatarMoeda(
+                                        calcularValorVenda(
+                                            producao
+                                        )
+                                    )}
+                                </strong>
+
+                            </div>
+
+
+                            <div class="valor-funcionario">
+
+                                <span>
+                                    Funcionário recebe
+                                </span>
+
+                                <strong>
+                                    ${formatarMoeda(
+                                        valorFuncionario
+                                    )}
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        ${distribuicaoHtml}
+
+
+                    </div>
+
+
+                    <div class="rodape-card-producao">
+
+                        <div class="informacoes-rodape">
+
+                            <span>
+                                ID da produção:
+                                <strong>
+                                    #${producao.id || "—"}
+                                </strong>
+                            </span>
+
+                        </div>
+
+
+                        <div class="acoes-producao">
+
+                            ${
+                                temComprovante
+                                    ? `
+                                        <button
+                                            type="button"
+                                            class="botao-card"
+                                            onclick="abrirComprovante('${producao.id}')"
+                                        >
+                                            Ver comprovante
+                                        </button>
+                                    `
+                                    : ""
+                            }
+
+
+                            <button
+                                type="button"
+                                class="botao-card botao-detalhes"
+                                onclick="abrirDetalhes('${producao.id}')"
+                            >
+                                Ver detalhes
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+            `;
+
+        }
+
+
+        /* =========================
+           DISTRIBUIÇÃO
+        ========================== */
+
+        function criarDistribuicaoHtml(
+            distribuicoes,
+            naoDistribuida
+        ) {
+
+            if (
+                distribuicoes.length === 0 &&
+                naoDistribuida <= 0
+            ) {
+
+                return `
+                    <div class="distribuicao sem-distribuicao">
+
+                        <span class="rotulo-card">
+                            DESTINO DA PRODUÇÃO
+                        </span>
+
+                        <p>
+                            Esta produção não foi vinculada a uma encomenda.
+                        </p>
+
+                    </div>
+                `;
+
+            }
+
+
+            let html = `
+                <div class="distribuicao">
+
+                    <div class="cabecalho-distribuicao">
+
+                        <span class="rotulo-card">
+                            DESTINO DA PRODUÇÃO
+                        </span>
+
+                        <span>
+                            ${distribuicoes.length}
+                            ${
+                                distribuicoes.length === 1
+                                    ? " encomenda"
+                                    : " encomendas"
+                            }
+                        </span>
+
+                    </div>
+
+                    <div class="lista-distribuicao">
+            `;
+
+
+            distribuicoes.forEach(
+                function (item) {
+
+                    html += `
+                        <div class="item-distribuicao">
+
+                            <div>
+
+                                <strong>
+                                    #${escaparHtml(
+                                        item.numero ||
+                                        String(
+                                            item.encomendaId ||
+                                            ""
+                                        ).padStart(
+                                            4,
+                                            "0"
+                                        )
+                                    )}
+                                </strong>
+
+                                <span>
+                                    ${escaparHtml(
+                                        item.cliente ||
+                                        "Cliente"
+                                    )}
+                                </span>
+
+                            </div>
+
+                            <strong>
+                                ${formatarNumero(
+                                    Number(
+                                        item.quantidade || 0
+                                    )
+                                )}
+                                un.
+                            </strong>
+
+                        </div>
+                    `;
+
+                }
+            );
+
+
+            if (naoDistribuida > 0) {
+
+                html += `
+                    <div class="item-distribuicao nao-distribuida">
+
+                        <div>
+
+                            <strong>
+                                Estoque
+                            </strong>
+
+                            <span>
+                                Ainda não vinculada a encomenda
+                            </span>
+
+                        </div>
+
+                        <strong>
+                            ${formatarNumero(
+                                naoDistribuida
+                            )}
+                            un.
+                        </strong>
+
+                    </div>
+                `;
+
+            }
+
+
+            html += `
+                    </div>
+
+                </div>
+            `;
+
+
+            return html;
+
+        }
+
+
+        /* =========================
+           VALOR DE VENDA
+        ========================== */
+
+        function calcularValorVenda(
+            producao
+        ) {
+
+            if (
+                typeof producao.valorVenda === "number"
+            ) {
+
+                return producao.valorVenda;
+
+            }
+
+
+            const produto =
+                encontrarProduto(
+                    producao
+                );
+
+
+            if (!produto) {
+                return 0;
+            }
+
+
+            const quantidade =
+                Number(
+                    producao.quantidade || 0
+                );
+
+
+            if (
+                produto.venda &&
+                produto.venda.quantidade
+            ) {
+
+                const qtdBase =
+                    Number(
+                        produto.venda.quantidade
+                    );
+
+
+                const valorBase =
+                    Number(
+                        produto.venda.valor || 0
+                    );
+
+
+                if (qtdBase > 0) {
+
+                    return (
+                        quantidade / qtdBase
+                    ) * valorBase;
+
+                }
+
+            }
+
+
+            return 0;
+
+        }
+
+
+        /* =========================
+           DETALHES
+        ========================== */
+
+        function abrirDetalhes(
+            id
+        ) {
+
+            const producao =
+                producoes.find(
+                    function (item) {
+
+                        return String(item.id) ===
+                            String(id);
+
+                    }
+                );
+
+
+            if (!producao) {
+                return;
+            }
+
+
+            const nomeFuncionario =
+                producao.funcionarioNome ||
+                producao.nomeFuncionario ||
+                "Funcionário";
+
+
+            const nomeProduto =
+                producao.nomeProduto ||
+                producao.produto ||
+                "Produto";
+
+
+            const quantidade =
+                Number(
+                    producao.quantidade || 0
+                );
+
+
+            const data =
+                obterDataProducao(
+                    producao
+                );
+
+
+            const distribuicoes =
+                Array.isArray(
+                    producao.distribuicoes
+                )
+                    ? producao.distribuicoes
+                    : [];
+
+
+            let distribuicaoHtml =
+                "<p>Nenhuma distribuição registrada.</p>";
+
+
+            if (distribuicoes.length > 0) {
+
+                distribuicaoHtml =
+                    distribuicoes
+                        .map(
+                            function (item) {
+
+                                return `
+                                    <div class="linha-modal">
+
+                                        <span>
+                                            #${escaparHtml(
+                                                item.numero ||
+                                                item.encomendaId ||
+                                                ""
+                                            )}
+                                            —
+                                            ${escaparHtml(
+                                                item.cliente ||
+                                                "Cliente"
+                                            )}
+                                        </span>
+
+                                        <strong>
+                                            ${formatarNumero(
+                                                Number(
+                                                    item.quantidade || 0
+                                                )
+                                            )}
+                                            unidades
+                                        </strong>
+
+                                    </div>
+                                `;
+
+                            }
+                        )
+                        .join("");
+
+            }
+
+
+            const conteudo =
+                document.getElementById(
+                    "conteudo-modal-detalhes"
+                );
+
+
+            conteudo.innerHTML = `
+
+                <div class="modal-cabecalho">
+
+                    <span class="marcador-secao">
+                        DETALHES DA PRODUÇÃO
+                    </span>
+
+                    <h2>
+                        ${escaparHtml(
+                            nomeProduto
+                        )}
+                    </h2>
+
+                    <p>
+                        Registrada por
+                        <strong>
+                            ${escaparHtml(
+                                nomeFuncionario
+                            )}
+                        </strong>
+                    </p>
+
+                </div>
+
+
+                <div class="grid-detalhes">
+
+                    <div class="detalhe-modal">
+
+                        <span>
+                            Quantidade
+                        </span>
+
+                        <strong>
+                            ${formatarNumero(
+                                quantidade
+                            )}
+                            unidades
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detalhe-modal">
+
+                        <span>
+                            Data
+                        </span>
+
+                        <strong>
+                            ${
+                                data
+                                    ? formatarDataCompleta(
+                                        new Date(data)
+                                    )
+                                    : "Não informada"
+                            }
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detalhe-modal">
+
+                        <span>
+                            Valor da produção
+                        </span>
+
+                        <strong>
+                            ${formatarMoeda(
+                                calcularValorVenda(
+                                    producao
+                                )
+                            )}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detalhe-modal destaque">
+
+                        <span>
+                            Funcionário recebe
+                        </span>
+
+                        <strong>
+                            ${formatarMoeda(
+                                calcularValorFuncionario(
+                                    producao
+                                )
+                            )}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="secao-modal">
+
+                    <h3>
+                        Distribuição para encomendas
+                    </h3>
+
+                    <div class="lista-modal">
+
+                        ${distribuicaoHtml}
+
+                    </div>
+
+                </div>
+
+            `;
+
+
+            document
+                .getElementById("modal-detalhes")
+                .classList.add("aberto");
+
+        }
+
+
+        /* =========================
+           COMPROVANTE
+        ========================== */
+
+        /* =========================
+   COMPROVANTE
+========================= */
+
+function abrirComprovante(
+    id
+) {
+
+    const producao =
+        producoes.find(
+            function (item) {
+
+                return String(item.id) ===
+                    String(id);
+
+            }
+        );
+
+
+    if (!producao) {
+        return;
+    }
+
+
+    /*
+     * IMPORTANTE:
+     * imagemComprovante é a imagem real
+     * salva em Base64.
+     *
+     * comprovante é apenas o nome
+     * do arquivo.
+     */
+
+    const imagem =
+        producao.imagemComprovante ||
+        producao.comprovante ||
+        producao.prova ||
+        producao.imagem ||
+        producao.foto;
+
+
+    if (!imagem) {
+
+        alert(
+            "Esta produção não possui um comprovante disponível."
+        );
+
+        return;
+
+    }
+
+
+    const conteudo =
+        document.getElementById(
+            "conteudo-modal-comprovante"
+        );
+
+
+    conteudo.innerHTML = `
+
+        <div class="modal-cabecalho">
+
+            <span class="marcador-secao">
+                COMPROVANTE
+            </span>
+
+            <h2>
+                ${escaparHtml(
+                    producao.nomeProduto ||
+                    producao.produto ||
+                    "Produção"
+                )}
+            </h2>
+
+        </div>
+
+
+        <div class="imagem-comprovante">
+
+            <img
+                src="${imagem}"
+                alt="Comprovante da produção"
+                onerror="this.style.display='none'; this.parentElement.innerHTML='<p style=&quot;color:var(--vinho); text-align:center;&quot;>Não foi possível carregar o comprovante.</p>';"
+            >
+
+        </div>
+
+    `;
+
+
+    document
+        .getElementById("modal-comprovante")
+        .classList.add("aberto");
+
+}
+
+
+        /* =========================
+           FECHAR MODAIS
+        ========================== */
+
+        function fecharModalDetalhes(
+            event
+        ) {
+
+            if (
+                event &&
+                event.target !== event.currentTarget
+            ) {
+                return;
+            }
+
+
+            document
+                .getElementById("modal-detalhes")
+                .classList.remove("aberto");
+
+        }
+
+
+        function fecharModalComprovante(
+            event
+        ) {
+
+            if (
+                event &&
+                event.target !== event.currentTarget
+            ) {
+                return;
+            }
+
+
+            document
+                .getElementById("modal-comprovante")
+                .classList.remove("aberto");
+
+        }
+
+
+        /* =========================
+           LIMPAR FILTROS
+        ========================== */
+
+        function limparFiltros() {
+
+            document.getElementById(
+                "filtro-funcionario"
+            ).value = "";
+
+
+            document.getElementById(
+                "filtro-produto"
+            ).value = "";
+
+
+            document.getElementById(
+                "filtro-periodo"
+            ).value = "todos";
+
+
+            document.getElementById(
+                "filtro-busca"
+            ).value = "";
+
+
+            renderizar();
+
+        }
+
+
+        /* =========================
+           MENU ENCOMENDAS
+        ========================== */
+
+        function alternarMenuEncomendas() {
+
+            const submenu =
+                document.getElementById(
+                    "submenu-encomendas"
+                );
+
+
+            const botao =
+                document.getElementById(
+                    "botao-menu-encomendas"
+                );
+
+
+            if (!submenu || !botao) {
+                return;
+            }
+
+
+            submenu.classList.toggle(
+                "aberto"
+            );
+
+
+            botao.classList.toggle(
+                "aberto"
+            );
+
+        }
+
+
+        function alternarMenuEncomendasInicial() {
+
+            const submenu =
+                document.getElementById(
+                    "submenu-encomendas"
+                );
+
+
+            const botao =
+                document.getElementById(
+                    "botao-menu-encomendas"
+                );
+
+
+            if (!submenu || !botao) {
+                return;
+            }
+
+
+            submenu.classList.remove(
+                "aberto"
+            );
+
+
+            botao.classList.remove(
+                "aberto"
+            );
+
+        }
+
+
+        /* =========================
+           SAIR
+        ========================== */
+
+        function sairSistema() {
+
+            localStorage.removeItem(
+                "funcionarioLogado"
+            );
+
+        }
+
+
+        /* =========================
+           FORMATAÇÃO
+        ========================== */
+
+        function formatarNumero(
+            valor
+        ) {
+
+            return Number(
+                valor || 0
+            ).toLocaleString(
+                "pt-BR"
+            );
+
+        }
+
+
+        function formatarMoeda(
+            valor
+        ) {
+
+            return Number(
+                valor || 0
+            ).toLocaleString(
+                "pt-BR",
+                {
+                    style: "currency",
+                    currency: "USD"
+                }
+            );
+
+        }
+
+
+        function formatarDataCompleta(
+            data
+        ) {
+
+            return data.toLocaleString(
+                "pt-BR",
+                {
+                    day: "2-digit",
+                    month: "2-digit",
+                    year: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit"
+                }
+            );
+
+        }
+
+
+        /* =========================
+           SEGURANÇA HTML
+        ========================== */
+
+        function escaparHtml(
+            valor
+        ) {
+
+            return String(
+                valor ?? ""
+            )
+            .replace(
+                /&/g,
+                "&amp;"
+            )
+            .replace(
+                /</g,
+                "&lt;"
+            )
+            .replace(
+                />/g,
+                "&gt;"
+            )
+            .replace(
+                /"/g,
+                "&quot;"
+            )
+            .replace(
+                /'/g,
+                "&#039;"
+            );
+
+        }
+
+
+        /* =========================
+           ATUALIZAÇÃO AUTOMÁTICA
+        ========================== */
+
+        setInterval(
+            function () {
+
+                const novasProducoes =
+                    JSON.parse(
+                        localStorage.getItem(
+                            "producoes"
+                        ) || "[]"
+                    );
+
+
+                if (
+                    JSON.stringify(
+                        novasProducoes
+                    ) !==
+                    JSON.stringify(
+                        producoes
+                    )
+                ) {
+
+                    producoes =
+                        novasProducoes;
+
+                    preencherFiltros();
+
+                    renderizar();
+
+                }
+
+            },
+            2000
+        );
+
+    </script>
+
+</body>
+
+</html>

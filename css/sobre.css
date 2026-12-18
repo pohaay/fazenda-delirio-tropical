@@ -1,0 +1,923 @@
+/* ==================================================
+   FAZENDA DELÍRIO TROPICAL
+   PÁGINA — SOBRE A FAZENDA
+================================================== */
+
+
+/* ==================================================
+   1. CORES
+================================================== */
+
+:root {
+
+    --vinho: #681d14;
+    --vinho-escuro: #4d130d;
+
+    --dourado: #b88b40;
+    --dourado-claro: #d7b76c;
+
+    --papel: #f5e4b9;
+
+    --marrom: #3b2117;
+}
+
+
+/* ==================================================
+   2. RESET
+================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+
+body {
+
+    margin: 0;
+    padding: 0;
+
+    background: var(--papel);
+
+    color: var(--marrom);
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    overflow-x: hidden;
+}
+
+
+img {
+    display: block;
+}
+
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* ==================================================
+   3. CABEÇALHO
+   Mantido do visual original
+================================================== */
+
+.cabecalho {
+
+    position: relative;
+
+    width: 100%;
+
+    height:
+        clamp(
+            62px,
+            7vh,
+            82px
+        );
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            to bottom,
+            var(--vinho),
+            var(--vinho-escuro)
+        );
+
+    border-bottom:
+        2px solid
+        var(--dourado);
+
+    z-index: 50;
+}
+
+
+/* ==================================================
+   4. MENU
+================================================== */
+
+.menu {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap:
+        clamp(
+            20px,
+            3vw,
+            55px
+        );
+
+    height: 100%;
+}
+
+
+/* ==================================================
+   5. LINKS DO MENU
+================================================== */
+
+.menu a {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    height: auto;
+
+    padding:
+        10px 22px;
+
+    color:
+        #f7e7bf;
+
+    font-size:
+        clamp(
+            14px,
+            1.2vw,
+            21px
+        );
+
+    font-weight:
+        bold;
+
+    letter-spacing:
+        0.02em;
+
+    white-space:
+        nowrap;
+
+    z-index:
+        1;
+}
+
+
+/* ==================================================
+   6. ORNAMENTO DO MENU
+================================================== */
+
+.menu a::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: calc(100% + 26px);
+    height: calc(100% + 18px);
+
+    transform:
+        translate(
+            -50%,
+            -50%
+        );
+
+    background-image:
+        url("../assets/ornamento-menu.png");
+
+    background-repeat:
+        no-repeat;
+
+    background-position:
+        center;
+
+    background-size:
+        100% 100%;
+
+    opacity:
+        0;
+
+    pointer-events:
+        none;
+
+    z-index:
+        -1;
+
+    transition:
+        opacity 0.18s ease;
+}
+
+
+.menu a:hover::before {
+
+    opacity:
+        1;
+}
+
+
+.menu a:hover {
+
+    color:
+        #fff2cf;
+}
+
+
+/* ==================================================
+   7. ITEM ATIVO
+================================================== */
+
+.menu .menu-ativo {
+
+    color:
+        #f8e8c0;
+}
+
+
+/* ==================================================
+   8. PÁGINA
+================================================== */
+
+.pagina-sobre {
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 100vh;
+
+    overflow: hidden;
+
+    background-image:
+        url("../assets/papel-fundo.png");
+
+    background-size:
+        100% 100%;
+
+    background-position:
+        center;
+
+    background-repeat:
+        no-repeat;
+
+}
+
+
+/* ==================================================
+   9. ORNAMENTO SUPERIOR ESQUERDO
+================================================== */
+
+.ornamento-sobre-esquerdo {
+
+    position: absolute;
+
+    top: -6px;
+    left: -8px;
+
+    width:
+        clamp(
+            150px,
+            16vw,
+            290px
+        );
+
+    height: auto;
+
+    z-index: 60;
+
+    pointer-events: none;
+
+    user-select: none;
+
+}
+
+
+/* ==================================================
+   10. ORNAMENTO SUPERIOR DIREITO
+================================================== */
+
+.ornamento-sobre-direito {
+
+    position: absolute;
+
+    top: -6px;
+    right: -8px;
+
+    width:
+        clamp(
+            150px,
+            16vw,
+            290px
+        );
+
+    height: auto;
+
+    z-index: 60;
+
+    pointer-events: none;
+
+    user-select: none;
+
+}
+
+
+/* ==================================================
+   11. CONTEÚDO PRINCIPAL
+================================================== */
+
+.conteudo-sobre {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 1100px;
+
+    margin:
+        0 auto;
+
+    padding:
+        90px
+        40px
+        100px;
+
+    z-index: 20;
+
+}
+
+
+/* ==================================================
+   12. CABEÇALHO DA PÁGINA
+================================================== */
+
+.cabecalho-sobre {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    text-align: center;
+
+    margin-bottom:
+        25px;
+
+}
+
+
+/* ==================================================
+   13. TÍTULO FAZENDA
+================================================== */
+
+.titulo-fazenda-sobre {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    color:
+        #5b1a12;
+
+}
+
+
+.titulo-fazenda-sobre span {
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:
+        clamp(
+            15px,
+            1.5vw,
+            22px
+        );
+
+    font-weight:
+        bold;
+
+    letter-spacing:
+        0.22em;
+
+}
+
+
+.titulo-fazenda-sobre h1 {
+
+    margin-top:
+        2px;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:
+        clamp(
+            28px,
+            3vw,
+            48px
+        );
+
+    line-height:
+        1;
+
+    font-weight:
+        bold;
+
+    letter-spacing:
+        0.03em;
+
+}
+
+
+/* ==================================================
+   14. ORNAMENTO DO TÍTULO
+================================================== */
+
+.ornamento-titulo-sobre {
+
+    margin:
+        10px 0 5px;
+
+    color:
+        var(--dourado);
+
+    font-size:
+        17px;
+
+    letter-spacing:
+        0.25em;
+
+}
+
+
+/* ==================================================
+   15. TÍTULO "SOBRE A FAZENDA"
+================================================== */
+
+.cabecalho-sobre h2 {
+
+    margin-top:
+        4px;
+
+    color:
+        #4b2118;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:
+        clamp(
+            27px,
+            3vw,
+            42px
+        );
+
+    font-style:
+        italic;
+
+    font-weight:
+        normal;
+
+}
+
+
+/* ==================================================
+   16. ÁREA DA HISTÓRIA
+================================================== */
+
+.historia-sobre {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    gap:
+        40px;
+
+    align-items:
+        center;
+
+    margin-top:
+        15px;
+
+}
+
+
+/* ==================================================
+   17. ILUSTRAÇÃO
+================================================== */
+
+.ilustracao-sobre {
+
+    display: flex;
+
+    justify-content:
+        center;
+
+}
+
+
+/* ==================================================
+   18. MOLDURA DA ILUSTRAÇÃO
+================================================== */
+
+.moldura-ilustracao {
+
+    position: relative;
+
+    width:
+        min(
+            100%,
+            470px
+        );
+
+    padding:
+        8px;
+
+    background:
+        #e7c98d;
+
+    border:
+        1px solid
+        #8b5d2e;
+
+    box-shadow:
+
+        0 4px 8px
+        rgba(
+            70,
+            35,
+            15,
+            0.22
+        ),
+
+        inset 0 2px 0
+        rgba(
+            255,
+            239,
+            190,
+            0.75
+        ),
+
+        inset 0 -2px 0
+        rgba(
+            91,
+            53,
+            23,
+            0.45
+        );
+
+}
+
+
+/* ==================================================
+   19. FILETE INTERNO DA MOLDURA
+================================================== */
+
+.moldura-ilustracao::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset:
+        4px;
+
+    border:
+        1px solid
+        #a87337;
+
+    box-shadow:
+
+        inset 0 1px 0
+        rgba(
+            255,
+            238,
+            187,
+            0.65
+        ),
+
+        inset 0 -1px 0
+        rgba(
+            86,
+            48,
+            20,
+            0.35
+        );
+
+    pointer-events:
+        none;
+
+}
+
+
+/* ==================================================
+   20. IMAGEM
+================================================== */
+
+.moldura-ilustracao img {
+
+    position:
+        relative;
+
+    width:
+        100%;
+
+    height:
+        auto;
+
+    display:
+        block;
+
+    z-index:
+        2;
+
+}
+
+
+/* ==================================================
+   21. TEXTO
+================================================== */
+
+.texto-sobre {
+
+    color:
+        #3f281d;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:
+        clamp(
+            14px,
+            1.15vw,
+            18px
+        );
+
+    line-height:
+        1.6;
+
+}
+
+
+.texto-sobre p {
+
+    margin-bottom:
+        18px;
+
+}
+
+
+.texto-sobre strong {
+
+    color:
+        #5d1b13;
+
+}
+
+
+/* ==================================================
+   22. ASSINATURA
+================================================== */
+
+.assinatura-sobre {
+
+    display: flex;
+
+    flex-direction:
+        column;
+
+    align-items:
+        flex-start;
+
+    margin-top:
+        25px;
+
+    color:
+        #5d1b13;
+
+}
+
+
+.assinatura-sobre span {
+
+    color:
+        var(--dourado);
+
+    font-size:
+        16px;
+
+    margin-bottom:
+        5px;
+
+}
+
+
+.assinatura-sobre strong {
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:
+        18px;
+
+}
+
+
+.assinatura-sobre small {
+
+    margin-top:
+        3px;
+
+    font-size:
+        13px;
+
+    font-style:
+        italic;
+
+}
+
+
+/* ==================================================
+   23. ORNAMENTO INFERIOR ESQUERDO
+================================================== */
+
+.ornamento-inferior-esquerdo-sobre {
+
+    position:
+        absolute;
+
+    left:
+        -8px;
+
+    bottom:
+        -5px;
+
+    width:
+        clamp(
+            150px,
+            17vw,
+            300px
+        );
+
+    height:
+        auto;
+
+    transform:
+        scaleX(-1);
+
+    z-index:
+        25;
+
+    pointer-events:
+        none;
+
+    user-select:
+        none;
+
+}
+
+
+/* ==================================================
+   24. RESPONSIVIDADE
+================================================== */
+
+@media (max-width: 800px) {
+
+    .conteudo-sobre {
+
+        padding:
+            20px
+            25px
+            130px;
+
+    }
+
+
+    .historia-sobre {
+
+        grid-template-columns:
+            1fr;
+
+        gap:
+            25px;
+
+    }
+
+
+    .texto-sobre {
+
+        text-align:
+            center;
+
+    }
+
+
+    .assinatura-sobre {
+
+        align-items:
+            center;
+
+    }
+
+
+    .ornamento-sobre-esquerdo,
+    .ornamento-sobre-direito {
+
+        width:
+            120px;
+
+    }
+
+
+    .ornamento-inferior-esquerdo-sobre {
+
+        width:
+            130px;
+
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .conteudo-sobre {
+
+        padding:
+            15px
+            15px
+            110px;
+
+    }
+
+
+    .titulo-fazenda-sobre h1 {
+
+        font-size:
+            27px;
+
+    }
+
+
+    .cabecalho-sobre h2 {
+
+        font-size:
+            28px;
+
+    }
+
+
+    .ornamento-sobre-esquerdo,
+    .ornamento-sobre-direito {
+
+        width:
+            90px;
+
+    }
+
+
+    .ornamento-inferior-esquerdo-sobre {
+
+        width:
+            100px;
+
+    }
+
+
+    .ornamento-inferior-sobre {
+
+        width:
+            180px;
+
+    }
+
+}

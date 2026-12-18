@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Acesso à Fazenda — Fazenda Delírio Tropical
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="css/login.css"
+    >
+
+</head>
+
+
+<body>
+
+    <main class="pagina-login">
+
+
+        <!-- =========================================
+             ORNAMENTOS SUPERIORES
+        ========================================== -->
+
+        <img
+            src="assets/superior-esquerdo.png"
+            class="ornamento-login-esquerdo"
+            alt=""
+        >
+
+        <img
+            src="assets/superior-direito.png"
+            class="ornamento-login-direito"
+            alt=""
+        >
+
+
+        <!-- =========================================
+             CABEÇALHO
+        ========================================== -->
+
+        <header class="cabecalho-login">
+
+            <nav class="menu-login">
+
+                <a href="index.html">
+                    INÍCIO
+                </a>
+
+                <a href="vitrine.html">
+                    PRODUTOS
+                </a>
+
+                <a href="sobre.html">
+                    SOBRE A FAZENDA
+                </a>
+
+            </nav>
+
+        </header>
+
+
+        <!-- =========================================
+             CONTEÚDO
+        ========================================== -->
+
+        <section class="conteudo-login">
+
+
+            <!-- =====================================
+                 LADO ESQUERDO
+            ====================================== -->
+
+           <div class="lado-esquerdo-login">
+
+    <img
+        src="assets/login-ilustracao.png"
+        class="ilustracao-login"
+        alt="Ilustração da Fazenda Delírio Tropical"
+    >
+
+</div>
+
+
+            <!-- =====================================
+                 LADO DIREITO
+            ====================================== -->
+
+            <div class="lado-direito-login">
+
+
+                <section class="cartao-login">
+
+
+                    <!-- TOPO DO CARTÃO -->
+
+                    <div class="cartao-topo">
+
+                        <div class="laço-login">
+                            🌿
+                        </div>
+
+                        <h2>
+                            Acesso à Fazenda
+                        </h2>
+
+                        <div class="linha-decorativa">
+                            ❦ ───────── ❦
+                        </div>
+
+                        <p>
+                            Acesso reservado aos membros da
+                            Fazenda Delírio Tropical.
+                        </p>
+
+                    </div>
+
+
+                    <!-- FORMULÁRIO -->
+
+                    <form id="form-login">
+
+
+                        <!-- USUÁRIO -->
+
+                        <div class="campo-login">
+
+                            <label for="usuario">
+                                <img
+    src="assets/icones/usuario.svg"
+    class="icone-campo"
+    alt=""
+>
+                                Login
+                            </label>
+
+                            <input
+                                type="text"
+                                id="usuario"
+                                name="usuario"
+                                autocomplete="username"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- SENHA -->
+
+                        <div class="campo-login">
+
+                            <label for="senha">
+
+                                <img
+    src="assets/icones/chave.svg"
+    class="icone-campo"
+    alt=""
+>
+
+                                Senha
+
+                            </label>
+
+
+                            <div class="campo-senha">
+
+                                <input
+                                    type="password"
+                                    id="senha"
+                                    name="senha"
+                                    autocomplete="current-password"
+                                    required
+                                >
+
+
+                                <button
+                                    type="button"
+                                    id="alternar-senha"
+                                    class="botao-olho"
+                                    aria-label="Mostrar senha"
+                                >
+                                    ◉
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                    
+
+
+                        <!-- BOTÃO -->
+
+                        <button
+                            type="submit"
+                            class="botao-entrar"
+                        >
+                            Entrar na Fazenda
+                        </button>
+
+
+                        <!-- ESQUECI -->
+
+                        <button
+                            type="button"
+                            id="botao-esqueci"
+                            class="link-esqueci"
+                        >
+                            Esqueci minha senha
+                        </button>
+
+
+                        <!-- MENSAGEM -->
+
+                        <p
+                            id="mensagem-login"
+                            class="mensagem-login"
+                        ></p>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             RODAPÉ DECORATIVO
+        ========================================== -->
+
+       
+
+    </main>
+
+
+<script>
+
+    /* =========================================
+       ELEMENTOS DO LOGIN
+    ========================================== */
+
+    const formLogin =
+        document.getElementById("form-login");
+
+    const senha =
+        document.getElementById("senha");
+
+    const alternarSenha =
+        document.getElementById("alternar-senha");
+
+    const mensagemLogin =
+        document.getElementById("mensagem-login");
+
+    const botaoEsqueci =
+        document.getElementById("botao-esqueci");
+
+
+  let funcionarios =
+    JSON.parse(localStorage.getItem("funcionarios") || "[]");
+
+
+/* ==========================================
+   CRIAR USUÁRIO ADMINISTRADOR DE TESTE
+========================================== */
+
+const adminExistente = funcionarios.find(
+    funcionario => funcionario.usuario === "admin"
+);
+
+if (adminExistente) {
+    adminExistente.id = 1;
+    adminExistente.nome = "Eleonor Ashford";
+    adminExistente.senha = "123456";
+    adminExistente.cargo = "Admin";
+    adminExistente.ativo = true;
+} else {
+    funcionarios.push({
+        id: 1,
+        nome: "Eleonor Ashford",
+        usuario: "admin",
+        senha: "123456",
+        cargo: "Admin",
+        ativo: true
+    });
+}
+
+
+/* ==========================================
+   CRIAR FUNCIONÁRIO DE TESTE
+========================================== */
+
+const funcionarioTesteExiste = funcionarios.some(
+    funcionario => funcionario.usuario === "teste"
+);
+
+if (!funcionarioTesteExiste) {
+
+    funcionarios.push({
+        id: 999,
+        nome: "Funcionário Teste",
+        usuario: "teste",
+        senha: "123456",
+        cargo: "Funcionário",
+        ativo: true
+    });
+
+}
+
+
+localStorage.setItem(
+    "funcionarios",
+    JSON.stringify(funcionarios)
+);
+
+
+    /* =========================================
+       MOSTRAR / OCULTAR SENHA
+    ========================================== */
+
+    alternarSenha.addEventListener(
+        "click",
+        function () {
+
+            const mostrando =
+                senha.type === "text";
+
+
+            senha.type =
+                mostrando
+                    ? "password"
+                    : "text";
+
+
+            alternarSenha.textContent =
+                mostrando
+                    ? "◉"
+                    : "◎";
+
+        }
+    );
+
+
+    /* =========================================
+       LOGIN
+    ========================================== */
+
+    formLogin.addEventListener(
+        "submit",
+        function (event) {
+
+            event.preventDefault();
+
+
+            const usuario =
+                document
+                    .getElementById("usuario")
+                    .value
+                    .trim();
+
+
+            const senhaDigitada =
+                senha.value;
+
+
+            /* ==============================
+               VALIDAÇÃO DOS CAMPOS
+            =============================== */
+
+            if (
+                !usuario ||
+                !senhaDigitada
+            ) {
+
+                mensagemLogin.textContent =
+                    "Preencha usuário e senha.";
+
+                return;
+
+            }
+
+
+            /* ==============================
+               PROCURAR FUNCIONÁRIO
+            =============================== */
+
+            const funcionario =
+    funcionarios.find(
+        function (item) {
+
+            return (
+                item.usuario === usuario &&
+                item.senha === senhaDigitada &&
+                item.ativo !== false
+            );
+
+        }
+    );
+
+
+            /* ==============================
+               LOGIN INVÁLIDO
+            =============================== */
+
+            if (!funcionario) {
+
+                mensagemLogin.textContent =
+                    "Usuário ou senha incorretos.";
+
+                return;
+
+            }
+
+
+            /* ==============================
+               SALVAR FUNCIONÁRIO LOGADO
+            =============================== */
+
+            const funcionarioParaLogin = {
+    ...funcionario,
+    tipo: "funcionario"
+};
+
+localStorage.setItem(
+    "funcionarioLogado",
+    JSON.stringify(funcionarioParaLogin)
+);
+
+
+            /* ==============================
+               REDIRECIONAR PARA O PAINEL
+            =============================== */
+
+            mensagemLogin.textContent =
+                "Acesso autorizado. Entrando na Fazenda...";
+
+
+           if (funcionario.cargo === "Admin") {
+    window.location.href = "admin.html";
+} else {
+    window.location.href = "funcionario.html";
+}
+
+        }
+    );
+
+
+    /* =========================================
+       ESQUECI A SENHA
+    ========================================== */
+
+    botaoEsqueci.addEventListener(
+        "click",
+        function () {
+
+            mensagemLogin.textContent =
+                "A recuperação de senha será configurada junto ao sistema de contas.";
+
+        }
+    );
+
+</script>
+
+</body>
+
+</html>

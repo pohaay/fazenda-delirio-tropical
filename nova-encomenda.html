@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nova Encomenda — Fazenda Delírio Tropical</title>
+
+    <link rel="stylesheet" href="css/funcionario.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/nova-encomenda.css">
+</head>
+
+<body>
+
+<header class="topo-funcionario">
+
+    <div class="nome-fazenda">
+        Fazenda Delírio Tropical
+    </div>
+
+    <div class="usuario-logado">
+        Olá,
+        <strong id="nome-admin">
+            Administrador
+        </strong>
+    </div>
+
+</header>
+
+
+<div class="estrutura-painel">
+
+    <!-- MENU LATERAL -->
+
+    <aside class="menu-lateral">
+
+        <nav>
+
+            <a href="admin.html" class="item-menu">
+                <span>⌂</span>
+                <span>Início</span>
+            </a>
+
+            <a href="funcionarios.html" class="item-menu">
+                <span>♙</span>
+                <span>Funcionários</span>
+            </a>
+
+            <a href="produtos.html" class="item-menu">
+                <span>♧</span>
+                <span>Produtos</span>
+            </a>
+
+            <a href="producoes.html" class="item-menu">
+                <span>☷</span>
+                <span>Produções</span>
+            </a>
+
+
+            <!-- ENCOMENDAS -->
+
+            <div class="menu-encomendas">
+
+                <button
+                    type="button"
+                    class="item-menu item-menu-encomendas"
+                    id="botao-menu-encomendas"
+                    onclick="alternarMenuEncomendas()"
+                >
+
+                    <span>✦</span>
+
+                    <span>
+                        Encomendas
+                    </span>
+
+                    <span
+                        class="seta-encomendas"
+                        id="seta-encomendas"
+                    >
+                        ⌄
+                    </span>
+
+                </button>
+
+
+                <div
+                    class="submenu-encomendas"
+                    id="submenu-encomendas"
+                >
+
+                    <a
+                        href="nova-encomenda.html"
+                        class="item-submenu"
+                    >
+                        <span>
+                            Registrar encomenda
+                        </span>
+                    </a>
+
+                    <a
+                        href="encomendas.html"
+                        class="item-submenu"
+                    >
+                        <span>
+                            Mural
+                        </span>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <a
+                href="pagamentos-admin.html"
+                class="item-menu"
+            >
+                <span>◇</span>
+                <span>Pagamentos</span>
+            </a>
+
+            <a
+                href="login.html"
+                class="item-menu"
+            >
+                <span>↩</span>
+                <span>Sair</span>
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- CONTEÚDO -->
+
+    <main class="conteudo-funcionario admin-conteudo nova-encomenda-conteudo">
+
+        <section class="admin-topo">
+
+            <div>
+
+                <p class="titulo-pequeno">
+                    ADMINISTRAÇÃO
+                </p>
+
+                <h1>
+                    Nova encomenda
+                </h1>
+
+                <p>
+                    Registre uma nova encomenda para a Fazenda Delírio Tropical.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FORMULÁRIO -->
+
+        <section class="painel-admin painel-nova-encomenda">
+
+            <div class="titulo-secao-admin">
+
+                <h2>
+                    Dados da encomenda
+                </h2>
+
+                <p>
+                    Informe o cliente e os produtos solicitados.
+                </p>
+
+            </div>
+
+
+            <form id="form-encomenda">
+
+
+                <!-- CLIENTE -->
+
+                <div class="campo-encomenda campo-cliente">
+
+                    <label for="cliente">
+                        Cliente
+                    </label>
+
+                    <input
+                        type="text"
+                        id="cliente"
+                        placeholder="Nome do cliente"
+                        autocomplete="off"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PRODUTOS -->
+
+                <div class="secao-produtos-encomenda">
+
+                    <div class="titulo-produtos-encomenda">
+
+                        <div>
+
+                            <h3>
+                                Produtos da encomenda
+                            </h3>
+
+                            <p>
+                                Adicione todos os produtos solicitados pelo cliente.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="lista-produtos-encomenda"
+                        class="lista-produtos-encomenda"
+                    >
+
+                        <!-- Produto inserido pelo JavaScript -->
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        id="botao-adicionar-produto"
+                        class="botao-adicionar-produto"
+                    >
+                        + Adicionar outro produto
+                    </button>
+
+
+                    <p
+                        id="mensagem-produtos"
+                        class="mensagem-produtos"
+                    ></p>
+
+                </div>
+
+
+                <!-- OBSERVAÇÃO -->
+
+                <div class="campo-encomenda campo-observacao">
+
+                    <label for="observacao">
+                        Observação
+                    </label>
+
+                    <textarea
+                        id="observacao"
+                        placeholder="Alguma informação importante sobre a encomenda?"
+                    ></textarea>
+
+                </div>
+
+
+                <!-- MENSAGEM -->
+
+                <p
+                    id="mensagem-encomenda"
+                    class="mensagem-encomenda"
+                ></p>
+
+
+                <!-- AÇÕES -->
+
+                <div class="acoes-encomenda">
+
+                    <a
+                        href="encomendas.html"
+                        class="botao-cancelar-encomenda"
+                    >
+                        Voltar para o mural
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="botao-criar-encomenda"
+                    >
+                        Criar encomenda
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   PROTEÇÃO ADMIN
+========================================================= */
+
+const funcionarioLogado =
+    JSON.parse(
+        localStorage.getItem("funcionarioLogado")
+    );
+
+if (
+    !funcionarioLogado ||
+    funcionarioLogado.cargo !== "Admin"
+) {
+    window.location.href = "funcionario.html";
+}
+
+
+/* =========================================================
+   MENU DE ENCOMENDAS
+========================================================= */
+
+function alternarMenuEncomendas() {
+
+    const submenu =
+        document.getElementById("submenu-encomendas");
+
+    const botao =
+        document.getElementById("botao-menu-encomendas");
+
+    if (!submenu || !botao) {
+        return;
+    }
+
+    submenu.classList.toggle("aberto");
+
+    botao.classList.toggle("aberto");
+}
+
+
+/* =========================================================
+   ABRIR SUBMENU E MARCAR PÁGINA ATUAL
+========================================================= */
+
+const paginaAtual =
+    window.location.pathname.split("/").pop();
+
+if (
+    paginaAtual === "nova-encomenda.html" ||
+    paginaAtual === "encomendas.html"
+) {
+
+    const submenu =
+        document.getElementById("submenu-encomendas");
+
+    const botao =
+        document.getElementById("botao-menu-encomendas");
+
+    if (submenu) {
+        submenu.classList.add("aberto");
+    }
+
+    if (botao) {
+        botao.classList.add("aberto");
+    }
+
+    const links =
+        document.querySelectorAll(".item-submenu");
+
+    links.forEach(
+        function(link) {
+
+            const href =
+                link.getAttribute("href");
+
+            if (href === paginaAtual) {
+                link.classList.add("ativo");
+            }
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   NOME DO ADMIN
+========================================================= */
+
+if (
+    funcionarioLogado &&
+    funcionarioLogado.nome
+) {
+
+    document.getElementById("nome-admin").textContent =
+        funcionarioLogado.nome;
+
+}
+
+
+/* =========================================================
+   ELEMENTOS
+========================================================= */
+
+const listaProdutos =
+    document.getElementById(
+        "lista-produtos-encomenda"
+    );
+
+const botaoAdicionarProduto =
+    document.getElementById(
+        "botao-adicionar-produto"
+    );
+
+const formEncomenda =
+    document.getElementById(
+        "form-encomenda"
+    );
+
+const mensagemProdutos =
+    document.getElementById(
+        "mensagem-produtos"
+    );
+
+const mensagemEncomenda =
+    document.getElementById(
+        "mensagem-encomenda"
+    );
+
+
+/* =========================================================
+   CARREGAR PRODUTOS
+========================================================= */
+
+function obterProdutosDisponiveis() {
+
+    const produtos =
+        JSON.parse(
+            localStorage.getItem("produtos")
+        ) || [];
+
+    return produtos.filter(
+        function(produto) {
+
+            return produto.ativo !== false;
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   PRODUTOS JÁ SELECIONADOS
+========================================================= */
+
+function obterProdutosSelecionados() {
+
+    const selects =
+        listaProdutos.querySelectorAll(
+            ".select-produto"
+        );
+
+    return Array.from(selects)
+        .map(
+            function(select) {
+
+                return select.value;
+
+            }
+        )
+        .filter(Boolean);
+
+}
+
+
+/* =========================================================
+   CRIAR LINHA DE PRODUTO
+========================================================= */
+
+function adicionarProduto() {
+
+    const produtos =
+        obterProdutosDisponiveis();
+
+    if (produtos.length === 0) {
+
+        mensagemProdutos.textContent =
+            "Nenhum produto ativo foi cadastrado.";
+
+        mensagemProdutos.className =
+            "mensagem-produtos erro";
+
+        return;
+    }
+
+
+    const produtosSelecionados =
+        obterProdutosSelecionados();
+
+
+    const produtosDisponiveis =
+        produtos.filter(
+            function(produto) {
+
+                return !produtosSelecionados.includes(
+                    String(produto.id)
+                );
+
+            }
+        );
+
+
+    if (produtosDisponiveis.length === 0) {
+
+        mensagemProdutos.textContent =
+            "Todos os produtos disponíveis já foram adicionados.";
+
+        mensagemProdutos.className =
+            "mensagem-produtos aviso";
+
+        return;
+    }
+
+
+    const linha =
+        document.createElement("div");
+
+    linha.className =
+        "linha-produto-encomenda";
+
+
+    linha.innerHTML = `
+
+        <div class="campo-produto-encomenda">
+
+            <label>
+                Produto
+            </label>
+
+            <select
+                class="select-produto"
+                required
+            >
+
+                <option value="">
+                    Selecione o produto
+                </option>
+
+                ${
+                    produtosDisponiveis
+                        .map(
+                            function(produto) {
+
+                                return `
+                                    <option value="${produto.id}">
+                                        ${produto.nome}
+                                    </option>
+                                `;
+
+                            }
+                        )
+                        .join("")
+                }
+
+            </select>
+
+        </div>
+
+
+        <div class="campo-quantidade-encomenda">
+
+            <label>
+                Quantidade
+            </label>
+
+            <input
+                type="number"
+                class="input-quantidade"
+                min="1"
+                step="1"
+                placeholder="Quantidade"
+                required
+            >
+
+        </div>
+
+
+        <button
+            type="button"
+            class="botao-remover-produto"
+            title="Remover produto"
+        >
+            ×
+        </button>
+
+    `;
+
+
+    listaProdutos.appendChild(linha);
+
+
+    const select =
+        linha.querySelector(
+            ".select-produto"
+        );
+
+
+    select.addEventListener(
+        "change",
+        function() {
+
+            atualizarSelects();
+
+        }
+    );
+
+
+    linha
+        .querySelector(
+            ".botao-remover-produto"
+        )
+        .addEventListener(
+            "click",
+            function() {
+
+                linha.remove();
+
+                atualizarSelects();
+
+                mensagemProdutos.textContent = "";
+
+            }
+        );
+
+
+    atualizarSelects();
+
+}
+
+
+/* =========================================================
+   ATUALIZAR SELECTS
+========================================================= */
+
+function atualizarSelects() {
+
+    const produtos =
+        obterProdutosDisponiveis();
+
+    const linhas =
+        listaProdutos.querySelectorAll(
+            ".linha-produto-encomenda"
+        );
+
+
+    const valoresSelecionados =
+        Array.from(linhas)
+            .map(
+                function(linha) {
+
+                    return linha
+                        .querySelector(
+                            ".select-produto"
+                        )
+                        .value;
+
+                }
+            );
+
+
+    linhas.forEach(
+        function(linha, indice) {
+
+            const select =
+                linha.querySelector(
+                    ".select-produto"
+                );
+
+
+            const valorAtual =
+                select.value;
+
+
+            select.innerHTML = `
+
+                <option value="">
+                    Selecione o produto
+                </option>
+
+            `;
+
+
+            produtos.forEach(
+                function(produto) {
+
+                    const idProduto =
+                        String(produto.id);
+
+
+                    const usadoEmOutraLinha =
+                        valoresSelecionados.some(
+                            function(valor, outroIndice) {
+
+                                return (
+                                    outroIndice !== indice &&
+                                    valor === idProduto
+                                );
+
+                            }
+                        );
+
+
+                    if (
+                        !usadoEmOutraLinha ||
+                        idProduto === String(valorAtual)
+                    ) {
+
+                        const opcao =
+                            document.createElement(
+                                "option"
+                            );
+
+                        opcao.value =
+                            produto.id;
+
+                        opcao.textContent =
+                            produto.nome;
+
+                        select.appendChild(
+                            opcao
+                        );
+
+                    }
+
+                }
+            );
+
+
+            select.value =
+                valorAtual;
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   ADICIONAR PRIMEIRA LINHA
+========================================================= */
+
+adicionarProduto();
+
+
+/* =========================================================
+   BOTÃO ADICIONAR PRODUTO
+========================================================= */
+
+botaoAdicionarProduto.addEventListener(
+    "click",
+    function() {
+
+        mensagemProdutos.textContent = "";
+
+        adicionarProduto();
+
+    }
+);
+
+
+/* =========================================================
+   CRIAR ENCOMENDA
+========================================================= */
+
+formEncomenda.addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+
+        mensagemEncomenda.textContent = "";
+
+        mensagemEncomenda.className =
+            "mensagem-encomenda";
+
+
+        const cliente =
+            document
+                .getElementById("cliente")
+                .value
+                .trim();
+
+
+        const observacao =
+            document
+                .getElementById("observacao")
+                .value
+                .trim();
+
+
+        const linhas =
+            listaProdutos.querySelectorAll(
+                ".linha-produto-encomenda"
+            );
+
+
+        if (!cliente) {
+
+            mensagemEncomenda.textContent =
+                "Informe o nome do cliente.";
+
+            mensagemEncomenda.className =
+                "mensagem-encomenda erro";
+
+            return;
+
+        }
+
+
+        if (linhas.length === 0) {
+
+            mensagemEncomenda.textContent =
+                "Adicione pelo menos um produto.";
+
+            mensagemEncomenda.className =
+                "mensagem-encomenda erro";
+
+            return;
+
+        }
+
+
+        const produtos =
+            obterProdutosDisponiveis();
+
+
+        const itens =
+            [];
+
+
+        let quantidadeValida =
+            true;
+
+
+        linhas.forEach(
+            function(linha) {
+
+                const select =
+                    linha.querySelector(
+                        ".select-produto"
+                    );
+
+                const inputQuantidade =
+                    linha.querySelector(
+                        ".input-quantidade"
+                    );
+
+
+                const produtoId =
+                    select.value;
+
+
+                const quantidade =
+                    Number(
+                        inputQuantidade.value
+                    );
+
+
+                if (
+                    !produtoId ||
+                    !quantidade ||
+                    quantidade <= 0
+                ) {
+
+                    quantidadeValida =
+                        false;
+
+                    return;
+
+                }
+
+
+                const produto =
+                    produtos.find(
+                        function(item) {
+
+                            return (
+                                String(item.id) ===
+                                String(produtoId)
+                            );
+
+                        }
+                    );
+
+
+                if (!produto) {
+
+                    quantidadeValida =
+                        false;
+
+                    return;
+
+                }
+
+
+                /*
+                    IMPORTANTE:
+
+                    "solicitado" = quantidade pedida pelo cliente.
+
+                    "produzido" = quantidade já produzida
+                    para esta encomenda.
+
+                    O funcionário NÃO preenche "produzido".
+                    Ele começa em 0 e será atualizado
+                    automaticamente quando uma produção
+                    for registrada.
+                */
+
+                itens.push({
+
+                    produtoId:
+                        produto.id,
+
+                    produto:
+                        produto.nome,
+
+                    solicitado:
+                        quantidade,
+
+                    produzido:
+                        0
+
+                });
+
+            }
+        );
+
+
+        if (!quantidadeValida) {
+
+            mensagemEncomenda.textContent =
+                "Confira os produtos e as quantidades informadas.";
+
+            mensagemEncomenda.className =
+                "mensagem-encomenda erro";
+
+            return;
+
+        }
+
+
+        if (itens.length === 0) {
+
+            mensagemEncomenda.textContent =
+                "Adicione pelo menos um produto válido.";
+
+            mensagemEncomenda.className =
+                "mensagem-encomenda erro";
+
+            return;
+
+        }
+
+
+        /* =============================================
+           BUSCAR ENCOMENDAS EXISTENTES
+        ============================================= */
+
+        const encomendas =
+            JSON.parse(
+                localStorage.getItem("encomendas")
+            ) || [];
+
+
+        /* =============================================
+           GERAR ID
+        ============================================= */
+
+        const novoId =
+            Date.now();
+
+
+        /* =============================================
+           NÚMERO DA ENCOMENDA
+        ============================================= */
+
+        const numero =
+            encomendas.length + 1;
+
+
+        /* =============================================
+           DATA
+        ============================================= */
+
+        const dataCriacao =
+            new Date().toLocaleDateString(
+                "pt-BR"
+            );
+
+
+        /* =============================================
+           NOVA ENCOMENDA
+        ============================================= */
+
+        const novaEncomenda = {
+
+            id:
+                novoId,
+
+            numero:
+                numero,
+
+            cliente:
+                cliente,
+
+            produtos:
+                itens,
+
+            observacao:
+                observacao,
+
+            /*
+                Toda encomenda nova começa
+                aguardando produção.
+            */
+
+            status:
+                "Em produção",
+
+            dataCriacao:
+                dataCriacao,
+
+            criadoPor:
+                funcionarioLogado.nome ||
+                "Administrador",
+
+            /*
+                Esses campos ficam vazios até
+                a encomenda ser entregue.
+            */
+
+            entreguePor:
+                null,
+
+            dataEntrega:
+                null
+
+        };
+
+
+        /* =============================================
+           SALVAR
+        ============================================= */
+
+        encomendas.push(
+            novaEncomenda
+        );
+
+
+        localStorage.setItem(
+            "encomendas",
+            JSON.stringify(encomendas)
+        );
+
+
+        /* =============================================
+           MENSAGEM
+        ============================================= */
+
+        mensagemEncomenda.textContent =
+            `Encomenda #${numero} criada com sucesso!`;
+
+        mensagemEncomenda.className =
+            "mensagem-encomenda sucesso";
+
+
+        /* =============================================
+           REDIRECIONAR
+        ============================================= */
+
+        setTimeout(
+            function() {
+
+                window.location.href =
+                    "encomendas.html";
+
+            },
+            900
+        );
+
+    }
+);
+
+</script>
+
+</body>
+</html>

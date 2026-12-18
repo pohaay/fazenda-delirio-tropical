@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Funcionários — Fazenda Delírio Tropical
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="css/funcionario.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/admin.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/funcionarios.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         CABEÇALHO
+    ====================================================== -->
+
+    <header class="topo-funcionario">
+
+        <div class="nome-fazenda">
+
+            Fazenda Delírio Tropical
+
+        </div>
+
+
+        <div class="usuario-logado">
+
+            Olá,
+
+            <strong id="nome-admin">
+                Administrador
+            </strong>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         ESTRUTURA
+    ====================================================== -->
+
+    <div class="estrutura-painel">
+
+
+        <!-- =================================================
+             MENU LATERAL
+        ================================================== -->
+
+        <aside class="menu-lateral">
+
+            <nav>
+
+
+                <a
+                    href="admin.html"
+                    class="item-menu"
+                >
+
+                    <span>
+                        ⌂
+                    </span>
+
+                    <span>
+                        Início
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="funcionarios.html"
+                    class="item-menu ativo"
+                >
+
+                    <span>
+                        ♙
+                    </span>
+
+                    <span>
+                        Funcionários
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="produtos.html"
+                    class="item-menu"
+                >
+
+                    <span>
+                        ♧
+                    </span>
+
+                    <span>
+                        Produtos
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="producoes.html"
+                    class="item-menu"
+                >
+
+                    <span>
+                        ☷
+                    </span>
+
+                    <span>
+                        Produções
+                    </span>
+
+                </a>
+
+
+                <!-- =================================================
+                     ENCOMENDAS
+                ================================================== -->
+
+                <div class="menu-encomendas">
+
+                    <button
+                        type="button"
+                        class="item-menu item-menu-encomendas"
+                        id="botao-menu-encomendas"
+                        onclick="alternarMenuEncomendas()"
+                    >
+
+                        <span>
+                            ✦
+                        </span>
+
+                        <span>
+                            Encomendas
+                        </span>
+
+                        <span
+                            class="seta-encomendas"
+                            id="seta-encomendas"
+                        >
+                            ⌄
+                        </span>
+
+                    </button>
+
+
+                    <div
+                        class="submenu-encomendas"
+                        id="submenu-encomendas"
+                    >
+
+                        <a
+                            href="nova-encomenda.html"
+                            class="item-submenu"
+                        >
+
+                            <span>
+                                Registrar encomenda
+                            </span>
+
+                        </a>
+
+
+                        <a
+                            href="encomendas.html"
+                            class="item-submenu"
+                        >
+
+                            <span>
+                                Mural
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+
+                <a
+                    href="pagamentos-admin.html"
+                    class="item-menu"
+                >
+
+                    <span>
+                        ◇
+                    </span>
+
+                    <span>
+                        Pagamentos
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="login.html"
+                    class="item-menu"
+                >
+
+                    <span>
+                        ↩
+                    </span>
+
+                    <span>
+                        Sair
+                    </span>
+
+                </a>
+
+
+            </nav>
+
+        </aside>
+
+
+
+        <!-- =================================================
+             CONTEÚDO
+        ================================================== -->
+
+        <main class="conteudo-funcionario admin-conteudo">
+
+
+            <!-- =================================================
+                 CABEÇALHO DA PÁGINA
+            ================================================== -->
+
+            <section class="admin-topo">
+
+                <div>
+
+                    <p class="titulo-pequeno">
+                        ADMINISTRAÇÃO
+                    </p>
+
+
+                    <h1>
+                        Funcionários
+                    </h1>
+
+
+                    <p>
+                        Gerencie os funcionários e os acessos
+                        à Fazenda Delírio Tropical.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 CADASTRAR / EDITAR FUNCIONÁRIO
+            ================================================== -->
+
+            <section
+                class="painel-admin cadastro-funcionario"
+                id="painel-cadastro-funcionario"
+            >
+
+
+                <div class="titulo-secao-admin">
+
+                    <h2 id="titulo-form-funcionario">
+                        Cadastrar funcionário
+                    </h2>
+
+                    <p id="descricao-form-funcionario">
+                        Crie o cadastro e o acesso do funcionário
+                        ao sistema.
+                    </p>
+
+                </div>
+
+
+
+                <form
+                    id="form-funcionario"
+                    class="form-funcionario"
+                >
+
+
+                    <!-- =================================================
+                         NOME
+                    ================================================== -->
+
+                    <div class="campo-funcionario">
+
+                        <label for="nome">
+                            Nome completo
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nome"
+                            placeholder="Ex.: Duke Ashford"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         CARGO
+                    ================================================== -->
+
+                    <div class="campo-funcionario">
+
+                        <label for="cargo">
+                            Cargo
+                        </label>
+
+                        <input
+                            type="text"
+                            id="cargo"
+                            placeholder="Ex.: Funcionário"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         USUÁRIO
+                    ================================================== -->
+
+                    <div class="campo-funcionario">
+
+                        <label for="usuario">
+                            Usuário
+                        </label>
+
+                        <input
+                            type="text"
+                            id="usuario"
+                            placeholder="Ex.: duke.ashford"
+                            autocomplete="off"
+                            required
+                        >
+
+                        <small>
+                            Esse será o nome usado para entrar no site.
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         SENHA
+                    ================================================== -->
+
+                    <div class="campo-funcionario">
+
+                        <label for="senha">
+                            Senha
+                        </label>
+
+                        <input
+                            type="text"
+                            id="senha"
+                            placeholder="Digite a senha"
+                            autocomplete="off"
+                            required
+                        >
+
+                        <small>
+                            A senha será usada pelo funcionário para acessar o sistema.
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         BOTÕES
+                    ================================================== -->
+
+                    <div class="acoes-cadastro">
+
+                        <button
+                            type="submit"
+                            class="botao-cadastrar-funcionario"
+                            id="botao-salvar-funcionario"
+                        >
+                            + Cadastrar funcionário
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="botao-cancelar-edicao"
+                            id="botao-cancelar-edicao"
+                            onclick="cancelarEdicaoFuncionario()"
+                            style="display: none;"
+                        >
+                            Cancelar
+                        </button>
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         MENSAGEM
+                    ================================================== -->
+
+                    <p
+                        id="mensagem-funcionario"
+                        class="mensagem-funcionario"
+                    ></p>
+
+
+                </form>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 LISTA DE FUNCIONÁRIOS
+            ================================================== -->
+
+            <section class="painel-admin lista-funcionarios">
+
+
+                <div class="titulo-secao-admin">
+
+                    <h2>
+                        Funcionários cadastrados
+                    </h2>
+
+                    <p>
+                        Edite os dados ou ative e desative o acesso
+                        de cada funcionário.
+                    </p>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     RESUMO
+                ================================================== -->
+
+                <div class="resumo-funcionarios">
+
+
+                    <div class="resumo-funcionario-card">
+
+                        <span>
+                            Total
+                        </span>
+
+                        <strong id="total-funcionarios">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="resumo-funcionario-card">
+
+                        <span>
+                            Ativos
+                        </span>
+
+                        <strong id="total-ativos">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="resumo-funcionario-card">
+
+                        <span>
+                            Inativos
+                        </span>
+
+                        <strong id="total-inativos">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =================================================
+                     LISTA
+                ================================================== -->
+
+                <div id="lista-funcionarios">
+
+                    <!-- Funcionários serão inseridos pelo JavaScript -->
+
+                </div>
+
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script>
+
+
+        /* =====================================================
+           PROTEÇÃO DO ADMIN
+        ====================================================== */
+
+        const funcionarioLogado =
+            JSON.parse(
+                localStorage.getItem(
+                    "funcionarioLogado"
+                )
+            );
+
+
+        if (
+            !funcionarioLogado ||
+            funcionarioLogado.cargo !== "Admin"
+        ) {
+
+            window.location.href =
+                "funcionario.html";
+
+        }
+
+
+
+        /* =====================================================
+           NOME DO ADMIN
+        ====================================================== */
+
+        if (
+            funcionarioLogado &&
+            funcionarioLogado.nome
+        ) {
+
+            document.getElementById(
+                "nome-admin"
+            ).textContent =
+                funcionarioLogado.nome;
+
+        }
+
+
+
+        /* =====================================================
+           ELEMENTOS
+        ====================================================== */
+
+        const formFuncionario =
+            document.getElementById(
+                "form-funcionario"
+            );
+
+
+        const mensagemFuncionario =
+            document.getElementById(
+                "mensagem-funcionario"
+            );
+
+
+        const tituloFormFuncionario =
+            document.getElementById(
+                "titulo-form-funcionario"
+            );
+
+
+        const descricaoFormFuncionario =
+            document.getElementById(
+                "descricao-form-funcionario"
+            );
+
+
+        const botaoSalvarFuncionario =
+            document.getElementById(
+                "botao-salvar-funcionario"
+            );
+
+
+        const botaoCancelarEdicao =
+            document.getElementById(
+                "botao-cancelar-edicao"
+            );
+
+
+
+        /* =====================================================
+           CONTROLE DE EDIÇÃO
+        ====================================================== */
+
+        let funcionarioEmEdicaoId = null;
+
+
+
+        /* =====================================================
+           CARREGAR FUNCIONÁRIOS
+        ====================================================== */
+
+        function carregarFuncionarios() {
+
+
+            const funcionarios =
+                JSON.parse(
+                    localStorage.getItem(
+                        "funcionarios"
+                    )
+                ) || [];
+
+
+            const lista =
+                document.getElementById(
+                    "lista-funcionarios"
+                );
+
+
+            lista.innerHTML = "";
+
+
+
+            /* =================================================
+               CONTADORES
+            ================================================== */
+
+            const ativos =
+                funcionarios.filter(
+                    function(funcionario) {
+
+                        return funcionario.ativo !== false;
+
+                    }
+                );
+
+
+            const inativos =
+                funcionarios.filter(
+                    function(funcionario) {
+
+                        return funcionario.ativo === false;
+
+                    }
+                );
+
+
+            document.getElementById(
+                "total-funcionarios"
+            ).textContent =
+                funcionarios.length;
+
+
+            document.getElementById(
+                "total-ativos"
+            ).textContent =
+                ativos.length;
+
+
+            document.getElementById(
+                "total-inativos"
+            ).textContent =
+                inativos.length;
+
+
+
+            /* =================================================
+               LISTA VAZIA
+            ================================================== */
+
+            if (
+                funcionarios.length === 0
+            ) {
+
+                lista.innerHTML = `
+
+                    <div class="funcionarios-vazio">
+
+                        <div class="icone-vazio-funcionarios">
+                            ♙
+                        </div>
+
+                        <strong>
+                            Nenhum funcionário cadastrado
+                        </strong>
+
+                        <p>
+                            Cadastre o primeiro funcionário
+                            usando o formulário acima.
+                        </p>
+
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+
+
+            /* =================================================
+               ORDENAR
+               ATIVOS PRIMEIRO
+            ================================================== */
+
+            funcionarios.sort(
+                function(a, b) {
+
+                    const ativoA =
+                        a.ativo !== false;
+
+                    const ativoB =
+                        b.ativo !== false;
+
+
+                    if (
+                        ativoA !== ativoB
+                    ) {
+
+                        return ativoA
+                            ? -1
+                            : 1;
+
+                    }
+
+
+                    return (
+                        a.nome || ""
+                    ).localeCompare(
+                        b.nome || "",
+                        "pt-BR"
+                    );
+
+                }
+            );
+
+
+
+            /* =================================================
+               CRIAR CARDS
+            ================================================== */
+
+            funcionarios.forEach(
+                function(funcionario) {
+
+
+                    const ativo =
+                        funcionario.ativo !== false;
+
+
+                    const ehAdmin =
+                        funcionario.cargo === "Admin";
+
+
+                    const card =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    card.className =
+                        "card-funcionario";
+
+
+                    if (!ativo) {
+
+                        card.classList.add(
+                            "funcionario-inativo"
+                        );
+
+                    }
+
+
+
+                    card.innerHTML = `
+
+
+                        <!-- IDENTIDADE -->
+
+                        <div class="identidade-funcionario">
+
+                            <div class="avatar-funcionario-admin">
+                                ♙
+                            </div>
+
+
+                            <div class="dados-funcionario">
+
+                                <strong>
+                                    ${funcionario.nome}
+                                </strong>
+
+
+                                <span>
+                                    ${funcionario.cargo || "Sem cargo"}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- ACESSO -->
+
+                        <div class="acesso-funcionario">
+
+                            <span class="rotulo-funcionario">
+                                USUÁRIO
+                            </span>
+
+
+                            <strong>
+                                ${funcionario.usuario}
+                            </strong>
+
+                        </div>
+
+
+
+                        <!-- STATUS -->
+
+                        <div class="status-funcionario">
+
+                            <span
+                                class="${
+                                    ativo
+                                        ? "status-ativo"
+                                        : "status-inativo"
+                                }"
+                            >
+
+                                ${
+                                    ativo
+                                        ? "● ATIVO"
+                                        : "● INATIVO"
+                                }
+
+                            </span>
+
+                        </div>
+
+
+
+                        <!-- AÇÕES -->
+
+                        <div class="acao-funcionario">
+
+                            <!-- EDITAR -->
+
+                            <button
+                                type="button"
+                                class="botao-editar-funcionario"
+                                onclick="editarFuncionario(${funcionario.id})"
+                            >
+                                Editar
+                            </button>
+
+
+                            ${
+                                ehAdmin
+                                    ? `
+                                        <button
+                                            type="button"
+                                            class="botao-status-funcionario admin-protegido"
+                                            disabled
+                                            title="O administrador não pode ser desativado por esta página."
+                                        >
+                                            ADMIN
+                                        </button>
+                                    `
+                                    : `
+                                        <button
+                                            type="button"
+                                            class="botao-status-funcionario ${
+                                                ativo
+                                                    ? "botao-desativar"
+                                                    : "botao-ativar"
+                                            }"
+                                            onclick="
+                                                alternarStatusFuncionario(
+                                                    ${funcionario.id}
+                                                )
+                                            "
+                                        >
+
+                                            ${
+                                                ativo
+                                                    ? "Desativar"
+                                                    : "Ativar"
+                                            }
+
+                                        </button>
+                                    `
+                            }
+
+                        </div>
+
+                    `;
+
+
+                    lista.appendChild(
+                        card
+                    );
+
+                }
+            );
+
+        }
+
+
+
+        /* =====================================================
+           EDITAR FUNCIONÁRIO
+        ====================================================== */
+
+        function editarFuncionario(id) {
+
+
+            const funcionarios =
+                JSON.parse(
+                    localStorage.getItem(
+                        "funcionarios"
+                    )
+                ) || [];
+
+
+            const funcionario =
+                funcionarios.find(
+                    function(item) {
+
+                        return String(
+                            item.id
+                        ) === String(id);
+
+                    }
+                );
+
+
+            if (!funcionario) {
+
+                return;
+
+            }
+
+
+            /* =============================================
+               GUARDAR ID EM EDIÇÃO
+            ============================================== */
+
+            funcionarioEmEdicaoId =
+                funcionario.id;
+
+
+
+            /* =============================================
+               PREENCHER FORMULÁRIO
+            ============================================== */
+
+            document.getElementById(
+                "nome"
+            ).value =
+                funcionario.nome || "";
+
+
+            document.getElementById(
+                "cargo"
+            ).value =
+                funcionario.cargo || "";
+
+
+            document.getElementById(
+                "usuario"
+            ).value =
+                funcionario.usuario || "";
+
+
+            document.getElementById(
+                "senha"
+            ).value =
+                funcionario.senha || "";
+
+
+
+            /* =============================================
+               ALTERAR TÍTULO
+            ============================================== */
+
+            tituloFormFuncionario.textContent =
+                "Editar funcionário";
+
+
+            descricaoFormFuncionario.textContent =
+                "Altere os dados e o acesso do funcionário.";
+
+
+
+            /* =============================================
+               ALTERAR BOTÃO
+            ============================================== */
+
+            botaoSalvarFuncionario.textContent =
+                "Salvar alterações";
+
+
+            botaoCancelarEdicao.style.display =
+                "inline-flex";
+
+
+
+            /* =============================================
+               LIMPAR MENSAGEM
+            ============================================== */
+
+            mensagemFuncionario.textContent =
+                "";
+
+            mensagemFuncionario.className =
+                "mensagem-funcionario";
+
+
+
+            /* =============================================
+               SUBIR PARA O FORMULÁRIO
+            ============================================== */
+
+            document
+                .getElementById(
+                    "painel-cadastro-funcionario"
+                )
+                .scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+
+            document
+                .getElementById("nome")
+                .focus();
+
+        }
+
+
+
+        /* =====================================================
+           CANCELAR EDIÇÃO
+        ====================================================== */
+
+        function cancelarEdicaoFuncionario() {
+
+
+            funcionarioEmEdicaoId =
+                null;
+
+
+            formFuncionario.reset();
+
+
+            tituloFormFuncionario.textContent =
+                "Cadastrar funcionário";
+
+
+            descricaoFormFuncionario.textContent =
+                "Crie o cadastro e o acesso do funcionário ao sistema.";
+
+
+            botaoSalvarFuncionario.textContent =
+                "+ Cadastrar funcionário";
+
+
+            botaoCancelarEdicao.style.display =
+                "none";
+
+
+            mensagemFuncionario.textContent =
+                "";
+
+
+            mensagemFuncionario.className =
+                "mensagem-funcionario";
+
+        }
+
+
+
+        /* =====================================================
+           ALTERAR STATUS
+        ====================================================== */
+
+        function alternarStatusFuncionario(
+            id
+        ) {
+
+
+            const funcionarios =
+                JSON.parse(
+                    localStorage.getItem(
+                        "funcionarios"
+                    )
+                ) || [];
+
+
+            const funcionario =
+                funcionarios.find(
+                    function(item) {
+
+                        return String(
+                            item.id
+                        ) === String(id);
+
+                    }
+                );
+
+
+            if (!funcionario) {
+
+                return;
+
+            }
+
+
+
+            /* =============================================
+               NÃO PERMITIR DESATIVAR ADMIN
+            ============================================== */
+
+            if (
+                funcionario.cargo === "Admin"
+            ) {
+
+                return;
+
+            }
+
+
+
+            funcionario.ativo =
+                funcionario.ativo === false;
+
+
+            localStorage.setItem(
+                "funcionarios",
+                JSON.stringify(
+                    funcionarios
+                )
+            );
+
+
+            carregarFuncionarios();
+
+        }
+
+
+
+        /* =====================================================
+           CADASTRAR / EDITAR FUNCIONÁRIO
+        ====================================================== */
+
+        formFuncionario.addEventListener(
+            "submit",
+            function(event) {
+
+                event.preventDefault();
+
+
+
+                const nome =
+                    document.getElementById(
+                        "nome"
+                    ).value.trim();
+
+
+                const cargo =
+                    document.getElementById(
+                        "cargo"
+                    ).value.trim();
+
+
+                const usuario =
+                    document.getElementById(
+                        "usuario"
+                    ).value.trim();
+
+
+                const senha =
+                    document.getElementById(
+                        "senha"
+                    ).value;
+
+
+
+                /* =============================================
+                   VALIDAÇÃO
+                ============================================== */
+
+                if (
+                    !nome ||
+                    !cargo ||
+                    !usuario ||
+                    !senha
+                ) {
+
+                    mensagemFuncionario.textContent =
+                        "Preencha todos os campos.";
+
+                    mensagemFuncionario.className =
+                        "mensagem-funcionario erro";
+
+                    return;
+
+                }
+
+
+
+                if (
+                    senha.length < 4
+                ) {
+
+                    mensagemFuncionario.textContent =
+                        "A senha precisa ter pelo menos 4 caracteres.";
+
+                    mensagemFuncionario.className =
+                        "mensagem-funcionario erro";
+
+                    return;
+
+                }
+
+
+
+                /* =============================================
+                   CARREGAR FUNCIONÁRIOS
+                ============================================== */
+
+                const funcionarios =
+                    JSON.parse(
+                        localStorage.getItem(
+                            "funcionarios"
+                        )
+                    ) || [];
+
+
+
+                /* =============================================
+                   VERIFICAR USUÁRIO DUPLICADO
+
+                   Durante a edição, o próprio usuário
+                   atual é ignorado.
+                ============================================== */
+
+                const usuarioExiste =
+                    funcionarios.some(
+                        function(funcionario) {
+
+                            const ehMesmoFuncionario =
+                                funcionarioEmEdicaoId !== null &&
+                                String(
+                                    funcionario.id
+                                ) === String(
+                                    funcionarioEmEdicaoId
+                                );
+
+
+                            if (
+                                ehMesmoFuncionario
+                            ) {
+
+                                return false;
+
+                            }
+
+
+                            return (
+                                String(
+                                    funcionario.usuario
+                                ).toLowerCase() ===
+                                usuario.toLowerCase()
+                            );
+
+                        }
+                    );
+
+
+                if (usuarioExiste) {
+
+                    mensagemFuncionario.textContent =
+                        "Esse usuário já está cadastrado. Escolha outro.";
+
+                    mensagemFuncionario.className =
+                        "mensagem-funcionario erro";
+
+                    return;
+
+                }
+
+
+
+                /* =================================================
+                   MODO EDIÇÃO
+                ================================================== */
+
+                if (
+                    funcionarioEmEdicaoId !== null
+                ) {
+
+
+                    const funcionario =
+                        funcionarios.find(
+                            function(item) {
+
+                                return String(
+                                    item.id
+                                ) === String(
+                                    funcionarioEmEdicaoId
+                                );
+
+                            }
+                        );
+
+
+                    if (!funcionario) {
+
+                        mensagemFuncionario.textContent =
+                            "Funcionário não encontrado.";
+
+                        mensagemFuncionario.className =
+                            "mensagem-funcionario erro";
+
+                        cancelarEdicaoFuncionario();
+
+                        return;
+
+                    }
+
+
+
+                    /* =============================================
+                       ATUALIZAR DADOS
+
+                       O ID NÃO É ALTERADO.
+                    ============================================== */
+
+                    funcionario.nome =
+                        nome;
+
+                    funcionario.cargo =
+                        cargo;
+
+                    funcionario.usuario =
+                        usuario;
+
+                    funcionario.senha =
+                        senha;
+
+
+
+                    localStorage.setItem(
+                        "funcionarios",
+                        JSON.stringify(
+                            funcionarios
+                        )
+                    );
+
+
+
+                    mensagemFuncionario.textContent =
+                        `Funcionário ${nome} atualizado com sucesso!`;
+
+                    mensagemFuncionario.className =
+                        "mensagem-funcionario sucesso";
+
+
+
+                    /* =============================================
+                       SAIR DO MODO EDIÇÃO
+                    ============================================== */
+
+                    funcionarioEmEdicaoId =
+                        null;
+
+
+                    formFuncionario.reset();
+
+
+                    tituloFormFuncionario.textContent =
+                        "Cadastrar funcionário";
+
+
+                    descricaoFormFuncionario.textContent =
+                        "Crie o cadastro e o acesso do funcionário ao sistema.";
+
+
+                    botaoSalvarFuncionario.textContent =
+                        "+ Cadastrar funcionário";
+
+
+                    botaoCancelarEdicao.style.display =
+                        "none";
+
+
+                    carregarFuncionarios();
+
+
+                    return;
+
+                }
+
+
+
+                /* =================================================
+                   MODO CADASTRO
+                ================================================== */
+
+                const novoFuncionario = {
+
+                    id:
+                        Date.now(),
+
+                    nome:
+                        nome,
+
+                    usuario:
+                        usuario,
+
+                    senha:
+                        senha,
+
+                    cargo:
+                        cargo,
+
+                    ativo:
+                        true
+
+                };
+
+
+
+                funcionarios.push(
+                    novoFuncionario
+                );
+
+
+
+                localStorage.setItem(
+                    "funcionarios",
+                    JSON.stringify(
+                        funcionarios
+                    )
+                );
+
+
+
+                /* =============================================
+                   LIMPAR FORMULÁRIO
+                ============================================== */
+
+                formFuncionario.reset();
+
+
+
+                /* =============================================
+                   MENSAGEM
+                ============================================== */
+
+                mensagemFuncionario.textContent =
+                    `Funcionário ${nome} cadastrado com sucesso!`;
+
+                mensagemFuncionario.className =
+                    "mensagem-funcionario sucesso";
+
+
+
+                /* =============================================
+                   ATUALIZAR LISTA
+                ============================================== */
+
+                carregarFuncionarios();
+
+
+            }
+        );
+
+
+
+        /* =====================================================
+           INICIAR
+        ====================================================== */
+
+        carregarFuncionarios();
+
+
+    </script>
+
+
+
+    <!-- =====================================================
+         MENU DE ENCOMENDAS
+    ====================================================== -->
+
+    <script>
+
+
+        function alternarMenuEncomendas() {
+
+
+            const submenu =
+                document.getElementById(
+                    "submenu-encomendas"
+                );
+
+
+            const botao =
+                document.getElementById(
+                    "botao-menu-encomendas"
+                );
+
+
+            if (
+                !submenu ||
+                !botao
+            ) {
+
+                return;
+
+            }
+
+
+            submenu.classList.toggle(
+                "aberto"
+            );
+
+
+            botao.classList.toggle(
+                "aberto"
+            );
+
+        }
+
+
+
+        /* =========================================================
+           ABRIR AUTOMATICAMENTE QUANDO ESTIVER EM UMA PÁGINA
+           DE ENCOMENDAS
+        ========================================================= */
+
+        const paginaAtual =
+            window.location.pathname
+                .split("/")
+                .pop();
+
+
+        if (
+            paginaAtual === "nova-encomenda.html" ||
+            paginaAtual === "encomendas.html"
+        ) {
+
+
+            const submenu =
+                document.getElementById(
+                    "submenu-encomendas"
+                );
+
+
+            const botao =
+                document.getElementById(
+                    "botao-menu-encomendas"
+                );
+
+
+            if (submenu) {
+
+                submenu.classList.add(
+                    "aberto"
+                );
+
+            }
+
+
+            if (botao) {
+
+                botao.classList.add(
+                    "aberto"
+                );
+
+            }
+
+
+            /* Marca a página atual */
+
+            const links =
+                document.querySelectorAll(
+                    ".item-submenu"
+                );
+
+
+            links.forEach(
+                function(link) {
+
+                    const href =
+                        link.getAttribute(
+                            "href"
+                        );
+
+
+                    if (
+                        href === paginaAtual
+                    ) {
+
+                        link.classList.add(
+                            "ativo"
+                        );
+
+                    }
+
+                }
+            );
+
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>

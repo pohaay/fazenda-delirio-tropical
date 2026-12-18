@@ -1,0 +1,1035 @@
+/* =========================================================
+   MURAL DE ENCOMENDAS
+   Fazenda Delírio Tropical
+========================================================= */
+
+
+/* =========================================================
+   CONTEÚDO
+========================================================= */
+
+.admin-conteudo {
+    padding-bottom: 60px;
+}
+
+
+/* =========================================================
+   BOTÃO NOVA ENCOMENDA
+========================================================= */
+
+.botao-nova-encomenda {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 12px;
+    margin-bottom: 24px;
+
+    padding: 10px 18px;
+
+    background: var(--vinho);
+
+    border: 1px solid var(--vinho-escuro);
+
+    border-radius: 4px;
+
+    color: var(--creme);
+
+    font-family: Georgia, serif;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    text-decoration: none;
+
+    transition: .2s ease;
+}
+
+.botao-nova-encomenda:hover {
+    background: var(--vinho-escuro);
+
+    transform: translateY(-1px);
+}
+
+
+
+/* =========================================================
+   SEÇÕES DO MURAL
+========================================================= */
+
+.secao-mural {
+
+    margin-top: 30px;
+
+}
+
+
+.secao-prontas {
+
+    margin-top: 48px;
+
+}
+
+
+
+/* =========================================================
+   CABEÇALHO DA SEÇÃO
+========================================================= */
+
+.cabecalho-secao-mural {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 18px;
+
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid var(--borda);
+
+}
+
+
+.cabecalho-secao-mural > div {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+
+.marcador-secao {
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 250, 240, .65);
+
+    border: 1px solid var(--borda);
+
+    border-radius: 50%;
+
+    color: var(--vinho);
+
+    font-size: 16px;
+
+    overflow: hidden;
+}
+
+
+.marcador-secao img {
+    width: 42px;
+    height: 42px;
+
+    object-fit: contain;
+
+    display: block;
+
+    transform: scale(1.35);
+}
+
+
+.cabecalho-secao-mural h2 {
+
+    margin: 0;
+
+    color: var(--verde);
+
+    font-size: 20px;
+
+    font-weight: 700;
+
+}
+
+
+.cabecalho-secao-mural p {
+
+    margin: 3px 0 0;
+
+    color: var(--marrom-claro);
+
+    font-size: 12px;
+
+}
+
+
+.contador-encomendas {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-width: 30px;
+
+    height: 30px;
+
+    padding: 0 9px;
+
+    background: var(--papel);
+
+    border: 1px solid var(--borda);
+
+    border-radius: 20px;
+
+    color: var(--vinho);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+}
+
+
+
+/* =========================================================
+   MURAL / GRID
+========================================================= */
+
+.mural-encomendas {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+
+    align-items: start;
+
+}
+
+
+
+/* =========================================================
+   CARD DA ENCOMENDA
+========================================================= */
+
+.card-encomenda {
+
+    position: relative;
+
+    padding: 22px 20px 18px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #fffaf0 0%,
+            #f8edcf 100%
+        );
+
+    border: 1px solid var(--borda);
+
+    box-shadow:
+        0 5px 15px rgba(59, 33, 23, .10),
+        0 1px 3px rgba(59, 33, 23, .08);
+
+    border-radius: 3px;
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+
+}
+
+
+.card-encomenda:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 9px 22px rgba(59, 33, 23, .14);
+
+}
+
+
+/*
+    Pequeno detalhe decorativo no topo,
+    lembrando papel fixado no mural.
+*/
+
+.card-encomenda::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 7px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 42px;
+
+    height: 5px;
+
+    background: rgba(184, 139, 64, .35);
+
+    border-radius: 20px;
+
+}
+
+
+
+/* =========================================================
+   CABEÇALHO DO CARD
+========================================================= */
+
+.cabecalho-card {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding-bottom: 14px;
+
+    border-bottom: 1px solid rgba(210, 189, 145, .65);
+
+}
+
+
+.numero-encomenda {
+
+    display: block;
+
+    color: var(--vinho);
+
+    font-size: 19px;
+
+    font-weight: 700;
+
+}
+
+
+.data-encomenda {
+
+    display: block;
+
+    margin-top: 2px;
+
+    color: var(--marrom-claro);
+
+    font-size: 10px;
+
+}
+
+
+.etiqueta-status {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 5px 8px;
+
+    border-radius: 3px;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: .5px;
+
+}
+
+
+.status-producao {
+
+    background: rgba(48, 69, 47, .10);
+
+    color: var(--verde);
+
+}
+
+
+.status-pronta {
+
+    background: rgba(104, 29, 20, .10);
+
+    color: var(--vinho);
+
+}
+
+
+
+/* =========================================================
+   CLIENTE
+========================================================= */
+
+.cliente-encomenda {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+
+    padding: 14px 0;
+
+}
+
+
+.cliente-encomenda span {
+
+    color: var(--marrom-claro);
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+}
+
+
+.cliente-encomenda strong {
+
+    color: var(--marrom);
+
+    font-size: 15px;
+
+}
+
+
+
+/* =========================================================
+   PRODUTOS
+========================================================= */
+
+.produtos-card {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 13px;
+
+}
+
+
+.produto-encomenda {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+
+}
+
+
+.produto-linha-topo {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+}
+
+
+.produto-nome {
+
+    color: var(--verde);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+}
+
+
+.produto-quantidade {
+
+    color: var(--marrom-claro);
+
+    font-size: 11px;
+
+    white-space: nowrap;
+
+}
+
+
+.produto-quantidade.completo {
+
+    color: var(--verde);
+
+    font-weight: 700;
+
+}
+
+
+
+/* =========================================================
+   BARRA DE CADA PRODUTO
+========================================================= */
+
+.barra-produto {
+
+    width: 100%;
+
+    height: 5px;
+
+    overflow: hidden;
+
+    background: rgba(59, 33, 23, .08);
+
+    border-radius: 10px;
+
+}
+
+
+.barra-produto-preenchida {
+
+    height: 100%;
+
+    background: var(--verde);
+
+    border-radius: 10px;
+
+    transition: width .4s ease;
+
+}
+
+
+
+/* =========================================================
+   OBSERVAÇÃO
+========================================================= */
+
+.observacao-encomenda {
+
+    margin-top: 15px;
+
+    padding: 10px 12px;
+
+    background: rgba(184, 139, 64, .08);
+
+    border-left: 2px solid var(--dourado);
+
+}
+
+
+.observacao-encomenda span {
+
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: var(--marrom-claro);
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: .8px;
+
+}
+
+
+.observacao-encomenda p {
+
+    margin: 0;
+
+    color: var(--marrom);
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+}
+
+
+
+/* =========================================================
+   PROGRESSO GERAL
+========================================================= */
+
+.rodape-card {
+
+    margin-top: 18px;
+
+    padding-top: 14px;
+
+    border-top: 1px solid rgba(210, 189, 145, .65);
+
+}
+
+
+.progresso-geral {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 6px;
+
+}
+
+
+.progresso-geral span {
+
+    color: var(--marrom-claro);
+
+    font-size: 10px;
+
+}
+
+
+.progresso-geral strong {
+
+    color: var(--verde);
+
+    font-size: 12px;
+
+}
+
+
+.barra-geral {
+
+    width: 100%;
+
+    height: 7px;
+
+    overflow: hidden;
+
+    background: rgba(59, 33, 23, .08);
+
+    border-radius: 10px;
+
+}
+
+
+.barra-geral-preenchida {
+
+    height: 100%;
+
+    background: var(--dourado);
+
+    border-radius: 10px;
+
+    transition: width .4s ease;
+
+}
+
+
+
+/* =========================================================
+   PRONTO
+========================================================= */
+
+.card-pronto {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--verde);
+
+    font-size: 11px;
+
+}
+
+
+.card-pronto span {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 23px;
+
+    height: 23px;
+
+    background: rgba(48, 69, 47, .12);
+
+    border-radius: 50%;
+
+    font-weight: 700;
+
+}
+
+
+.botao-entregar {
+
+    width: 100%;
+
+    margin-top: 12px;
+
+    padding: 10px 14px;
+
+    background: var(--vinho);
+
+    color: #fffaf0;
+
+    border: 1px solid var(--vinho-escuro);
+
+    border-radius: 3px;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    transition:
+        background .2s ease,
+        transform .2s ease;
+
+}
+
+
+.botao-entregar:hover {
+
+    background: var(--vinho-escuro);
+
+    transform: translateY(-1px);
+
+}
+
+
+
+/* =========================================================
+   CRIADO POR
+========================================================= */
+
+.criado-por {
+
+    margin-top: 12px;
+
+    color: var(--marrom-claro);
+
+    font-size: 9px;
+
+}
+
+
+.criado-por strong {
+
+    color: var(--marrom);
+
+}
+
+
+
+/* =========================================================
+   ESTADO VAZIO
+========================================================= */
+
+.estado-vazio {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 180px;
+
+    padding: 30px;
+
+    background: rgba(255, 250, 240, .48);
+
+    border: 1px dashed var(--borda);
+
+    border-radius: 4px;
+
+    text-align: center;
+
+}
+
+
+.estado-vazio span {
+
+    margin-bottom: 8px;
+
+    font-size: 25px;
+
+    opacity: .75;
+
+}
+
+
+.estado-vazio h3 {
+
+    margin: 0;
+
+    color: var(--verde);
+
+    font-size: 14px;
+
+}
+
+
+.estado-vazio p {
+
+    max-width: 360px;
+
+    margin: 6px 0 0;
+
+    color: var(--marrom-claro);
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+}
+
+
+
+/* =========================================================
+   HISTÓRICO
+========================================================= */
+
+.secao-historico {
+
+    margin-top: 55px;
+
+    padding-top: 28px;
+
+    border-top: 1px solid var(--borda);
+
+}
+
+
+.cabecalho-historico {
+
+    margin-bottom: 18px;
+
+}
+
+
+.cabecalho-historico h2 {
+
+    margin: 3px 0 0;
+
+    color: var(--verde);
+
+    font-size: 20px;
+
+}
+
+
+.lista-entregues {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+}
+
+
+.card-entregue {
+
+    display: grid;
+
+    grid-template-columns:
+        80px
+        1fr
+        180px
+        auto;
+
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 13px 16px;
+
+    background: rgba(255, 250, 240, .68);
+
+    border: 1px solid var(--borda);
+
+    border-radius: 3px;
+
+}
+
+
+.entregue-numero {
+
+    color: var(--vinho);
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+}
+
+
+.entregue-info {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 2px;
+
+}
+
+
+.entregue-info strong {
+
+    color: var(--marrom);
+
+    font-size: 12px;
+
+}
+
+
+.entregue-info span {
+
+    color: var(--marrom-claro);
+
+    font-size: 9px;
+
+}
+
+
+.entregue-por {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 2px;
+
+}
+
+
+.entregue-por span {
+
+    color: var(--marrom-claro);
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    letter-spacing: .7px;
+
+}
+
+
+.entregue-por strong {
+
+    color: var(--marrom);
+
+    font-size: 10px;
+
+}
+
+
+.selo-entregue {
+
+    padding: 5px 8px;
+
+    background: rgba(48, 69, 47, .10);
+
+    color: var(--verde);
+
+    border: 1px solid rgba(48, 69, 47, .18);
+
+    border-radius: 3px;
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    letter-spacing: .7px;
+
+}
+
+
+.estado-vazio-historico {
+
+    min-height: 120px;
+
+}
+
+
+
+/* =========================================================
+   RESPONSIVO
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .mural-encomendas {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+@media (max-width: 760px) {
+
+    .admin-topo {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 18px;
+
+    }
+
+
+    .mural-encomendas {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .card-entregue {
+
+        grid-template-columns: 1fr;
+
+        gap: 8px;
+
+    }
+
+
+    .selo-entregue {
+
+        width: fit-content;
+
+    }
+
+}

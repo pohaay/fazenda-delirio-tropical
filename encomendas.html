@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Mural de Encomendas — Fazenda Delírio Tropical
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="css/funcionario.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/admin.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/encomendas.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<header class="topo-funcionario">
+
+    <div class="nome-fazenda">
+        Fazenda Delírio Tropical
+    </div>
+
+
+    <div class="usuario-logado">
+
+        Olá,
+
+        <strong id="nome-admin">
+            Administrador
+        </strong>
+
+    </div>
+
+</header>
+
+
+
+<div class="estrutura-painel">
+
+
+    <!-- =====================================================
+         MENU LATERAL
+    ====================================================== -->
+
+    <aside class="menu-lateral">
+
+        <nav>
+
+
+            <a
+                href="admin.html"
+                class="item-menu"
+            >
+
+                <span>⌂</span>
+
+                <span>
+                    Início
+                </span>
+
+            </a>
+
+
+
+            <a
+                href="funcionarios.html"
+                class="item-menu"
+            >
+
+                <span>♙</span>
+
+                <span>
+                    Funcionários
+                </span>
+
+            </a>
+
+
+
+            <a
+                href="produtos.html"
+                class="item-menu"
+            >
+
+                <span>♧</span>
+
+                <span>
+                    Produtos
+                </span>
+
+            </a>
+
+
+
+            <a
+                href="producoes.html"
+                class="item-menu"
+            >
+
+                <span>☷</span>
+
+                <span>
+                    Produções
+                </span>
+
+            </a>
+
+
+
+            <!-- =================================================
+                 ENCOMENDAS
+            ================================================== -->
+
+            <div class="menu-encomendas">
+
+                <button
+                    type="button"
+                    class="item-menu item-menu-encomendas"
+                    id="botao-menu-encomendas"
+                    onclick="alternarMenuEncomendas()"
+                >
+
+                    <span>
+                        ✦
+                    </span>
+
+                    <span>
+                        Encomendas
+                    </span>
+
+                    <span
+                        class="seta-encomendas"
+                        id="seta-encomendas"
+                    >
+                        ⌄
+                    </span>
+
+                </button>
+
+
+                <div
+                    class="submenu-encomendas"
+                    id="submenu-encomendas"
+                >
+
+                    <a
+                        href="nova-encomenda.html"
+                        class="item-submenu"
+                    >
+                        <span>
+                            Registrar encomenda
+                        </span>
+                    </a>
+
+
+                    <a
+                        href="encomendas.html"
+                        class="item-submenu ativo"
+                    >
+                        <span>
+                            Mural
+                        </span>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <a
+                href="pagamentos-admin.html"
+                class="item-menu"
+            >
+
+                <span>
+                    ◇
+                </span>
+
+                <span>
+                    Pagamentos
+                </span>
+
+            </a>
+
+
+
+            <a
+                href="login.html"
+                class="item-menu"
+            >
+
+                <span>
+                    ↩
+                </span>
+
+                <span>
+                    Sair
+                </span>
+
+            </a>
+
+
+        </nav>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         CONTEÚDO
+    ====================================================== -->
+
+    <main class="conteudo-funcionario admin-conteudo">
+
+
+        <!-- CABEÇALHO -->
+
+        <section class="admin-topo">
+
+            <div>
+
+                <p class="titulo-pequeno">
+                    PAINEL ADMINISTRATIVO
+                </p>
+
+                <h1>
+                    Mural de encomendas
+                </h1>
+
+                <p>
+                    Acompanhe a produção das encomendas
+                    e veja quais estão prontas para entrega.
+                </p>
+
+            </div>
+
+
+            <a
+                href="nova-encomenda.html"
+                class="botao-nova-encomenda"
+            >
+                + Nova encomenda
+            </a>
+
+        </section>
+
+
+
+        <!-- =================================================
+             EM PRODUÇÃO
+        ================================================== -->
+
+        <section class="secao-mural">
+
+            <div class="cabecalho-secao-mural">
+
+                <div>
+
+                    <span class="marcador-secao">
+    <img src="assets/lavanda2.png" alt="Lavanda">
+</span>
+
+                    <div>
+
+                        <h2>
+                            Em produção
+                        </h2>
+
+                        <p>
+                            Encomendas que ainda estão sendo produzidas.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <span
+                    id="contador-producao"
+                    class="contador-encomendas"
+                >
+                    0
+                </span>
+
+            </div>
+
+
+            <div
+                id="lista-em-producao"
+                class="mural-encomendas"
+            >
+
+                <!-- Cards inseridos pelo JavaScript -->
+
+            </div>
+
+
+            <div
+                id="vazio-producao"
+                class="estado-vazio"
+            >
+
+                <span>
+                    🌿
+                </span>
+
+                <h3>
+                    Nenhuma encomenda em produção
+                </h3>
+
+                <p>
+                    Quando uma nova encomenda for criada,
+                    ela aparecerá aqui.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             PRONTO PARA ENTREGA
+        ================================================== -->
+
+        <section class="secao-mural secao-prontas">
+
+            <div class="cabecalho-secao-mural">
+
+                <div>
+
+                    <span class="marcador-secao">
+    <img src="assets/encomendas.png" alt="Encomendas">
+</span>
+
+                    <div>
+
+                        <h2>
+                            Pronto para a entrega
+                        </h2>
+
+                        <p>
+                            Encomendas cuja produção foi concluída.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <span
+                    id="contador-prontas"
+                    class="contador-encomendas"
+                >
+                    0
+                </span>
+
+            </div>
+
+
+            <div
+                id="lista-prontas"
+                class="mural-encomendas"
+            >
+
+                <!-- Cards inseridos pelo JavaScript -->
+
+            </div>
+
+
+            <div
+                id="vazio-prontas"
+                class="estado-vazio"
+            >
+
+                <span>
+                    📜
+                </span>
+
+                <h3>
+                    Nenhuma encomenda pronta
+                </h3>
+
+                <p>
+                    Quando uma encomenda atingir 100%,
+                    ela aparecerá aqui.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             HISTÓRICO
+        ================================================== -->
+
+        <section class="secao-historico">
+
+            <div class="cabecalho-historico">
+
+                <div>
+
+                    <p class="titulo-pequeno">
+                        HISTÓRICO
+                    </p>
+
+                    <h2>
+                        Encomendas entregues
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="lista-entregues"
+                class="lista-entregues"
+            >
+
+                <!-- Histórico inserido pelo JavaScript -->
+
+            </div>
+
+
+            <div
+                id="vazio-entregues"
+                class="estado-vazio estado-vazio-historico"
+            >
+
+                <span>
+                    📖
+                </span>
+
+                <h3>
+                    Nenhuma encomenda entregue ainda
+                </h3>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+
+<script>
+
+
+/* =========================================================
+   PROTEÇÃO ADMIN
+========================================================= */
+
+const funcionarioLogado =
+    JSON.parse(
+        localStorage.getItem(
+            "funcionarioLogado"
+        )
+    );
+
+
+if (
+    !funcionarioLogado ||
+    funcionarioLogado.cargo !== "Admin"
+) {
+
+    window.location.href =
+        "funcionario.html";
+
+}
+
+
+
+/* =========================================================
+   NOME DO ADMIN
+========================================================= */
+
+if (
+    funcionarioLogado &&
+    funcionarioLogado.nome
+) {
+
+    document.getElementById(
+        "nome-admin"
+    ).textContent =
+        funcionarioLogado.nome;
+
+}
+
+
+
+/* =========================================================
+   MENU DE ENCOMENDAS
+========================================================= */
+
+function alternarMenuEncomendas() {
+
+    const submenu =
+        document.getElementById(
+            "submenu-encomendas"
+        );
+
+
+    const botao =
+        document.getElementById(
+            "botao-menu-encomendas"
+        );
+
+
+    if (
+        !submenu ||
+        !botao
+    ) {
+
+        return;
+
+    }
+
+
+    submenu.classList.toggle(
+        "aberto"
+    );
+
+
+    botao.classList.toggle(
+        "aberto"
+    );
+
+}
+
+
+
+/* =========================================================
+   ABRIR SUBMENU AUTOMATICAMENTE
+========================================================= */
+
+const submenu =
+    document.getElementById(
+        "submenu-encomendas"
+    );
+
+
+const botaoMenu =
+    document.getElementById(
+        "botao-menu-encomendas"
+    );
+
+
+if (submenu) {
+
+    submenu.classList.add(
+        "aberto"
+    );
+
+}
+
+
+if (botaoMenu) {
+
+    botaoMenu.classList.add(
+        "aberto"
+    );
+
+}
+
+
+
+/* =========================================================
+   ELEMENTOS
+========================================================= */
+
+const listaEmProducao =
+    document.getElementById(
+        "lista-em-producao"
+    );
+
+
+const listaProntas =
+    document.getElementById(
+        "lista-prontas"
+    );
+
+
+const listaEntregues =
+    document.getElementById(
+        "lista-entregues"
+    );
+
+
+const vazioProducao =
+    document.getElementById(
+        "vazio-producao"
+    );
+
+
+const vazioProntas =
+    document.getElementById(
+        "vazio-prontas"
+    );
+
+
+const vazioEntregues =
+    document.getElementById(
+        "vazio-entregues"
+    );
+
+
+const contadorProducao =
+    document.getElementById(
+        "contador-producao"
+    );
+
+
+const contadorProntas =
+    document.getElementById(
+        "contador-prontas"
+    );
+
+
+
+/* =========================================================
+   CARREGAR ENCOMENDAS
+========================================================= */
+
+function carregarEncomendas() {
+
+
+    const encomendas =
+        JSON.parse(
+            localStorage.getItem(
+                "encomendas"
+            )
+        ) || [];
+
+
+    /*
+        Limpa o mural antes de reconstruir.
+    */
+
+    listaEmProducao.innerHTML =
+        "";
+
+    listaProntas.innerHTML =
+        "";
+
+    listaEntregues.innerHTML =
+        "";
+
+
+    /*
+        Separa as encomendas.
+    */
+
+    const emProducao =
+        encomendas.filter(
+            function(encomenda) {
+
+                return (
+                    encomenda.status !==
+                        "Pronto para entrega" &&
+
+                    encomenda.status !==
+                        "Entregue"
+                );
+
+            }
+        );
+
+
+    const prontas =
+        encomendas.filter(
+            function(encomenda) {
+
+                return (
+                    encomenda.status ===
+                    "Pronto para entrega"
+                );
+
+            }
+        );
+
+
+    const entregues =
+        encomendas.filter(
+            function(encomenda) {
+
+                return (
+                    encomenda.status ===
+                    "Entregue"
+                );
+
+            }
+        );
+
+
+    /*
+        Contadores.
+    */
+
+    contadorProducao.textContent =
+        emProducao.length;
+
+
+    contadorProntas.textContent =
+        prontas.length;
+
+
+    /*
+        Estado vazio.
+    */
+
+    vazioProducao.style.display =
+        emProducao.length === 0
+            ? "flex"
+            : "none";
+
+
+    vazioProntas.style.display =
+        prontas.length === 0
+            ? "flex"
+            : "none";
+
+
+    vazioEntregues.style.display =
+        entregues.length === 0
+            ? "flex"
+            : "none";
+
+
+    /*
+        Cria os cards.
+    */
+
+    emProducao.forEach(
+        function(encomenda) {
+
+            listaEmProducao.appendChild(
+                criarCardEncomenda(
+                    encomenda,
+                    false
+                )
+            );
+
+        }
+    );
+
+
+    prontas.forEach(
+        function(encomenda) {
+
+            listaProntas.appendChild(
+                criarCardEncomenda(
+                    encomenda,
+                    true
+                )
+            );
+
+        }
+    );
+
+
+    /*
+        Histórico mais recente primeiro.
+    */
+
+    entregues
+        .slice()
+        .reverse()
+        .forEach(
+            function(encomenda) {
+
+                listaEntregues.appendChild(
+                    criarCardEntregue(
+                        encomenda
+                    )
+                );
+
+            }
+        );
+
+}
+
+
+
+/* =========================================================
+   CALCULAR PROGRESSO
+========================================================= */
+
+function calcularProgresso(
+    encomenda
+) {
+
+
+    if (
+        !Array.isArray(
+            encomenda.produtos
+        ) ||
+        encomenda.produtos.length === 0
+    ) {
+
+        return 0;
+
+    }
+
+
+    let solicitadoTotal =
+        0;
+
+
+    let produzidoTotal =
+        0;
+
+
+    encomenda.produtos.forEach(
+        function(item) {
+
+
+            const solicitado =
+                Number(
+                    item.solicitado ||
+                    item.quantidade ||
+                    0
+                );
+
+
+            const produzido =
+                Number(
+                    item.produzido ||
+                    0
+                );
+
+
+            solicitadoTotal +=
+                solicitado;
+
+
+            produzidoTotal +=
+                Math.min(
+                    produzido,
+                    solicitado
+                );
+
+        }
+    );
+
+
+    if (
+        solicitadoTotal <= 0
+    ) {
+
+        return 0;
+
+    }
+
+
+    return Math.round(
+        (
+            produzidoTotal /
+            solicitadoTotal
+        ) * 100
+    );
+
+}
+
+
+
+/* =========================================================
+   CRIAR CARD DA ENCOMENDA
+========================================================= */
+
+function criarCardEncomenda(
+    encomenda,
+    pronta
+) {
+
+
+    const card =
+        document.createElement(
+            "article"
+        );
+
+
+    card.className =
+        "card-encomenda";
+
+
+    /*
+        Número.
+    */
+
+    const numero =
+        String(
+            encomenda.numero
+        ).padStart(
+            4,
+            "0"
+        );
+
+
+    /*
+        Progresso.
+    */
+
+    const progresso =
+        calcularProgresso(
+            encomenda
+        );
+
+
+    /*
+        Produtos.
+    */
+
+    let produtosHTML =
+        "";
+
+
+    if (
+        Array.isArray(
+            encomenda.produtos
+        )
+    ) {
+
+        encomenda.produtos.forEach(
+            function(item) {
+
+
+                const solicitado =
+                    Number(
+                        item.solicitado ||
+                        item.quantidade ||
+                        0
+                    );
+
+
+                const produzido =
+                    Number(
+                        item.produzido ||
+                        0
+                    );
+
+
+                const percentualProduto =
+                    solicitado > 0
+                        ? Math.min(
+                            100,
+                            Math.round(
+                                (
+                                    produzido /
+                                    solicitado
+                                ) * 100
+                            )
+                        )
+                        : 0;
+
+
+                const completo =
+                    percentualProduto >= 100;
+
+
+                produtosHTML += `
+
+                    <div class="produto-encomenda">
+
+                        <div class="produto-linha-topo">
+
+                            <span class="produto-nome">
+                                ${item.produto}
+                            </span>
+
+                            <span
+                                class="produto-quantidade
+                                ${completo ? "completo" : ""}"
+                            >
+                                ${produzido.toLocaleString("pt-BR")}
+                                /
+                                ${solicitado.toLocaleString("pt-BR")}
+                            </span>
+
+                        </div>
+
+
+                        <div class="barra-produto">
+
+                            <div
+                                class="barra-produto-preenchida"
+                                style="width: ${percentualProduto}%"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            }
+        );
+
+    }
+
+
+    /*
+        Conteúdo especial para encomenda pronta.
+    */
+
+    const rodape =
+        pronta
+
+            ? `
+
+                <div class="card-pronto">
+
+                    <span>
+                        ✓
+                    </span>
+
+                    <strong>
+                        PRODUÇÃO CONCLUÍDA
+                    </strong>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="botao-entregar"
+                    onclick="marcarComoEntregue(${encomenda.id})"
+                >
+                    Marcar como entregue
+                </button>
+
+            `
+
+            : `
+
+                <div class="progresso-geral">
+
+                    <span>
+                        Progresso da encomenda
+                    </span>
+
+                    <strong>
+                        ${progresso}%
+                    </strong>
+
+                </div>
+
+
+                <div class="barra-geral">
+
+                    <div
+                        class="barra-geral-preenchida"
+                        style="width: ${progresso}%"
+                    ></div>
+
+                </div>
+
+            `;
+
+
+    card.innerHTML = `
+
+        <div class="cabecalho-card">
+
+            <div>
+
+                <span class="numero-encomenda">
+                    #${numero}
+                </span>
+
+                <span class="data-encomenda">
+                    ${encomenda.dataCriacao || ""}
+                </span>
+
+            </div>
+
+
+            <span
+                class="
+                    etiqueta-status
+                    ${pronta ? "status-pronta" : "status-producao"}
+                "
+            >
+
+                ${
+                    pronta
+                        ? "PRONTA"
+                        : "EM PRODUÇÃO"
+                }
+
+            </span>
+
+        </div>
+
+
+        <div class="cliente-encomenda">
+
+            <span>
+                CLIENTE
+            </span>
+
+            <strong>
+                ${encomenda.cliente || "Sem cliente"}
+            </strong>
+
+        </div>
+
+
+        <div class="produtos-card">
+
+            ${produtosHTML}
+
+        </div>
+
+
+        ${
+            encomenda.observacao
+                ? `
+
+                    <div class="observacao-encomenda">
+
+                        <span>
+                            OBSERVAÇÃO
+                        </span>
+
+                        <p>
+                            ${encomenda.observacao}
+                        </p>
+
+                    </div>
+
+                `
+                : ""
+        }
+
+
+        <div class="rodape-card">
+
+            ${rodape}
+
+        </div>
+
+
+        <div class="criado-por">
+
+            Registrada por:
+            <strong>
+                ${encomenda.criadoPor || "Administrador"}
+            </strong>
+
+        </div>
+
+    `;
+
+
+    return card;
+
+}
+
+
+
+/* =========================================================
+   CARD DE ENTREGUE
+========================================================= */
+
+function criarCardEntregue(
+    encomenda
+) {
+
+
+    const card =
+        document.createElement(
+            "article"
+        );
+
+
+    card.className =
+        "card-entregue";
+
+
+    const numero =
+        String(
+            encomenda.numero
+        ).padStart(
+            4,
+            "0"
+        );
+
+
+    card.innerHTML = `
+
+        <div class="entregue-numero">
+
+            <span>
+                #${numero}
+            </span>
+
+        </div>
+
+
+        <div class="entregue-info">
+
+            <strong>
+                ${encomenda.cliente || "Sem cliente"}
+            </strong>
+
+            <span>
+                Criada em
+                ${encomenda.dataCriacao || "—"}
+            </span>
+
+            <span>
+                Entregue em
+                ${encomenda.dataEntrega || "—"}
+            </span>
+
+        </div>
+
+
+        <div class="entregue-por">
+
+            <span>
+                ENTREGUE POR
+            </span>
+
+            <strong>
+                ${encomenda.entreguePor || "—"}
+            </strong>
+
+        </div>
+
+
+        <div class="selo-entregue">
+            ENTREGUE
+        </div>
+
+    `;
+
+
+    return card;
+
+}
+
+
+
+/* =========================================================
+   MARCAR COMO ENTREGUE
+========================================================= */
+
+function marcarComoEntregue(
+    id
+) {
+
+
+    const confirmar =
+        confirm(
+            "Deseja marcar esta encomenda como entregue?"
+        );
+
+
+    if (!confirmar) {
+
+        return;
+
+    }
+
+
+    const encomendas =
+        JSON.parse(
+            localStorage.getItem(
+                "encomendas"
+            )
+        ) || [];
+
+
+    const encomenda =
+        encomendas.find(
+            function(item) {
+
+                return (
+                    String(item.id) ===
+                    String(id)
+                );
+
+            }
+        );
+
+
+    if (!encomenda) {
+
+        alert(
+            "Encomenda não encontrada."
+        );
+
+        return;
+
+    }
+
+
+    /*
+        Data do RP.
+    */
+
+    const agora =
+        new Date();
+
+
+    const dataEntrega =
+
+        agora
+            .getDate()
+            .toString()
+            .padStart(2, "0")
+
+        +
+
+        "/"
+
+        +
+
+        (
+            agora.getMonth() + 1
+        )
+            .toString()
+            .padStart(2, "0")
+
+        +
+
+        "/1899";
+
+
+    /*
+        Atualiza a encomenda.
+    */
+
+    encomenda.status =
+        "Entregue";
+
+
+    encomenda.entreguePor =
+        funcionarioLogado.nome ||
+        "Administrador";
+
+
+    encomenda.dataEntrega =
+        dataEntrega;
+
+
+    /*
+        Salva.
+    */
+
+    localStorage.setItem(
+        "encomendas",
+        JSON.stringify(
+            encomendas
+        )
+    );
+
+
+    /*
+        Recarrega o mural.
+    */
+
+    carregarEncomendas();
+
+}
+
+
+
+/* =========================================================
+   ATUALIZAÇÃO AUTOMÁTICA
+========================================================= */
+
+carregarEncomendas();
+
+
+/*
+    Atualiza o mural periodicamente.
+
+    Isso permite que, se uma produção for registrada
+    em outra aba, o mural perceba a alteração.
+*/
+
+setInterval(
+    carregarEncomendas,
+    2000
+);
+
+
+</script>
+
+
+</body>
+
+</html>
