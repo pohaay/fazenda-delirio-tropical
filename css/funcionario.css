@@ -938,119 +938,59 @@ body {
 @media (max-width: 700px) {
 
     .topo-funcionario {
-
-        height:
-            auto;
-
-        min-height:
-            62px;
-
-        padding:
-            10px 15px;
-
+        height: auto;
+        min-height: 62px;
+        padding: 10px 15px;
     }
-
 
     .nome-fazenda {
-
-        font-size:
-            14px;
-
+        font-size: 14px;
     }
-
 
     .usuario-logado {
-
-        font-size:
-            12px;
-
+        font-size: 12px;
     }
-
 
     .estrutura-painel {
-
-        flex-direction:
-            column;
-
+        flex-direction: column;
     }
-
 
     .menu-lateral {
-
-        width:
-            100%;
-
-        min-height:
-            auto;
-
-        padding:
-            8px;
-
-        border-right:
-            none;
-
-        border-bottom:
-            1px solid
-            var(--borda);
-
-        overflow:
-            hidden;
-
+        width: 100%;
+        min-height: auto;
+        padding: 8px;
+        border-right: none;
+        border-bottom: 1px solid var(--borda);
+        overflow: visible;
     }
-
 
     .menu-lateral nav {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-.item-menu {
-    min-height: 42px;
-    padding: 10px 13px;
-}
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
 
     .menu-lateral::after {
-
-        display:
-            none;
-
+        display: none;
     }
-
 
     .conteudo-funcionario {
-
-        padding:
-            25px 14px 50px;
-
+        padding: 25px 14px 50px;
     }
 
-
     .linha-tabela {
-
         grid-template-columns:
             0.8fr
             1.6fr
             1.1fr
             0.9fr;
 
-        gap:
-            6px;
-
-        padding:
-            10px 8px;
-
-        font-size:
-            10px;
-
+        gap: 6px;
+        padding: 10px 8px;
+        font-size: 10px;
     }
-
 
     .cabecalho-tabela {
-
-        font-size:
-            9px;
-
+        font-size: 9px;
     }
-
 }
