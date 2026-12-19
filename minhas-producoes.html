@@ -12,6 +12,10 @@
 
     <!-- CSS específico desta página -->
     <link rel="stylesheet" href="css/minhas-producoes.css">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+
 </head>
 
 <body>
@@ -300,10 +304,7 @@
            PRODUÇÕES
         ========================================== */
 
-        const producoes =
-            JSON.parse(
-                localStorage.getItem("producoes") || "[]"
-            );
+        let producoes = [];
 
 
         /* ==========================================
@@ -354,10 +355,7 @@
            FILTRAR PRODUÇÕES
         ========================================== */
 
-        const producoesFuncionario =
-            producoes.filter(
-                ehProducaoDoFuncionario
-            );
+        let producoesFuncionario = [];
 
 
         /* ==========================================
@@ -415,13 +413,202 @@
         }
 
 
-        const producoesOrdenadas =
-            [...producoesFuncionario]
-                .sort(
-                    (a, b) =>
-                        converterData(b.data) -
-                        converterData(a.data)
-                );
+        let producoesOrdenadas = [];
+
+
+/* ==========================================
+   CARREGAR PRODUÇÕES DO SUPABASE
+========================================== */
+
+async function carregarProducoes() {
+
+    const { data: producoesSupabase, error: erroProducoes } =
+        await supabaseClient
+            .from("producoes")
+            .select("*")
+            .order("id", { ascending: false });
+
+
+    if (erroProducoes) {
+
+        console.error(
+            "Erro ao carregar produções:",
+            erroProducoes
+        );
+
+        listaProducoes.innerHTML = `
+            <div class="sem-producoes">
+                Não foi possível carregar suas produções.
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    /* ==========================================
+       FUNCIONÁRIO LOGADO
+    ========================================== */
+
+    const usuarioLogado =
+        JSON.parse(
+            localStorage.getItem(
+                "funcionarioLogado"
+            )
+        );
+
+
+    if (
+        !usuarioLogado ||
+        !usuarioLogado.usuario
+    ) {
+
+        console.error(
+            "Funcionário logado não encontrado."
+        );
+
+        return;
+
+    }
+
+
+    const { data: funcionario, error: erroFuncionario } =
+        await supabaseClient
+            .from("funcionarios")
+            .select("id, nome, usuario")
+            .eq(
+                "usuario",
+                usuarioLogado.usuario
+            )
+            .single();
+
+
+    if (erroFuncionario || !funcionario) {
+
+        console.error(
+            "Erro ao localizar funcionário:",
+            erroFuncionario
+        );
+
+        return;
+
+    }
+
+
+    /* ==========================================
+       BUSCAR PRODUTOS
+    ========================================== */
+
+    const { data: produtosSupabase, error: erroProdutos } =
+        await supabaseClient
+            .from("produtos")
+            .select("id, nome");
+
+
+    if (erroProdutos) {
+
+        console.error(
+            "Erro ao carregar produtos:",
+            erroProdutos
+        );
+
+        return;
+
+    }
+
+
+    /* ==========================================
+       FILTRAR E ADAPTAR PRODUÇÕES
+    ========================================== */
+
+    producoesFuncionario =
+        (producoesSupabase || [])
+            .filter(
+                function(producao) {
+
+                    return (
+                        Number(
+                            producao.funcionario_id
+                        ) ===
+                        Number(
+                            funcionario.id
+                        )
+                    );
+
+                }
+            )
+            .map(
+                function(producao) {
+
+                    const produto =
+                        (produtosSupabase || [])
+                            .find(
+                                function(item) {
+
+                                    return (
+                                        Number(item.id) ===
+                                        Number(
+                                            producao.produto_id
+                                        )
+                                    );
+
+                                }
+                            );
+
+
+                    return {
+
+                        funcionarioId:
+                            producao.funcionario_id,
+
+                        funcionarioNome:
+                            funcionario.nome,
+
+                        data:
+                            producao.data_rp,
+
+                        produto:
+                            produto
+                                ? produto.nome
+                                : "Produto",
+
+                        nomeProduto:
+                            produto
+                                ? produto.nome
+                                : "Produto",
+
+                        quantidade:
+                            producao.quantidade,
+
+                        imagemComprovante:
+                            producao.comprovante_url,
+
+                        comprovante:
+                            producao.comprovante_url
+
+                    };
+
+                }
+            );
+
+
+    /* ==========================================
+       ORDENAR
+    ========================================== */
+
+    producoesOrdenadas =
+        [...producoesFuncionario]
+            .sort(
+                (a, b) =>
+                    converterData(b.data) -
+                    converterData(a.data)
+            );
+
+
+    mostrarProducoes();
+
+}
 
 
         /* ==========================================
@@ -733,7 +920,7 @@
            INICIAR
         ========================================== */
 
-        mostrarProducoes();
+        carregarProducoes();
 
     </script>
 

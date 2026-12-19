@@ -15,6 +15,9 @@
 
     <!-- CSS DA PÁGINA DE PRODUÇÕES -->
     <link rel="stylesheet" href="css/producoes.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
 </head>
 
 <body>
@@ -547,13 +550,15 @@ let paginaAtual = 1;
                 }
 
 
-                carregarDados();
+                carregarDados().then(function () {
 
-                configurarEventos();
+    renderizar();
 
-                alternarMenuEncomendasInicial();
+});
 
-                renderizar();
+configurarEventos();
+
+alternarMenuEncomendasInicial();
 
             }
         );
@@ -563,26 +568,69 @@ let paginaAtual = 1;
            CARREGAR DADOS
         ========================== */
 
-        function carregarDados() {
+        async function carregarDados() {
 
-            producoes =
-                JSON.parse(
-                    localStorage.getItem("producoes") || "[]"
-                );
+    const { data: producoesSupabase, error: erroProducoes } =
+        await supabaseClient
+            .from("producoes")
+            .select("*")
+            .order("id", { ascending: false });
 
-            produtos =
-                JSON.parse(
-                    localStorage.getItem("produtos") || "[]"
-                );
+    if (erroProducoes) {
+        console.error(
+            "Erro ao carregar produções:",
+            erroProducoes
+        );
 
-            funcionarios =
-                JSON.parse(
-                    localStorage.getItem("funcionarios") || "[]"
-                );
+        alert(
+            "Não foi possível carregar as produções."
+        );
 
-            preencherFiltros();
+        return;
+    }
 
-        }
+    producoes = producoesSupabase || [];
+
+
+    const { data: produtosSupabase, error: erroProdutos } =
+        await supabaseClient
+            .from("produtos")
+            .select("*")
+            .order("id");
+
+    if (erroProdutos) {
+        console.error(
+            "Erro ao carregar produtos:",
+            erroProdutos
+        );
+
+        return;
+    }
+
+    produtos = produtosSupabase || [];
+
+
+    const { data: funcionariosSupabase, error: erroFuncionarios } =
+        await supabaseClient
+            .from("funcionarios")
+            .select("*")
+            .order("id");
+
+    if (erroFuncionarios) {
+        console.error(
+            "Erro ao carregar funcionários:",
+            erroFuncionarios
+        );
+
+        return;
+    }
+
+    funcionarios = funcionariosSupabase || [];
+
+
+    preencherFiltros();
+
+}
 
 
         /* =========================

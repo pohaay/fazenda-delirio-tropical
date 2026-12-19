@@ -10,6 +10,9 @@
 
     <link rel="stylesheet" href="css/registrar-producao.css">
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+
 </head>
 
 
@@ -408,46 +411,52 @@ let nomeComprovante = null;
    CARREGAR PRODUTOS CADASTRADOS PELO ADMIN
 ========================================== */
 
-function carregarProdutos() {
+async function carregarProdutos() {
 
     const select =
         document.getElementById("produto");
 
-
     if (!select) {
-
         return;
-
     }
 
 
-    const produtos =
-        JSON.parse(
-            localStorage.getItem("produtos")
-        ) || [];
+    const { data: produtos, error } =
+        await supabaseClient
+            .from("produtos")
+            .select("*")
+            .eq("ativo", true)
+            .order("nome");
 
+
+    if (error) {
+
+        console.error(
+            "Erro ao carregar produtos:",
+            error
+        );
+
+        alert(
+            "Não foi possível carregar os produtos."
+        );
+
+        return;
+    }
+
+
+    /* Limpa o campo */
 
     select.innerHTML = `
-
         <option value="">
             Selecione o produto
         </option>
-
     `;
 
 
-    /*
-        Mostra somente produtos ativos.
-    */
+    /* Mostra somente produtos ativos */
 
-    produtos
-        .filter(function(produto) {
-
-            return produto.ativo !== false;
-
-        })
+    (produtos || [])
         .forEach(function(produto) {
-
 
             const opcao =
                 document.createElement("option");
@@ -1096,52 +1105,66 @@ function atualizarStatusDaEncomenda(
    REGISTRAR PRODUÇÃO
 ========================================== */
 
-function registrarProducao(event) {
+async function registrarProducao(event) {
 
 
     event.preventDefault();
 
 
 
-    /* ======================================
-       FUNCIONÁRIO
-    ======================================= */
+   /* ======================================
+   FUNCIONÁRIO
+====================================== */
 
-    const funcionarioId =
-        Number(
-            document.getElementById(
-                "funcionario"
-            ).value
-        );
-
-
-    const funcionarios =
-        JSON.parse(
-            localStorage.getItem(
-                "funcionarios"
-            )
-        ) || [];
+const usuarioLogado =
+    JSON.parse(
+        localStorage.getItem(
+            "funcionarioLogado"
+        )
+    );
 
 
-    const funcionario =
-        funcionarios.find(
-            function(item) {
+if (
+    !usuarioLogado ||
+    !usuarioLogado.usuario
+) {
 
-                return item.id === funcionarioId;
+    alert(
+        "Não foi possível identificar o funcionário logado."
+    );
 
-            }
-        );
+    return;
+
+}
 
 
-    if (!funcionario) {
+const { data: funcionario, error: erroFuncionario } =
+    await supabaseClient
+        .from("funcionarios")
+        .select(
+            "id, nome, usuario, cargo, ativo"
+        )
+        .eq(
+            "usuario",
+            usuarioLogado.usuario
+        )
+        .single();
 
-        alert(
-            "Funcionário não encontrado."
-        );
 
-        return;
+if (erroFuncionario || !funcionario) {
 
-    }
+    console.error(
+        "Erro ao buscar funcionário:",
+        erroFuncionario
+    );
+
+    alert(
+        "Não foi possível localizar o funcionário."
+    );
+
+    return;
+
+}
 
 
 
@@ -1155,23 +1178,26 @@ function registrarProducao(event) {
         ).value;
 
 
-    const produtos =
-        JSON.parse(
-            localStorage.getItem(
-                "produtos"
-            )
-        ) || [];
+   const { data: produtoSelecionado, error: erroProduto } =
+    await supabaseClient
+        .from("produtos")
+        .select("*")
+        .eq("id", produto)
+        .single();
 
+if (erroProduto || !produtoSelecionado) {
 
-    const produtoSelecionado =
-        produtos.find(
-            function(item) {
+    console.error(
+        "Erro ao buscar produto:",
+        erroProduto
+    );
 
-                return String(item.id) ===
-                    String(produto);
+    alert(
+        "Selecione um produto válido."
+    );
 
-            }
-        );
+    return;
+}
 
 
     if (!produtoSelecionado) {
@@ -1316,84 +1342,92 @@ function registrarProducao(event) {
 
 
     /* ======================================
-       RECUPERA PRODUÇÕES
-    ====================================== */
+   CALCULA PAGAMENTO DO FUNCIONÁRIO
+====================================== */
 
-    const producoesSalvas =
-
-        JSON.parse(
-            localStorage.getItem(
-                "producoes"
-            ) || "[]"
-        );
-
-
-
-    /* ======================================
-       DISTRIBUI AUTOMATICAMENTE
-       NAS ENCOMENDAS
-    ====================================== */
-
-    const resultadoDistribuicao =
-        distribuirProducaoNasEncomendas(
-            produto,
-            quantidade
-        );
-
-
-    /*
-        Guarda na produção exatamente
-        onde aquela produção foi utilizada.
-    */
-
-    novaProducao.distribuicoes =
-        resultadoDistribuicao.distribuicoes;
-
-
-
-    /*
-        Quantidade que realmente entrou
-        em encomendas.
-    */
-
-    novaProducao.quantidadeDistribuida =
-        resultadoDistribuicao.quantidadeDistribuida;
-
-
-    /*
-        Quantidade que foi produzida mas
-        ainda não foi necessária para nenhuma
-        encomenda.
-    */
-
-    novaProducao.quantidadeNaoDistribuida =
-        resultadoDistribuicao.quantidadeNaoDistribuida;
-
-
-
-    /* ======================================
-       ADICIONA PRODUÇÃO
-    ====================================== */
-
-    producoesSalvas.push(
-        novaProducao
+const quantidadePagamento =
+    Number(
+        produtoSelecionado.quantidade_pagamento_funcionario || 0
     );
 
-
-
-    /* ======================================
-       SALVA PRODUÇÕES
-    ====================================== */
-
-    localStorage.setItem(
-
-        "producoes",
-
-        JSON.stringify(
-            producoesSalvas
-        )
-
+const valorPagamento =
+    Number(
+        produtoSelecionado.valor_pagamento_funcionario || 0
     );
+
+const valorFuncionario =
+    quantidadePagamento && valorPagamento
+        ? (
+            quantidade /
+            quantidadePagamento
+        ) * valorPagamento
+        : 0;
+
+
+/* ======================================
+   DISTRIBUI PRODUÇÃO NAS ENCOMENDAS
+====================================== */
+
+const resultadoDistribuicao =
+    distribuirProducaoNasEncomendas(
+        produto,
+        quantidade
+    );
+
+/* ======================================
+   SALVA PRODUÇÃO NO SUPABASE
+====================================== */
+
+const { data: producaoSalva, error: erroProducao } =
+    await supabaseClient
+        .from("producoes")
+        .insert([
+            {
+                funcionario_id:
+                    funcionario.id,
+
+                produto_id:
+                    Number(produto),
+
+                quantidade:
+                    quantidade,
+
+                data_rp:
+                    dataRP,
+
+                comprovante_url:
+                    imagemComprovante,
+
+                valor_pagamento:
+                    valorFuncionario,
+
+                distribuicoes:
+                    resultadoDistribuicao.distribuicoes,
+
+                quantidade_distribuida:
+                    resultadoDistribuicao.quantidadeDistribuida,
+
+                quantidade_nao_distribuida:
+                    resultadoDistribuicao.quantidadeNaoDistribuida
+            }
+        ])
+        .select()
+        .single();
+
+
+if (erroProducao) {
+
+    console.error(
+        "Erro ao salvar produção:",
+        erroProducao
+    );
+
+    alert(
+        "Não foi possível salvar a produção."
+    );
+
+    return;
+}
 
 
 

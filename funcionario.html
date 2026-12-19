@@ -422,12 +422,7 @@
             ) || [];
 
 
-        const producoes =
-            JSON.parse(
-                localStorage.getItem(
-                    "producoes"
-                )
-            ) || [];
+       let producoes = [];
 
 
         const produtos =
@@ -514,10 +509,7 @@
         }
 
 
-        const producoesFuncionario =
-            producoes.filter(
-                ehProducaoDoFuncionario
-            );
+        let producoesFuncionario = [];
 
 
         /* ==================================================
@@ -770,80 +762,88 @@
 
 
         /* ==================================================
-           PRODUÇÃO DA SEMANA
-        ================================================== */
+   ATUALIZAR CARDS DO PAINEL
+================================================== */
 
-        const producoesSemana =
-            producoesFuncionario.filter(
-                function(producao) {
+function atualizarCardsPainel() {
 
-                    return estaNaSemanaAtual(
-                        producao.data
+    /* ==================================================
+       PRODUÇÃO DA SEMANA
+    ================================================== */
+
+    const producoesSemana =
+        producoesFuncionario.filter(
+            function(producao) {
+
+                return estaNaSemanaAtual(
+                    producao.data
+                );
+
+            }
+        );
+
+
+    const totalSemana =
+        producoesSemana.reduce(
+            function(total, producao) {
+
+                return total +
+                    (
+                        Number(
+                            producao.quantidade
+                        ) || 0
                     );
 
-                }
-            );
+            },
+            0
+        );
 
 
-        const totalSemana =
-            producoesSemana.reduce(
-                function(total, producao) {
-
-                    return total +
-                        (
-                            Number(
-                                producao.quantidade
-                            ) || 0
-                        );
-
-                },
-                0
-            );
+    document
+        .getElementById(
+            "producao-semana"
+        )
+        .textContent =
+            totalSemana
+                .toLocaleString(
+                    "pt-BR"
+                );
 
 
-        document
-            .getElementById(
-                "producao-semana"
-            )
-            .textContent =
-                totalSemana
-                    .toLocaleString(
-                        "pt-BR"
+    /* ==================================================
+       A RECEBER
+    ================================================== */
+
+    const valorAReceber =
+        producoesFuncionario.reduce(
+            function(total, producao) {
+
+                return total +
+                    calcularPagamento(
+                        producao
                     );
 
-
-        /* ==================================================
-           A RECEBER
-        ================================================== */
-
-        const valorAReceber =
-            producoesFuncionario.reduce(
-                function(total, producao) {
-
-                    return total +
-                        calcularPagamento(
-                            producao
-                        );
-
-                },
-                0
-            );
+            },
+            0
+        );
 
 
-        document
-            .getElementById(
-                "valor-a-receber"
-            )
-            .textContent =
-                "$ " +
-                valorAReceber
-                    .toLocaleString(
-                        "pt-BR",
-                        {
-                            minimumFractionDigits: 2,
-                            maximumFractionDigits: 2
-                        }
-                    );
+    document
+        .getElementById(
+            "valor-a-receber"
+        )
+        .textContent =
+            "$ " +
+            valorAReceber
+                .toLocaleString(
+                    "pt-BR",
+                    {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2
+                    }
+                );
+
+}
 
 
         /* ==================================================
@@ -895,9 +895,213 @@
            ORDENAR PRODUÇÕES
         ================================================== */
 
-        const producoesOrdenadas =
-            [...producoesFuncionario]
-                .reverse();
+        let producoesOrdenadas = [];
+
+        /* ==========================================
+   CARREGAR DADOS DO SUPABASE
+========================================== */
+
+async function carregarDadosPainel() {
+
+    /* ==========================================
+       FUNCIONÁRIO LOGADO
+    ========================================== */
+
+    const usuarioLogado =
+        JSON.parse(
+            localStorage.getItem(
+                "funcionarioLogado"
+            )
+        );
+
+
+    if (
+        !usuarioLogado ||
+        !usuarioLogado.usuario
+    ) {
+
+        console.error(
+            "Funcionário logado não encontrado."
+        );
+
+        return;
+
+    }
+
+
+    /* ==========================================
+       BUSCAR FUNCIONÁRIO
+    ========================================== */
+
+    const { data: funcionario, error: erroFuncionario } =
+        await supabaseClient
+            .from("funcionarios")
+            .select("id, nome, usuario")
+            .eq(
+                "usuario",
+                usuarioLogado.usuario
+            )
+            .single();
+
+
+    if (
+        erroFuncionario ||
+        !funcionario
+    ) {
+
+        console.error(
+            "Erro ao buscar funcionário:",
+            erroFuncionario
+        );
+
+        return;
+
+    }
+
+
+    /* ==========================================
+       NOME NO CABEÇALHO
+    ========================================== */
+
+    const nomePainel =
+        document.getElementById(
+            "nome-funcionario-painel"
+        );
+
+
+    if (nomePainel) {
+
+        nomePainel.textContent =
+            funcionario.nome;
+
+    }
+
+
+    /* ==========================================
+       BUSCAR PRODUÇÕES
+    ========================================== */
+
+    const { data: producoesSupabase, error: erroProducoes } =
+        await supabaseClient
+            .from("producoes")
+            .select("*")
+            .eq(
+                "funcionario_id",
+                funcionario.id
+            )
+            .order(
+                "id",
+                {
+                    ascending: false
+                }
+            );
+
+
+    if (erroProducoes) {
+
+        console.error(
+            "Erro ao buscar produções:",
+            erroProducoes
+        );
+
+        return;
+
+    }
+
+
+    /* ==========================================
+       BUSCAR PRODUTOS
+    ========================================== */
+
+    const { data: produtosSupabase, error: erroProdutos } =
+        await supabaseClient
+            .from("produtos")
+            .select("*");
+
+
+    if (erroProdutos) {
+
+        console.error(
+            "Erro ao buscar produtos:",
+            erroProdutos
+        );
+
+        return;
+
+    }
+
+
+    /* ==========================================
+       TRANSFORMAR PRODUÇÕES
+    ========================================== */
+
+    producoesFuncionario =
+        (producoesSupabase || [])
+            .map(
+                function(producao) {
+
+                    const produto =
+                        (produtosSupabase || [])
+                            .find(
+                                function(item) {
+
+                                    return (
+                                        Number(item.id) ===
+                                        Number(
+                                            producao.produto_id
+                                        )
+                                    );
+
+                                }
+                            );
+
+
+                    return {
+
+                        funcionarioId:
+                            producao.funcionario_id,
+
+                        funcionarioNome:
+                            funcionario.nome,
+
+                        data:
+                            producao.data_rp,
+
+                        nomeProduto:
+                            produto
+                                ? produto.nome
+                                : "Produto",
+
+                        produto:
+                            produto
+                                ? produto.nome
+                                : "Produto",
+
+                        quantidade:
+                            producao.quantidade,
+
+                        valorPagamento:
+                            Number(
+                                producao.valor_pagamento
+                            ) || 0
+
+                    };
+
+                }
+            );
+
+
+    /* ==========================================
+       ORDENAR
+    ========================================== */
+
+   producoesOrdenadaproducoesOrdenadas =
+    [...producoesFuncionario]
+        .reverse();
+
+atualizarCardsPainel();
+
+}
 
 
         /* ==================================================
@@ -1012,7 +1216,10 @@
 
         }
 
+    carregarDadosPainel();
+
     </script>
+
 
 </body>
 

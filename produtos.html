@@ -9,6 +9,10 @@
 
     <link rel="stylesheet" href="css/funcionario.css">
     <link rel="stylesheet" href="css/produtos.css">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+
 </head>
 
 <body>
@@ -413,691 +417,599 @@ if (
     window.location.href = "funcionario.html";
 }
 
-        /* =====================================================
-           CADASTRAR PRODUTO
-        ===================================================== */
 
-        function cadastrarProduto(event) {
+/* =====================================================
+   CADASTRAR / EDITAR PRODUTO
+===================================================== */
 
-            event.preventDefault();
+async function cadastrarProduto(event) {
 
+    event.preventDefault();
 
-            /* ---------------------------------------------
-               EDIÇÃO
-            --------------------------------------------- */
+    const nome =
+        document
+            .getElementById("nome-produto")
+            .value
+            .trim();
 
-            if (window.produtoEditandoId) {
+    const categoria =
+        document
+            .getElementById("categoria")
+            .value;
 
-                const produtos =
-                    JSON.parse(
-                        localStorage.getItem("produtos")
-                    ) || [];
-
-
-                const indice =
-                    produtos.findIndex(function(produto) {
-
-                        return produto.id ===
-                            window.produtoEditandoId;
-
-                    });
-
-
-                if (indice !== -1) {
-
-                    produtos[indice].nome =
-                        document
-                            .getElementById("nome-produto")
-                            .value
-                            .trim();
-
-
-                    produtos[indice].categoria =
-                        document
-                            .getElementById("categoria")
-                            .value;
-
-
-                    produtos[indice].venda.quantidade =
-                        Number(
-                            document
-                                .getElementById("quantidade-venda")
-                                .value
-                        );
-
-
-                    produtos[indice].venda.valor =
-                        Number(
-                            document
-                                .getElementById("valor-venda")
-                                .value
-                                .replace(",", ".")
-                        );
-
-
-                    produtos[indice].pagamentoFuncionario.quantidade =
-                        Number(
-                            document
-                                .getElementById("quantidade-pagamento")
-                                .value
-                        );
-
-
-                    produtos[indice].pagamentoFuncionario.valor =
-                        Number(
-                            document
-                                .getElementById("valor-funcionario")
-                                .value
-                                .replace(",", ".")
-                        );
-
-
-                    localStorage.setItem(
-                        "produtos",
-                        JSON.stringify(produtos)
-                    );
-
-
-                    alert("Produto atualizado com sucesso!");
-
-
-                    window.produtoEditandoId = null;
-
-
-                    event.target.reset();
-
-
-                    document
-                        .querySelector(".botao-principal")
-                        .textContent = "Cadastrar produto";
-
-
-                    carregarProdutos();
-
-
-                    return;
-
-                }
-
-            }
-
-
-            /* ---------------------------------------------
-               NOVO PRODUTO
-            --------------------------------------------- */
-
-            const nome =
-                document
-                    .getElementById("nome-produto")
-                    .value
-                    .trim();
-
-
-            const quantidadeVenda =
-                document
-                    .getElementById("quantidade-venda")
-                    .value;
-
-
-            const valorVenda =
-                document
-                    .getElementById("valor-venda")
-                    .value;
-
-
-            const quantidadePagamento =
-                document
-                    .getElementById("quantidade-pagamento")
-                    .value;
-
-
-            const valorFuncionario =
-                document
-                    .getElementById("valor-funcionario")
-                    .value;
-
-
-            const categoria =
-                document
-                    .getElementById("categoria")
-                    .value;
-
-
-            const produto = {
-
-                id: Date.now(),
-
-                nome: nome,
-
-                categoria: categoria,
-
-                ativo: true,
-
-                venda: {
-
-                    quantidade:
-                        Number(quantidadeVenda),
-
-                    valor:
-                        Number(
-                            valorVenda
-                                .replace(",", ".")
-                        )
-
-                },
-
-                pagamentoFuncionario: {
-
-                    quantidade:
-                        Number(quantidadePagamento),
-
-                    valor:
-                        Number(
-                            valorFuncionario
-                                .replace(",", ".")
-                        )
-
-                }
-
-            };
-
-
-            const produtos =
-                JSON.parse(
-                    localStorage.getItem("produtos")
-                ) || [];
-
-
-            produtos.push(produto);
-
-
-            localStorage.setItem(
-                "produtos",
-                JSON.stringify(produtos)
-            );
-
-
-            alert("Produto cadastrado com sucesso!");
-
-
-            event.target.reset();
-
-
-            carregarProdutos();
-
-        }
-
-
-        /* =====================================================
-           CARREGAR PRODUTOS
-        ===================================================== */
-
-        function carregarProdutos() {
-
-            const area =
-                document.getElementById(
-                    "produtos-cadastrados"
-                );
-
-
-            const produtos =
-                JSON.parse(
-                    localStorage.getItem("produtos")
-                ) || [];
-
-
-            if (produtos.length === 0) {
-
-                area.innerHTML = `
-                    <div class="produto-vazio">
-                        Nenhum produto cadastrado ainda.
-                    </div>
-                `;
-
-                return;
-
-            }
-
-
-            area.innerHTML = `
-
-                <div class="tabela-wrapper">
-
-                    <table class="tabela-produtos">
-
-                        <thead>
-
-                            <tr>
-
-                                <th>Produto</th>
-
-                                <th>Valor de venda</th>
-
-                                <th>
-                                    Pagamento ao funcionário
-                                </th>
-
-                                <th>Status</th>
-
-                                <th>Ações</th>
-
-                            </tr>
-
-                        </thead>
-
-                        <tbody id="corpo-tabela-produtos">
-                        </tbody>
-
-                    </table>
-
-                </div>
-
-            `;
-
-
-            const tabela =
-                document.getElementById(
-                    "corpo-tabela-produtos"
-                );
-
-
-            produtos.forEach(function(produto) {
-
-                const valorVenda =
-                    produto.venda.valor
-                        .toFixed(2)
-                        .replace(".", ",");
-
-
-                const valorFuncionario =
-                    produto.pagamentoFuncionario.valor
-                        .toFixed(2)
-                        .replace(".", ",");
-
-
-                const status =
-                    produto.ativo !== false
-                        ? "🟢 Ativo"
-                        : "🔴 Inativo";
-
-
-                const linha =
-                    document.createElement("tr");
-
-
-                linha.innerHTML = `
-
-                    <td>
-
-                        <strong>
-                            ${produto.nome}
-                        </strong>
-
-                        <small>
-                            ${produto.categoria || ""}
-                        </small>
-
-                    </td>
-
-
-                    <td class="valor">
-
-                        ${produto.venda.quantidade}
-                        un. →
-
-                        <strong>
-                            $ ${valorVenda}
-                        </strong>
-
-                    </td>
-
-
-                    <td class="valor">
-
-                        ${produto.pagamentoFuncionario.quantidade}
-                        un. →
-
-                        <strong>
-                            $ ${valorFuncionario}
-                        </strong>
-
-                    </td>
-
-
-                    <td>
-                        ${status}
-                    </td>
-
-
-                    <td class="acoes-produto">
-
-                        <button
-                            type="button"
-                            class="botao-editar"
-                            onclick="editarProduto(${produto.id})"
-                        >
-                            Editar
-                        </button>
-
-
-                        ${
-                            produto.ativo !== false
-
-                                ? `
-
-                                    <button
-                                        type="button"
-                                        class="botao-desativar"
-                                        onclick="desativarProduto(${produto.id})"
-                                    >
-                                        Desativar
-                                    </button>
-
-                                `
-
-                                : `
-
-                                    <button
-                                        type="button"
-                                        class="botao-ativar"
-                                        onclick="ativarProduto(${produto.id})"
-                                    >
-                                        Ativar
-                                    </button>
-
-                                `
-                        }
-
-                    </td>
-
-                `;
-
-
-                tabela.appendChild(linha);
-
-            });
-
-        }
-
-
-        /* =====================================================
-           EDITAR
-        ===================================================== */
-
-        function editarProduto(id) {
-
-            const produtos =
-                JSON.parse(
-                    localStorage.getItem("produtos")
-                ) || [];
-
-
-            const produto =
-                produtos.find(function(item) {
-
-                    return item.id === id;
-
-                });
-
-
-            if (!produto) {
-                return;
-            }
-
-
-            document
-                .getElementById("nome-produto")
-                .value = produto.nome;
-
-
-            document
-                .getElementById("categoria")
-                .value = produto.categoria || "";
-
-
+    const quantidadeVenda =
+        Number(
             document
                 .getElementById("quantidade-venda")
-                .value =
-                    produto.venda.quantidade;
+                .value
+        );
 
-
+    const valorVenda =
+        Number(
             document
                 .getElementById("valor-venda")
-                .value =
-                    produto.venda.valor
-                        .toFixed(2)
-                        .replace(".", ",");
+                .value
+                .replace(",", ".")
+        );
 
-
+    const quantidadePagamento =
+        Number(
             document
                 .getElementById("quantidade-pagamento")
-                .value =
-                    produto.pagamentoFuncionario.quantidade;
+                .value
+        );
 
-
+    const valorFuncionario =
+        Number(
             document
                 .getElementById("valor-funcionario")
-                .value =
-                    produto.pagamentoFuncionario.valor
-                        .toFixed(2)
-                        .replace(".", ",");
-
-
-            window.produtoEditandoId = id;
-
-
-            document
-                .querySelector(".botao-principal")
-                .textContent =
-                    "Salvar alterações";
-
-
-            window.scrollTo({
-
-                top: 0,
-
-                behavior: "smooth"
-
-            });
-
-        }
-
-
-        /* =====================================================
-           DESATIVAR
-        ===================================================== */
-
-        function desativarProduto(id) {
-
-            const produtos =
-                JSON.parse(
-                    localStorage.getItem("produtos")
-                ) || [];
-
-
-            const produto =
-                produtos.find(function(item) {
-
-                    return item.id === id;
-
-                });
-
-
-            if (!produto) {
-                return;
-            }
-
-
-            const confirmar =
-                confirm(
-                    "Deseja desativar o produto " +
-                    produto.nome +
-                    "?"
-                );
-
-
-            if (!confirmar) {
-                return;
-            }
-
-
-            produto.ativo = false;
-
-
-            localStorage.setItem(
-                "produtos",
-                JSON.stringify(produtos)
-            );
-
-
-            alert(
-                "Produto desativado com sucesso!"
-            );
-
-
-            carregarProdutos();
-
-        }
-
-
-        /* =====================================================
-           ATIVAR
-        ===================================================== */
-
-        function ativarProduto(id) {
-
-            const produtos =
-                JSON.parse(
-                    localStorage.getItem("produtos")
-                ) || [];
-
-
-            const produto =
-                produtos.find(function(item) {
-
-                    return item.id === id;
-
-                });
-
-
-            if (!produto) {
-                return;
-            }
-
-
-            produto.ativo = true;
-
-
-            localStorage.setItem(
-                "produtos",
-                JSON.stringify(produtos)
-            );
-
-
-            alert(
-                "Produto ativado com sucesso!"
-            );
-
-
-            carregarProdutos();
-
-        }
-
-
-        /* =====================================================
-           INICIALIZAÇÃO
-        ===================================================== */
-
-        carregarProdutos();
-
-    </script>
-
-<script>
-
-function alternarMenuEncomendas() {
-
-    const submenu =
-        document.getElementById(
-            "submenu-encomendas"
+                .value
+                .replace(",", ".")
         );
 
-    const botao =
-        document.getElementById(
-            "botao-menu-encomendas"
-        );
 
-    if (!submenu || !botao) {
+    if (!nome) {
+        alert("Informe o nome do produto.");
         return;
     }
 
-    submenu.classList.toggle("aberto");
 
-    botao.classList.toggle("aberto");
+    if (
+        !quantidadeVenda ||
+        valorVenda < 0 ||
+        !quantidadePagamento ||
+        valorFuncionario < 0
+    ) {
+        alert("Confira os valores preenchidos.");
+        return;
+    }
+
+
+    /* =================================================
+       EDITAR PRODUTO
+    ================================================= */
+
+    if (window.produtoEditandoId) {
+
+        const { error } =
+            await supabaseClient
+                .from("produtos")
+                .update({
+                    nome: nome,
+                    tipo: categoria,
+                    quantidade_venda: quantidadeVenda,
+                    valor_venda: valorVenda,
+                    quantidade_pagamento_funcionario:
+                        quantidadePagamento,
+                    valor_pagamento_funcionario:
+                        valorFuncionario
+                })
+                .eq("id", window.produtoEditandoId);
+
+
+        if (error) {
+
+            console.error(
+                "Erro ao atualizar produto:",
+                error
+            );
+
+            alert(
+                "Erro ao atualizar o produto:\n" +
+                error.message
+            );
+
+            return;
+        }
+
+
+        alert("Produto atualizado com sucesso!");
+
+
+        window.produtoEditandoId = null;
+
+
+        event.target.reset();
+
+
+        document
+            .querySelector(".botao-principal")
+            .textContent = "Cadastrar produto";
+
+
+        await carregarProdutos();
+
+
+        return;
+    }
+
+
+    /* =================================================
+       NOVO PRODUTO
+    ================================================= */
+
+    const { error } =
+        await supabaseClient
+            .from("produtos")
+            .insert({
+                id: Date.now(),
+                nome: nome,
+                tipo: categoria,
+                valor_venda: valorVenda,
+                quantidade_venda: quantidadeVenda,
+                valor_pagamento_funcionario:
+                    valorFuncionario,
+                quantidade_pagamento_funcionario:
+                    quantidadePagamento,
+                ativo: true
+            });
+
+
+    if (error) {
+
+        console.error(
+            "Erro ao cadastrar produto:",
+            error
+        );
+
+        alert(
+            "Erro ao cadastrar o produto:\n" +
+            error.message
+        );
+
+        return;
+    }
+
+
+    alert("Produto cadastrado com sucesso!");
+
+
+    event.target.reset();
+
+
+    await carregarProdutos();
 
 }
 
 
-/* =========================================================
-   ABRIR AUTOMATICAMENTE QUANDO ESTIVER EM UMA PÁGINA
-   DE ENCOMENDAS
-========================================================= */
+/* =====================================================
+   CARREGAR PRODUTOS DO SUPABASE
+===================================================== */
 
-const paginaAtual =
-    window.location.pathname
-        .split("/")
-        .pop();
+async function carregarProdutos() {
 
-
-if (
-    paginaAtual === "nova-encomenda.html" ||
-    paginaAtual === "encomendas.html"
-) {
-
-    const submenu =
+    const area =
         document.getElementById(
-            "submenu-encomendas"
-        );
-
-    const botao =
-        document.getElementById(
-            "botao-menu-encomendas"
+            "produtos-cadastrados"
         );
 
 
-    if (submenu) {
-        submenu.classList.add("aberto");
+    area.innerHTML = `
+        <div class="produto-vazio">
+            Carregando produtos...
+        </div>
+    `;
+
+
+    const {
+        data: produtos,
+        error
+    } =
+        await supabaseClient
+            .from("produtos")
+            .select("*")
+            .order("id", {
+                ascending: true
+            });
+
+
+    if (error) {
+
+        console.error(
+            "Erro ao carregar produtos:",
+            error
+        );
+
+        area.innerHTML = `
+            <div class="produto-vazio">
+                Erro ao carregar os produtos.
+            </div>
+        `;
+
+        return;
     }
 
 
-    if (botao) {
-        botao.classList.add("aberto");
+    if (!produtos || produtos.length === 0) {
+
+        area.innerHTML = `
+            <div class="produto-vazio">
+                Nenhum produto cadastrado ainda.
+            </div>
+        `;
+
+        return;
     }
 
 
-    /* Marca a página atual */
+    area.innerHTML = `
 
-    const links =
-        document.querySelectorAll(
-            ".item-submenu"
+        <table class="tabela-produtos">
+
+            <thead>
+
+                <tr>
+
+                    <th>Produto</th>
+
+                    <th>Valor de venda</th>
+
+                    <th>
+                        Pagamento ao funcionário
+                    </th>
+
+                    <th>Status</th>
+
+                    <th>Ações</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="corpo-tabela-produtos">
+
+            </tbody>
+
+        </table>
+
+    `;
+
+
+    const tabela =
+        document.getElementById(
+            "corpo-tabela-produtos"
         );
 
 
-    links.forEach(
-        function(link) {
+    produtos.forEach(function(produto) {
 
-            const href =
-                link.getAttribute("href");
+        const valorVenda =
+            Number(produto.valor_venda || 0)
+                .toFixed(2)
+                .replace(".", ",");
 
-            if (href === paginaAtual) {
 
-                link.classList.add("ativo");
+        const valorFuncionario =
+            Number(
+                produto.valor_pagamento_funcionario || 0
+            )
+                .toFixed(2)
+                .replace(".", ",");
 
-            }
 
-        }
+        const status =
+            produto.ativo !== false
+                ? "🟢 Ativo"
+                : "🔴 Inativo";
+
+
+        const linha =
+            document.createElement("tr");
+
+
+        linha.innerHTML = `
+
+            <td>
+
+                ${produto.nome}
+
+            </td>
+
+
+            <td class="valor">
+
+                ${produto.quantidade_venda}
+                un. → $ ${valorVenda}
+
+            </td>
+
+
+            <td class="valor">
+
+                ${produto.quantidade_pagamento_funcionario}
+                un. → $ ${valorFuncionario}
+
+            </td>
+
+
+            <td>
+
+                ${status}
+
+            </td>
+
+
+            <td class="acoes-produto">
+
+
+                <button
+                    type="button"
+                    class="botao-editar"
+                    onclick="editarProduto(${produto.id})"
+                >
+                    Editar
+                </button>
+
+
+                ${
+                    produto.ativo !== false
+
+                        ? `
+
+                            <button
+                                type="button"
+                                class="botao-desativar"
+                                onclick="desativarProduto(${produto.id})"
+                            >
+                                Desativar
+                            </button>
+
+                        `
+
+                        : `
+
+                            <button
+                                type="button"
+                                class="botao-ativar"
+                                onclick="ativarProduto(${produto.id})"
+                            >
+                                Ativar
+                            </button>
+
+                        `
+                }
+
+
+            </td>
+
+        `;
+
+
+        tabela.appendChild(linha);
+
+    });
+
+}
+
+
+/* =====================================================
+   EDITAR
+===================================================== */
+
+async function editarProduto(id) {
+
+    const {
+        data: produto,
+        error
+    } =
+        await supabaseClient
+            .from("produtos")
+            .select("*")
+            .eq("id", id)
+            .single();
+
+
+    if (error || !produto) {
+
+        console.error(
+            "Erro ao buscar produto:",
+            error
+        );
+
+        alert("Não foi possível carregar o produto.");
+
+        return;
+    }
+
+
+    document
+        .getElementById("nome-produto")
+        .value =
+            produto.nome;
+
+
+    document
+        .getElementById("categoria")
+        .value =
+            produto.tipo || "";
+
+
+    document
+        .getElementById("quantidade-venda")
+        .value =
+            produto.quantidade_venda;
+
+
+    document
+        .getElementById("valor-venda")
+        .value =
+            Number(produto.valor_venda)
+                .toFixed(2)
+                .replace(".", ",");
+
+
+    document
+        .getElementById("quantidade-pagamento")
+        .value =
+            produto.quantidade_pagamento_funcionario;
+
+
+    document
+        .getElementById("valor-funcionario")
+        .value =
+            Number(
+                produto.valor_pagamento_funcionario
+            )
+                .toFixed(2)
+                .replace(".", ",");
+
+
+    window.produtoEditandoId = id;
+
+
+    document
+        .querySelector(".botao-principal")
+        .textContent =
+            "Salvar alterações";
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =====================================================
+   DESATIVAR
+===================================================== */
+
+async function desativarProduto(id) {
+
+    const {
+        data: produto,
+        error: erroBusca
+    } =
+        await supabaseClient
+            .from("produtos")
+            .select("nome")
+            .eq("id", id)
+            .single();
+
+
+    if (erroBusca || !produto) {
+
+        alert("Produto não encontrado.");
+
+        return;
+    }
+
+
+    const confirmar =
+        confirm(
+            "Deseja desativar o produto " +
+            produto.nome +
+            "?"
+        );
+
+
+    if (!confirmar) {
+        return;
+    }
+
+
+    const { error } =
+        await supabaseClient
+            .from("produtos")
+            .update({
+                ativo: false
+            })
+            .eq("id", id);
+
+
+    if (error) {
+
+        console.error(
+            "Erro ao desativar produto:",
+            error
+        );
+
+        alert(
+            "Erro ao desativar o produto:\n" +
+            error.message
+        );
+
+        return;
+    }
+
+
+    alert(
+        "Produto desativado com sucesso!"
     );
 
+
+    await carregarProdutos();
+
 }
+
+
+/* =====================================================
+   ATIVAR
+===================================================== */
+
+async function ativarProduto(id) {
+
+    const { error } =
+        await supabaseClient
+            .from("produtos")
+            .update({
+                ativo: true
+            })
+            .eq("id", id);
+
+
+    if (error) {
+
+        console.error(
+            "Erro ao ativar produto:",
+            error
+        );
+
+        alert(
+            "Erro ao ativar o produto:\n" +
+            error.message
+        );
+
+        return;
+    }
+
+
+    alert(
+        "Produto ativado com sucesso!"
+    );
+
+
+    await carregarProdutos();
+
+}
+
+
+/* =====================================================
+   INICIALIZAÇÃO
+===================================================== */
+
+carregarProdutos();
 
 </script>
 

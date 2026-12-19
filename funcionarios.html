@@ -29,6 +29,9 @@
         href="css/funcionarios.css"
     >
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+
 </head>
 
 
@@ -650,15 +653,23 @@
            CARREGAR FUNCIONÁRIOS
         ====================================================== */
 
-        function carregarFuncionarios() {
+        async function carregarFuncionarios() {
 
 
-            const funcionarios =
-                JSON.parse(
-                    localStorage.getItem(
-                        "funcionarios"
-                    )
-                ) || [];
+            const { data: funcionarios, error } =
+    await supabaseClient
+        .from("funcionarios")
+        .select("id, nome, usuario, cargo, ativo, criado_em")
+        .order("id");
+
+if (error) {
+    console.error(
+        "Erro ao carregar funcionários:",
+        error
+    );
+
+    return;
+}
 
 
             const lista =
@@ -1132,74 +1143,227 @@
 
         }
 
+/* =====================================================
+   EDITAR FUNCIONÁRIO
+====================================================== */
 
+let funcionarioEditandoId = null;
+
+
+async function editarFuncionario(id) {
+
+    const {
+        data: funcionario,
+        error
+    } = await supabaseClient
+        .from("funcionarios")
+        .select("id, nome, usuario, senha, cargo, ativo")
+        .eq("id", id)
+        .single();
+
+
+    if (error) {
+
+        console.error(
+            "Erro ao carregar funcionário:",
+            error
+        );
+
+        alert(
+            "Não foi possível carregar os dados do funcionário."
+        );
+
+        return;
+
+    }
+
+
+    if (!funcionario) {
+
+        alert(
+            "Funcionário não encontrado."
+        );
+
+        return;
+
+    }
+
+
+    /* =============================================
+       GUARDAR ID QUE ESTÁ SENDO EDITADO
+    ============================================== */
+
+    funcionarioEditandoId =
+        funcionario.id;
+
+
+    /* =============================================
+       PREENCHER FORMULÁRIO
+    ============================================== */
+
+    document.getElementById("nome").value =
+        funcionario.nome || "";
+
+
+    document.getElementById("cargo").value =
+        funcionario.cargo || "";
+
+
+    document.getElementById("usuario").value =
+        funcionario.usuario || "";
+
+
+    document.getElementById("senha").value =
+        funcionario.senha || "";
+
+
+    /* =============================================
+       ALTERAR BOTÃO
+    ============================================== */
+
+    const botao =
+        formFuncionario.querySelector(
+            'button[type="submit"]'
+        );
+
+
+    if (botao) {
+
+        botao.textContent =
+            "Salvar alterações";
+
+    }
+
+
+    mensagemFuncionario.textContent =
+        `Editando ${funcionario.nome}.`;
+
+    mensagemFuncionario.className =
+        "mensagem-funcionario sucesso";
+
+
+    /* =============================================
+       LEVAR PARA O FORMULÁRIO
+    ============================================== */
+
+    formFuncionario.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
 
         /* =====================================================
-           ALTERAR STATUS
-        ====================================================== */
+   ALTERAR STATUS DO FUNCIONÁRIO
+===================================================== */
 
-        function alternarStatusFuncionario(
-            id
-        ) {
+async function alternarStatusFuncionario(id) {
 
+    try {
 
-            const funcionarios =
-                JSON.parse(
-                    localStorage.getItem(
-                        "funcionarios"
-                    )
-                ) || [];
+        /* =============================================
+           BUSCAR FUNCIONÁRIO NO SUPABASE
+        ============================================== */
 
-
-            const funcionario =
-                funcionarios.find(
-                    function(item) {
-
-                        return String(
-                            item.id
-                        ) === String(id);
-
-                    }
-                );
+        const {
+            data: funcionario,
+            error: erroBusca
+        } = await supabaseClient
+            .from("funcionarios")
+            .select("id, ativo")
+            .eq("id", id)
+            .single();
 
 
-            if (!funcionario) {
+        if (erroBusca) {
 
-                return;
-
-            }
-
-
-
-            /* =============================================
-               NÃO PERMITIR DESATIVAR ADMIN
-            ============================================== */
-
-            if (
-                funcionario.cargo === "Admin"
-            ) {
-
-                return;
-
-            }
-
-
-
-            funcionario.ativo =
-                funcionario.ativo === false;
-
-
-            localStorage.setItem(
-                "funcionarios",
-                JSON.stringify(
-                    funcionarios
-                )
+            console.error(
+                "Erro ao buscar funcionário:",
+                erroBusca
             );
 
+            alert(
+                "Não foi possível localizar o funcionário."
+            );
 
-            carregarFuncionarios();
+            return;
 
         }
+
+
+        if (!funcionario) {
+
+            alert(
+                "Funcionário não encontrado."
+            );
+
+            return;
+
+        }
+
+
+        /* =============================================
+           INVERTER STATUS
+        ============================================== */
+
+        const novoStatus =
+            funcionario.ativo === false;
+
+
+        /* =============================================
+           ATUALIZAR NO SUPABASE
+        ============================================== */
+
+        const {
+            error: erroAtualizacao
+        } = await supabaseClient
+            .from("funcionarios")
+            .update({
+                ativo: novoStatus
+            })
+            .eq("id", id);
+
+
+        if (erroAtualizacao) {
+
+            console.error(
+                "Erro ao alterar status:",
+                erroAtualizacao
+            );
+
+            alert(
+                "Não foi possível alterar o status do funcionário."
+            );
+
+            return;
+
+        }
+
+
+        /* =============================================
+           RECARREGAR LISTA
+        ============================================== */
+
+        await carregarFuncionarios();
+
+    }
+
+    catch (erro) {
+
+        console.error(
+            "Erro inesperado ao alterar status:",
+            erro
+        );
+
+        alert(
+            "Ocorreu um erro ao alterar o status."
+        );
+
+    }
+
+}
+
+    
 
 
 
@@ -1207,329 +1371,267 @@
            CADASTRAR / EDITAR FUNCIONÁRIO
         ====================================================== */
 
-        formFuncionario.addEventListener(
-            "submit",
-            function(event) {
+       formFuncionario.addEventListener(
+    "submit",
+    async function(event) {
 
-                event.preventDefault();
+        event.preventDefault();
 
 
+        const nome =
+            document
+                .getElementById("nome")
+                .value
+                .trim();
 
-                const nome =
-                    document.getElementById(
-                        "nome"
-                    ).value.trim();
 
+        const cargo =
+            document
+                .getElementById("cargo")
+                .value
+                .trim();
 
-                const cargo =
-                    document.getElementById(
-                        "cargo"
-                    ).value.trim();
 
+        const usuario =
+            document
+                .getElementById("usuario")
+                .value
+                .trim();
 
-                const usuario =
-                    document.getElementById(
-                        "usuario"
-                    ).value.trim();
 
+        const senha =
+            document
+                .getElementById("senha")
+                .value;
 
-                const senha =
-                    document.getElementById(
-                        "senha"
-                    ).value;
 
+        /* =============================================
+           VALIDAÇÃO
+        ============================================== */
 
+        if (
+            !nome ||
+            !cargo ||
+            !usuario ||
+            !senha
+        ) {
 
-                /* =============================================
-                   VALIDAÇÃO
-                ============================================== */
+            mensagemFuncionario.textContent =
+                "Preencha todos os campos.";
 
-                if (
-                    !nome ||
-                    !cargo ||
-                    !usuario ||
-                    !senha
-                ) {
+            mensagemFuncionario.className =
+                "mensagem-funcionario erro";
 
-                    mensagemFuncionario.textContent =
-                        "Preencha todos os campos.";
+            return;
 
-                    mensagemFuncionario.className =
-                        "mensagem-funcionario erro";
+        }
 
-                    return;
 
-                }
+        if (
+            senha.length < 4
+        ) {
 
+            mensagemFuncionario.textContent =
+                "A senha precisa ter pelo menos 4 caracteres.";
 
+            mensagemFuncionario.className =
+                "mensagem-funcionario erro";
 
-                if (
-                    senha.length < 4
-                ) {
+            return;
 
-                    mensagemFuncionario.textContent =
-                        "A senha precisa ter pelo menos 4 caracteres.";
+        }
 
-                    mensagemFuncionario.className =
-                        "mensagem-funcionario erro";
 
-                    return;
+        /* =============================================
+           VERIFICAR USUÁRIO DUPLICADO NO SUPABASE
+        ============================================== */
 
-                }
+        const consultaUsuario =
+    supabaseClient
+        .from("funcionarios")
+        .select("id")
+        .ilike("usuario", usuario);
 
 
+if (funcionarioEditandoId !== null) {
 
-                /* =============================================
-                   CARREGAR FUNCIONÁRIOS
-                ============================================== */
+    consultaUsuario.neq(
+        "id",
+        funcionarioEditandoId
+    );
 
-                const funcionarios =
-                    JSON.parse(
-                        localStorage.getItem(
-                            "funcionarios"
-                        )
-                    ) || [];
+}
 
 
+const {
+    data: usuarioExistente,
+    error: erroBusca
+} =
+    await consultaUsuario.maybeSingle();
 
-                /* =============================================
-                   VERIFICAR USUÁRIO DUPLICADO
 
-                   Durante a edição, o próprio usuário
-                   atual é ignorado.
-                ============================================== */
+        if (erroBusca) {
 
-                const usuarioExiste =
-                    funcionarios.some(
-                        function(funcionario) {
+            console.error(
+                "Erro ao verificar usuário:",
+                erroBusca
+            );
 
-                            const ehMesmoFuncionario =
-                                funcionarioEmEdicaoId !== null &&
-                                String(
-                                    funcionario.id
-                                ) === String(
-                                    funcionarioEmEdicaoId
-                                );
+            mensagemFuncionario.textContent =
+                "Não foi possível verificar o usuário.";
 
+            mensagemFuncionario.className =
+                "mensagem-funcionario erro";
 
-                            if (
-                                ehMesmoFuncionario
-                            ) {
+            return;
 
-                                return false;
+        }
 
-                            }
 
+        if (usuarioExistente) {
 
-                            return (
-                                String(
-                                    funcionario.usuario
-                                ).toLowerCase() ===
-                                usuario.toLowerCase()
-                            );
+            mensagemFuncionario.textContent =
+                "Esse usuário já está cadastrado. Escolha outro.";
 
-                        }
-                    );
+            mensagemFuncionario.className =
+                "mensagem-funcionario erro";
 
+            return;
 
-                if (usuarioExiste) {
+        }
 
-                    mensagemFuncionario.textContent =
-                        "Esse usuário já está cadastrado. Escolha outro.";
 
-                    mensagemFuncionario.className =
-                        "mensagem-funcionario erro";
+        /* =============================================
+           CRIAR FUNCIONÁRIO NO SUPABASE
+        ============================================== */
 
-                    return;
+        let erroCadastro = null;
 
-                }
 
+/* =============================================
+   EDITAR FUNCIONÁRIO
+============================================= */
 
+if (funcionarioEditandoId !== null) {
 
-                /* =================================================
-                   MODO EDIÇÃO
-                ================================================== */
+    const {
+        error
+    } =
+        await supabaseClient
+            .from("funcionarios")
+            .update({
+                nome: nome,
+                usuario: usuario,
+                senha: senha,
+                cargo: cargo
+            })
+            .eq(
+                "id",
+                funcionarioEditandoId
+            );
 
-                if (
-                    funcionarioEmEdicaoId !== null
-                ) {
 
+    erroCadastro = error;
 
-                    const funcionario =
-                        funcionarios.find(
-                            function(item) {
 
-                                return String(
-                                    item.id
-                                ) === String(
-                                    funcionarioEmEdicaoId
-                                );
+/* =============================================
+   CADASTRAR NOVO FUNCIONÁRIO
+============================================= */
 
-                            }
-                        );
+} else {
 
+    const novoFuncionario = {
 
-                    if (!funcionario) {
+        id: Date.now(),
 
-                        mensagemFuncionario.textContent =
-                            "Funcionário não encontrado.";
+        nome: nome,
 
-                        mensagemFuncionario.className =
-                            "mensagem-funcionario erro";
+        usuario: usuario,
 
-                        cancelarEdicaoFuncionario();
+        senha: senha,
 
-                        return;
+        cargo: cargo,
 
-                    }
+        ativo: true
 
+    };
 
 
-                    /* =============================================
-                       ATUALIZAR DADOS
+    const {
+        error
+    } =
+        await supabaseClient
+            .from("funcionarios")
+            .insert(novoFuncionario);
 
-                       O ID NÃO É ALTERADO.
-                    ============================================== */
 
-                    funcionario.nome =
-                        nome;
+    erroCadastro = error;
 
-                    funcionario.cargo =
-                        cargo;
+}
 
-                    funcionario.usuario =
-                        usuario;
 
-                    funcionario.senha =
-                        senha;
+        if (erroCadastro) {
 
+            console.error(
+                "Erro ao cadastrar funcionário:",
+                erroCadastro
+            );
 
+            mensagemFuncionario.textContent =
+                "Não foi possível cadastrar o funcionário.";
 
-                    localStorage.setItem(
-                        "funcionarios",
-                        JSON.stringify(
-                            funcionarios
-                        )
-                    );
+            mensagemFuncionario.className =
+                "mensagem-funcionario erro";
 
+            return;
 
+        }
 
-                    mensagemFuncionario.textContent =
-                        `Funcionário ${nome} atualizado com sucesso!`;
 
-                    mensagemFuncionario.className =
-                        "mensagem-funcionario sucesso";
+        /* =============================================
+           LIMPAR FORMULÁRIO
+        ============================================== */
 
+        formFuncionario.reset();
 
 
-                    /* =============================================
-                       SAIR DO MODO EDIÇÃO
-                    ============================================== */
+        /* =============================================
+           MENSAGEM
+        ============================================== */
 
-                    funcionarioEmEdicaoId =
-                        null;
+        mensagemFuncionario.textContent =
+    funcionarioEditandoId !== null
+        ? `Funcionário ${nome} atualizado com sucesso!`
+        : `Funcionário ${nome} cadastrado com sucesso!`;
 
+        funcionarioEditandoId = null;
 
-                    formFuncionario.reset();
 
+const botao =
+    formFuncionario.querySelector(
+        'button[type="submit"]'
+    );
 
-                    tituloFormFuncionario.textContent =
-                        "Cadastrar funcionário";
 
+if (botao) {
 
-                    descricaoFormFuncionario.textContent =
-                        "Crie o cadastro e o acesso do funcionário ao sistema.";
+    botao.textContent =
+        "Cadastrar funcionário";
 
+}
 
-                    botaoSalvarFuncionario.textContent =
-                        "+ Cadastrar funcionário";
+        mensagemFuncionario.className =
+            "mensagem-funcionario sucesso";
 
 
-                    botaoCancelarEdicao.style.display =
-                        "none";
+        /* =============================================
+           ATUALIZAR LISTA
+        ============================================== */
 
+        carregarFuncionarios();
 
-                    carregarFuncionarios();
-
-
-                    return;
-
-                }
-
-
-
-                /* =================================================
-                   MODO CADASTRO
-                ================================================== */
-
-                const novoFuncionario = {
-
-                    id:
-                        Date.now(),
-
-                    nome:
-                        nome,
-
-                    usuario:
-                        usuario,
-
-                    senha:
-                        senha,
-
-                    cargo:
-                        cargo,
-
-                    ativo:
-                        true
-
-                };
-
-
-
-                funcionarios.push(
-                    novoFuncionario
-                );
-
-
-
-                localStorage.setItem(
-                    "funcionarios",
-                    JSON.stringify(
-                        funcionarios
-                    )
-                );
-
-
-
-                /* =============================================
-                   LIMPAR FORMULÁRIO
-                ============================================== */
-
-                formFuncionario.reset();
-
-
-
-                /* =============================================
-                   MENSAGEM
-                ============================================== */
-
-                mensagemFuncionario.textContent =
-                    `Funcionário ${nome} cadastrado com sucesso!`;
-
-                mensagemFuncionario.className =
-                    "mensagem-funcionario sucesso";
-
-
-
-                /* =============================================
-                   ATUALIZAR LISTA
-                ============================================== */
-
-                carregarFuncionarios();
-
-
-            }
-        );
+    }
+);
 
 
 
