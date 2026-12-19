@@ -1000,24 +1000,15 @@ body {
 
 
     .menu-lateral nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
 
-        display:
-            grid;
-
-        grid-template-columns:
-            repeat(
-                2,
-                minmax(
-                    0,
-                    1fr
-                )
-            );
-
-        gap:
-            5px;
-
-    }
-
+.item-menu {
+    min-height: 42px;
+    padding: 10px 13px;
+}
 
     .menu-lateral::after {
 
