@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="css/admin.css">
 </head>
 
-<body>
+<body class="pagina-admin">
 
     <!-- CABEÇALHO -->
 
@@ -629,6 +629,35 @@
 
     const menu =
         document.querySelector(".menu-lateral");
+
+    const botao =
+        document.getElementById("botao-menu-mobile");
+
+    if (!menu || !botao) {
+        return;
+    }
+
+    const aberto =
+        menu.classList.toggle("menu-mobile-aberto");
+
+    botao.setAttribute(
+        "aria-expanded",
+        aberto ? "true" : "false"
+    );
+
+    botao.textContent =
+        aberto ? "✕" : "☰";
+
+    botao.setAttribute(
+        "aria-label",
+        aberto ? "Fechar menu" : "Abrir menu"
+    );
+}
+
+function alternarMenuMobile() {
+
+    const menu =
+        document.querySelector(".pagina-admin .menu-lateral");
 
     const botao =
         document.getElementById("botao-menu-mobile");
