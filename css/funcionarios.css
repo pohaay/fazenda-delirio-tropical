@@ -752,3 +752,92 @@ body {
     }
 
 }
+
+/* ==================================================
+   MENU MOBILE RECOLHÍVEL
+================================================== */
+
+.botao-menu-mobile {
+    display: none;
+
+    border: 0;
+    background: transparent;
+
+    color: #f8e7bf;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 26px;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    padding: 4px 6px;
+}
+
+
+/* ==================================================
+   MOBILE
+================================================== */
+
+@media (max-width: 700px) {
+
+    .topo-funcionario {
+        position: relative;
+    }
+
+    .botao-menu-mobile {
+        display: block;
+    }
+
+    .estrutura-painel {
+        flex-direction: column;
+    }
+
+    .menu-lateral {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+
+        padding: 0;
+
+        border-right: none;
+        border-bottom: 1px solid var(--borda);
+
+        overflow: hidden;
+
+        max-height: 0;
+
+        transition:
+            max-height .3s ease,
+            padding .3s ease;
+    }
+
+
+    .menu-lateral.menu-mobile-aberto {
+        max-height: 600px;
+
+        padding: 8px 10px;
+    }
+
+
+    .menu-lateral nav {
+        display: flex;
+        flex-direction: column;
+
+        gap: 5px;
+    }
+
+
+    .menu-lateral::after {
+        display: none;
+    }
+
+
+    .item-menu {
+        min-height: 42px;
+        padding: 10px 13px;
+    }
+
+}
