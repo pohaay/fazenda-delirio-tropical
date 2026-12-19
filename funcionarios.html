@@ -32,33 +32,38 @@
 </head>
 
 
-<body>
+<body class="pagina-admin">
 
 
     <!-- =====================================================
          CABEÇALHO
     ====================================================== -->
 
-    <header class="topo-funcionario">
+   <header class="topo-funcionario">
 
-        <div class="nome-fazenda">
+    <div class="nome-fazenda">
+        Fazenda Delírio Tropical
+    </div>
 
-            Fazenda Delírio Tropical
+    <div class="usuario-logado">
+        Olá,
+        <strong id="nome-admin">
+            Administrador
+        </strong>
+    </div>
 
-        </div>
+    <button
+        type="button"
+        class="botao-menu-mobile"
+        id="botao-menu-mobile"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        onclick="alternarMenuMobile()"
+    >
+        ☰
+    </button>
 
-
-        <div class="usuario-logado">
-
-            Olá,
-
-            <strong id="nome-admin">
-                Administrador
-            </strong>
-
-        </div>
-
-    </header>
+</header>
 
 
 
@@ -1666,6 +1671,47 @@
 
     </script>
 
+<script>
+
+function alternarMenuMobile() {
+
+    const menu =
+        document.querySelector(
+            ".pagina-admin .menu-lateral"
+        );
+
+    const botao =
+        document.getElementById(
+            "botao-menu-mobile"
+        );
+
+    if (!menu || !botao) {
+        return;
+    }
+
+    const aberto =
+        menu.classList.toggle(
+            "menu-mobile-aberto"
+        );
+
+    botao.setAttribute(
+        "aria-expanded",
+        aberto ? "true" : "false"
+    );
+
+    botao.textContent =
+        aberto ? "✕" : "☰";
+
+    botao.setAttribute(
+        "aria-label",
+        aberto
+            ? "Fechar menu"
+            : "Abrir menu"
+    );
+
+}
+
+</script>
 
 </body>
 
