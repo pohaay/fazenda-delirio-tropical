@@ -14,34 +14,29 @@
         Pagamentos — Fazenda Delírio Tropical
     </title>
 
-
-    <!-- CSS PRINCIPAL -->
     <link
         rel="stylesheet"
         href="css/funcionario.css"
     >
 
-    <!-- CSS ADMIN -->
     <link
         rel="stylesheet"
         href="css/admin.css"
     >
 
-    <!-- CSS PAGAMENTOS -->
     <link
         rel="stylesheet"
         href="css/pagamentos-admin.css"
     >
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
 
 </head>
 
 
 <body>
 
-
-<!-- =====================================================
-     PROTEÇÃO ADMINISTRATIVA
-===================================================== -->
 
 <script>
 
@@ -65,17 +60,11 @@
 </script>
 
 
-
-<!-- =====================================================
-     CABEÇALHO
-===================================================== -->
-
 <header class="topo-funcionario">
 
     <div class="nome-fazenda">
         Fazenda Delírio Tropical
     </div>
-
 
     <div class="usuario-logado">
 
@@ -90,24 +79,13 @@
 </header>
 
 
-
-<!-- =====================================================
-     ESTRUTURA
-===================================================== -->
-
 <div class="estrutura-painel">
 
-
-    <!-- =================================================
-         MENU LATERAL
-    ================================================== -->
 
     <aside class="menu-lateral">
 
         <nav>
 
-
-            <!-- INÍCIO -->
 
             <a
                 href="admin.html"
@@ -123,9 +101,6 @@
             </a>
 
 
-
-            <!-- FUNCIONÁRIOS -->
-
             <a
                 href="funcionarios.html"
                 class="item-menu"
@@ -139,9 +114,6 @@
 
             </a>
 
-
-
-            <!-- PRODUTOS -->
 
             <a
                 href="produtos.html"
@@ -157,9 +129,6 @@
             </a>
 
 
-
-            <!-- PRODUÇÕES -->
-
             <a
                 href="producoes.html"
                 class="item-menu"
@@ -173,11 +142,6 @@
 
             </a>
 
-
-
-            <!-- =================================================
-                 ENCOMENDAS
-            ================================================== -->
 
             <div class="menu-encomendas">
 
@@ -215,11 +179,7 @@
                         href="nova-encomenda.html"
                         class="item-submenu"
                     >
-
-                        <span>
-                            Registrar encomenda
-                        </span>
-
+                        Registrar encomenda
                     </a>
 
 
@@ -227,20 +187,13 @@
                         href="encomendas.html"
                         class="item-submenu"
                     >
-
-                        <span>
-                            Mural
-                        </span>
-
+                        Mural
                     </a>
 
                 </div>
 
             </div>
 
-
-
-            <!-- PAGAMENTOS -->
 
             <a
                 href="pagamentos-admin.html"
@@ -257,9 +210,6 @@
 
             </a>
 
-
-
-            <!-- SAIR -->
 
             <a
                 href="login.html"
@@ -282,17 +232,8 @@
     </aside>
 
 
-
-    <!-- =================================================
-         CONTEÚDO
-    ================================================== -->
-
     <main class="conteudo-funcionario admin-conteudo">
 
-
-        <!-- =================================================
-             CABEÇALHO
-        ================================================== -->
 
         <section class="admin-topo">
 
@@ -317,11 +258,6 @@
         </section>
 
 
-
-        <!-- =================================================
-             FECHAMENTO SEMANAL
-        ================================================== -->
-
         <section class="secao-admin pagamentos-secao">
 
 
@@ -342,11 +278,6 @@
             </div>
 
 
-
-            <!-- =================================================
-                 RESUMO
-            ================================================== -->
-
             <div class="resumo-pagamentos">
 
 
@@ -363,7 +294,6 @@
                 </div>
 
 
-
                 <div class="resumo-pagamento-card">
 
                     <span>
@@ -375,7 +305,6 @@
                     </strong>
 
                 </div>
-
 
 
                 <div class="resumo-pagamento-card">
@@ -394,26 +323,15 @@
             </div>
 
 
-
-            <!-- =================================================
-                 PAGAMENTOS DA SEMANA
-            ================================================== -->
-
             <div
                 id="lista-pagamentos"
                 class="lista-pagamentos"
             >
-
             </div>
 
 
         </section>
 
-
-
-        <!-- =================================================
-             HISTÓRICO
-        ================================================== -->
 
         <section class="secao-admin pagamentos-secao">
 
@@ -436,12 +354,10 @@
             </div>
 
 
-
             <div
                 id="historico-lista"
                 class="historico-pagamentos"
             >
-
             </div>
 
 
@@ -454,17 +370,8 @@
 </div>
 
 
-
-<!-- =====================================================
-     JAVASCRIPT
-===================================================== -->
-
 <script>
 
-
-/* =====================================================
-   NOME DO ADMIN
-===================================================== */
 
 const nomeAdmin =
     document.getElementById(
@@ -484,10 +391,6 @@ if (
 }
 
 
-
-/* =====================================================
-   MENU ENCOMENDAS
-===================================================== */
 
 function alternarMenuEncomendas() {
 
@@ -524,10 +427,6 @@ function alternarMenuEncomendas() {
 
 
 
-/* =====================================================
-   DATA ATUAL
-===================================================== */
-
 function obterHoje() {
 
     const hoje =
@@ -546,10 +445,6 @@ function obterHoje() {
 
 
 
-/* =====================================================
-   FORMATAR DATA
-===================================================== */
-
 function formatarDataCurta(
     data
 ) {
@@ -565,10 +460,6 @@ function formatarDataCurta(
 }
 
 
-
-/* =====================================================
-   FORMATAR DINHEIRO
-===================================================== */
 
 function formatarDinheiro(
     valor
@@ -588,23 +479,6 @@ function formatarDinheiro(
 
 
 
-/* =====================================================
-   SEMANA VIGENTE
-
-   Segunda → Domingo
-
-   Exemplo:
-
-   Sexta 18/12
-   ↓
-   Semana:
-   14/12 → 20/12
-
-   Pagamento:
-   21/12
-
-===================================================== */
-
 function obterSemanaVigente() {
 
     const hoje =
@@ -615,71 +489,69 @@ function obterSemanaVigente() {
         hoje.getDay();
 
 
-    /*
-        Domingo = 0
-        Segunda = 1
-        Terça   = 2
-        Quarta  = 3
-        Quinta  = 4
-        Sexta   = 5
-        Sábado  = 6
-    */
-
-
     const diasDesdeSegunda =
         diaSemana === 0
             ? 6
             : diaSemana - 1;
 
 
-
-    /* ==========================
-       SEGUNDA
-    ========================== */
-
     const inicio =
         new Date(
             hoje
         );
 
+
     inicio.setDate(
-        hoje.getDate()
-        -
+        hoje.getDate() -
         diasDesdeSegunda
     );
 
 
+    inicio.setHours(
+        0,
+        0,
+        0,
+        0
+    );
 
-    /* ==========================
-       DOMINGO
-    ========================== */
 
     const fim =
         new Date(
             inicio
         );
 
+
     fim.setDate(
-        inicio.getDate()
-        +
+        inicio.getDate() +
         6
     );
 
 
+    fim.setHours(
+        23,
+        59,
+        59,
+        999
+    );
 
-    /* ==========================
-       PAGAMENTO
-    ========================== */
 
     const pagamento =
         new Date(
             inicio
         );
 
+
     pagamento.setDate(
-        inicio.getDate()
-        +
+        inicio.getDate() +
         7
+    );
+
+
+    pagamento.setHours(
+        0,
+        0,
+        0,
+        0
     );
 
 
@@ -699,10 +571,6 @@ function obterSemanaVigente() {
 }
 
 
-
-/* =====================================================
-   CHAVE DA SEMANA
-===================================================== */
 
 function gerarChaveSemana(
     inicio,
@@ -725,10 +593,6 @@ function gerarChaveSemana(
 
 
 
-/* =====================================================
-   CONVERTER DATA DA PRODUÇÃO
-===================================================== */
-
 function obterDataProducao(
     producao
 ) {
@@ -747,17 +611,14 @@ function obterDataProducao(
     }
 
 
-
-    /*
-       FORMATO:
-
-       dd/mm/yyyy
-    */
-
-    const partes =
+    const texto =
         String(
             valor
-        ).split("/");
+        );
+
+
+    const partes =
+        texto.split("/");
 
 
     if (
@@ -802,11 +663,6 @@ function obterDataProducao(
     }
 
 
-
-    /*
-       OUTROS FORMATOS
-    */
-
     const data =
         new Date(
             valor
@@ -838,10 +694,6 @@ function obterDataProducao(
 
 
 
-/* =====================================================
-   VERIFICAR SEMANA DA PRODUÇÃO
-===================================================== */
-
 function producaoEstaNaSemana(
     producao,
     inicio,
@@ -870,107 +722,253 @@ function producaoEstaNaSemana(
 
 
 
-/* =====================================================
-   OBTER PAGAMENTOS
-===================================================== */
+async function obterFuncionarios() {
 
-function obterPagamentos() {
+    const {
+        data,
+        error
+    } =
+        await supabaseClient
+            .from("funcionarios")
+            .select("id, nome");
 
-    return JSON.parse(
-        localStorage.getItem(
-            "pagamentos"
-        ) || "[]"
+
+    if (error) {
+
+        console.error(
+            "Erro ao carregar funcionários:",
+            error
+        );
+
+        return [];
+
+    }
+
+
+    return data || [];
+
+}
+
+
+
+async function obterPagamentos() {
+
+    const {
+        data,
+        error
+    } =
+        await supabaseClient
+            .from("pagamentos")
+            .select("*")
+            .order(
+                "criado_em",
+                {
+                    ascending: false
+                }
+            );
+
+
+    if (error) {
+
+        console.error(
+            "Erro ao carregar pagamentos:",
+            error
+        );
+
+        return [];
+
+    }
+
+
+    const funcionarios =
+        await obterFuncionarios();
+
+
+    return (
+        data || []
+    ).map(
+        function(pagamento) {
+
+            const funcionario =
+                funcionarios.find(
+                    function(item) {
+
+                        return (
+                            String(
+                                item.id
+                            ) ===
+                            String(
+                                pagamento.funcionario_id
+                            )
+                        );
+
+                    }
+                );
+
+
+            const semana =
+                pagamento.observacao ||
+                null;
+
+
+            return {
+
+                id:
+                    pagamento.id,
+
+                funcionarioId:
+                    pagamento.funcionario_id,
+
+                funcionarioNome:
+                    funcionario
+                        ? funcionario.nome
+                        : "Funcionário",
+
+                semana:
+                    semana,
+
+                periodo:
+                    semana
+                        ? semana.replace(
+                            "_",
+                            " à "
+                        )
+                        : "Período não informado",
+
+                valor:
+                    Number(
+                        pagamento.valor ||
+                        0
+                    ),
+
+                status:
+                    pagamento.status,
+
+                dataPagamento:
+                    pagamento.data_pagamento,
+
+                criadoEm:
+                    pagamento.criado_em,
+
+                producaoId:
+                    pagamento.producao_id
+
+            };
+
+        }
     );
 
 }
 
 
 
-/* =====================================================
-   SALVAR PAGAMENTOS
-===================================================== */
-
-function salvarPagamentos(
+async function salvarPagamentos(
     pagamentos
 ) {
 
-    localStorage.setItem(
-        "pagamentos",
-        JSON.stringify(
-            pagamentos
-        )
-    );
+    for (
+        const pagamento
+        of pagamentos
+    ) {
+
+        const dadosSupabase = {
+
+            id:
+                pagamento.id,
+
+            funcionario_id:
+                pagamento.funcionarioId,
+
+            producao_id:
+                pagamento.producaoId ||
+                null,
+
+            valor:
+                Number(
+                    pagamento.valor ||
+                    0
+                ),
+
+            status:
+                pagamento.status,
+
+            data_pagamento:
+                pagamento.dataPagamento ||
+                null,
+
+            observacao:
+                pagamento.semana ||
+                null,
+
+            criado_em:
+                pagamento.criadoEm ||
+                new Date().toISOString()
+
+        };
+
+
+        const {
+            error
+        } =
+            await supabaseClient
+                .from("pagamentos")
+                .upsert(
+                    dadosSupabase
+                );
+
+
+        if (error) {
+
+            console.error(
+                "Erro ao salvar pagamento no Supabase:",
+                error
+            );
+
+            return false;
+
+        }
+
+    }
+
+
+    return true;
 
 }
 
 
-
-/* =====================================================
-   CALCULAR VALOR DA PRODUÇÃO
-
-   CORREÇÃO PRINCIPAL
-
-   A produção pode ter:
-
-   producao.produtoId
-
-   OU
-
-   producao.produto.id
-
-   A versão anterior só procurava
-   producao.produtoId.
-
-===================================================== */
-
-/* =====================================================
-   CALCULAR PAGAMENTO DA PRODUÇÃO
-===================================================== */
 
 function calcularPagamentoProducao(
     producao,
     produtos
 ) {
 
-    /*
-       A produção pode ter o produto salvo de
-       duas formas:
-
-       1. producao.produtoId
-       2. producao.produto.id
-
-       Vamos aceitar as duas.
-    */
-
     const produtoId =
         producao.produtoId ??
         (
             producao.produto &&
-            typeof producao.produto === "object"
+            typeof producao.produto ===
+                "object"
                 ? producao.produto.id
                 : producao.produto
         );
 
 
-    /*
-       Procura o produto cadastrado
-    */
-
     const produto =
         produtos.find(
             function(item) {
 
-                return String(item.id) ===
-                    String(produtoId);
+                return (
+                    String(
+                        item.id
+                    ) ===
+                    String(
+                        produtoId
+                    )
+                );
 
             }
         );
 
-
-    /*
-       Se não encontrou o produto,
-       não consegue calcular.
-    */
 
     if (!produto) {
 
@@ -978,10 +976,6 @@ function calcularPagamentoProducao(
 
     }
 
-
-    /*
-       Dados de pagamento do funcionário
-    */
 
     const pagamento =
         produto.pagamentoFuncionario;
@@ -994,25 +988,11 @@ function calcularPagamentoProducao(
     }
 
 
-    /*
-       Quantidade que serve como base
-
-       Exemplo:
-       100 unidades
-    */
-
     const quantidadeBase =
         Number(
             pagamento.quantidade
         );
 
-
-    /*
-       Valor pago ao funcionário pela base
-
-       Exemplo:
-       100 abóboras = $0,47
-    */
 
     const valorBase =
         Number(
@@ -1020,19 +1000,12 @@ function calcularPagamentoProducao(
         );
 
 
-    /*
-       Quantidade realmente produzida
-    */
-
     const quantidadeProduzida =
         Number(
-            producao.quantidade || 0
+            producao.quantidade ||
+            0
         );
 
-
-    /*
-       Verificação de segurança
-    */
 
     if (
         quantidadeBase <= 0 ||
@@ -1045,38 +1018,17 @@ function calcularPagamentoProducao(
     }
 
 
-    /*
-       CÁLCULO
-
-       quantidade produzida
-       ÷
-       quantidade base
-       ×
-       valor do funcionário
-
-       Exemplo:
-
-       100 abóboras
-       ÷ 100
-       × $0,47
-
-       = $0,47
-    */
-
     return (
         quantidadeProduzida /
         quantidadeBase
-    ) * valorBase;
+    ) *
+    valorBase;
 
 }
 
 
 
-/* =====================================================
-   GERAR / ATUALIZAR PAGAMENTOS DA SEMANA
-===================================================== */
-
-function gerarPagamentosSemana() {
+async function gerarPagamentosSemana() {
 
     const semana =
         obterSemanaVigente();
@@ -1089,30 +1041,142 @@ function gerarPagamentosSemana() {
         );
 
 
+    const {
+        data: produtosDB,
+        error: erroProdutos
+    } =
+        await supabaseClient
+            .from("produtos")
+            .select("*");
+
+
+    if (erroProdutos) {
+
+        console.error(
+            "Erro ao carregar produtos:",
+            erroProdutos
+        );
+
+        return [];
+
+    }
+
+
     const produtos =
-        JSON.parse(
-            localStorage.getItem(
-                "produtos"
-            ) || "[]"
+        (
+            produtosDB ||
+            []
+        ).map(
+            function(produto) {
+
+                return {
+
+                    id:
+                        produto.id,
+
+                    pagamentoFuncionario: {
+
+                        quantidade:
+                            Number(
+                                produto.quantidade_pagamento_funcionario
+                            ),
+
+                        valor:
+                            Number(
+                                produto.valor_pagamento_funcionario
+                            )
+
+                    }
+
+                };
+
+            }
         );
 
 
+    const {
+        data: producoesDB,
+        error: erroProducoes
+    } =
+        await supabaseClient
+            .from("producoes")
+            .select("*");
+
+
+    if (erroProducoes) {
+
+        console.error(
+            "Erro ao carregar produções:",
+            erroProducoes
+        );
+
+        return [];
+
+    }
+
+
+    const funcionariosDB =
+        await obterFuncionarios();
+
+
     const producoes =
-        JSON.parse(
-            localStorage.getItem(
-                "producoes"
-            ) || "[]"
+        (
+            producoesDB ||
+            []
+        ).map(
+            function(producao) {
+
+                const funcionario =
+                    funcionariosDB.find(
+                        function(item) {
+
+                            return (
+                                String(
+                                    item.id
+                                ) ===
+                                String(
+                                    producao.funcionario_id
+                                )
+                            );
+
+                        }
+                    );
+
+
+                return {
+
+                    id:
+                        producao.id,
+
+                    funcionarioId:
+                        producao.funcionario_id,
+
+                    funcionarioNome:
+                        funcionario
+                            ? funcionario.nome
+                            : "Funcionário",
+
+                    produtoId:
+                        producao.produto_id,
+
+                    quantidade:
+                        Number(
+                            producao.quantidade ||
+                            0
+                        ),
+
+                    data:
+                        producao.data_rp
+
+                };
+
+            }
         );
 
 
     let pagamentos =
-        obterPagamentos();
+        await obterPagamentos();
 
-
-
-    /* =================================================
-       PRODUÇÕES DA SEMANA
-    ================================================= */
 
     const producoesSemana =
         producoes.filter(
@@ -1127,11 +1191,6 @@ function gerarPagamentosSemana() {
             }
         );
 
-
-
-    /* =================================================
-       AGRUPAR POR FUNCIONÁRIO
-    ================================================= */
 
     const valoresPorFuncionario =
         {};
@@ -1150,8 +1209,10 @@ function gerarPagamentosSemana() {
 
 
             if (
-                funcionarioId === undefined ||
-                funcionarioId === null
+                funcionarioId ===
+                    undefined ||
+                funcionarioId ===
+                    null
             ) {
 
                 return;
@@ -1199,56 +1260,41 @@ function gerarPagamentosSemana() {
     );
 
 
-
-    /* =================================================
-       CRIAR / ATUALIZAR PAGAMENTO
-    ================================================= */
-
     Object.values(
         valoresPorFuncionario
     ).forEach(
         function(dados) {
-
 
             let pagamento =
                 pagamentos.find(
                     function(item) {
 
                         return (
-
                             String(
                                 item.funcionarioId
-                            )
-                            ===
+                            ) ===
                             String(
                                 dados.funcionarioId
                             )
-
                             &&
-
-                            item.semana
-                            ===
+                            item.semana ===
                             chaveSemana
-
                         );
 
                     }
                 );
 
 
-
-            /* ==========================================
-               CRIAR NOVO PAGAMENTO
-            ========================================== */
-
             if (!pagamento) {
 
                 pagamento = {
 
                     id:
-                        Date.now()
-                        +
-                        Math.random(),
+                        Date.now() +
+                        Math.floor(
+                            Math.random() *
+                            1000000
+                        ),
 
                     funcionarioId:
                         dados.funcionarioId,
@@ -1268,22 +1314,20 @@ function gerarPagamentosSemana() {
 
                     valor:
                         Number(
-                            dados.valor.toFixed(
-                                2
-                            )
+                            dados.valor.toFixed(2)
                         ),
 
                     status:
                         "Pendente",
 
                     dataPagamento:
-                        formatarDataCurta(
-                            semana.pagamento
-                        ),
+                        null,
 
                     criadoEm:
-                        new Date()
-                        .toISOString()
+                        new Date().toISOString(),
+
+                    producaoId:
+                        null
 
                 };
 
@@ -1295,11 +1339,6 @@ function gerarPagamentosSemana() {
             }
 
 
-
-            /* ==========================================
-               ATUALIZAR PAGAMENTO PENDENTE
-            ========================================== */
-
             else if (
                 pagamento.status !==
                 "Pago"
@@ -1307,14 +1346,16 @@ function gerarPagamentosSemana() {
 
                 pagamento.valor =
                     Number(
-                        dados.valor.toFixed(
-                            2
-                        )
+                        dados.valor.toFixed(2)
                     );
 
 
                 pagamento.funcionarioNome =
                     dados.funcionarioNome;
+
+
+                pagamento.semana =
+                    chaveSemana;
 
 
                 pagamento.periodo =
@@ -1326,9 +1367,7 @@ function gerarPagamentosSemana() {
 
 
                 pagamento.dataPagamento =
-                    formatarDataCurta(
-                        semana.pagamento
-                    );
+                    null;
 
             }
 
@@ -1336,10 +1375,17 @@ function gerarPagamentosSemana() {
     );
 
 
+    const salvou =
+        await salvarPagamentos(
+            pagamentos
+        );
 
-    salvarPagamentos(
-        pagamentos
-    );
+
+    if (!salvou) {
+
+        return [];
+
+    }
 
 
     return pagamentos;
@@ -1347,10 +1393,6 @@ function gerarPagamentosSemana() {
 }
 
 
-
-/* =====================================================
-   MOSTRAR SEMANA ATUAL
-===================================================== */
 
 function mostrarSemanaAtual() {
 
@@ -1361,7 +1403,6 @@ function mostrarSemanaAtual() {
     document.getElementById(
         "periodo-atual"
     ).textContent =
-
         `Semana de ${
             formatarDataCurta(
                 semana.inicio
@@ -1376,7 +1417,6 @@ function mostrarSemanaAtual() {
     document.getElementById(
         "data-pagamento"
     ).textContent =
-
         formatarDataCurta(
             semana.pagamento
         );
@@ -1385,11 +1425,7 @@ function mostrarSemanaAtual() {
 
 
 
-/* =====================================================
-   MOSTRAR PAGAMENTOS DA SEMANA
-===================================================== */
-
-function mostrarPagamentos() {
+async function mostrarPagamentos() {
 
     const lista =
         document.getElementById(
@@ -1409,7 +1445,7 @@ function mostrarPagamentos() {
 
 
     const pagamentos =
-        obterPagamentos();
+        await obterPagamentos();
 
 
     const pagamentosSemana =
@@ -1418,8 +1454,7 @@ function mostrarPagamentos() {
                 function(item) {
 
                     return (
-                        item.semana
-                        ===
+                        item.semana ===
                         chaveSemana
                     );
 
@@ -1440,11 +1475,6 @@ function mostrarPagamentos() {
                 }
             );
 
-
-
-    /* =================================================
-       RESUMO
-    ================================================= */
 
     document.getElementById(
         "total-funcionarios"
@@ -1475,15 +1505,8 @@ function mostrarPagamentos() {
     document.getElementById(
         "total-pagar"
     ).textContent =
-        `$ ${formatarDinheiro(
-            total
-        )}`;
+        `$ ${formatarDinheiro(total)}`;
 
-
-
-    /* =================================================
-       NENHUM PAGAMENTO
-    ================================================= */
 
     if (
         pagamentosSemana.length ===
@@ -1515,11 +1538,6 @@ function mostrarPagamentos() {
 
     }
 
-
-
-    /* =================================================
-       CARDS
-    ================================================= */
 
     lista.innerHTML = "";
 
@@ -1636,11 +1654,7 @@ function mostrarPagamentos() {
                             <button
                                 type="button"
                                 class="botao-pagar"
-                                onclick="
-                                    alterarStatus(
-                                        '${pagamento.id}'
-                                    )
-                                "
+                                onclick="alterarStatus('${pagamento.id}')"
                             >
                                 Marcar como pago
                             </button>
@@ -1663,48 +1677,13 @@ function mostrarPagamentos() {
 
 
 
-/* =====================================================
-   MARCAR COMO PAGO
-===================================================== */
-
-function alterarStatus(
+async function alterarStatus(
     pagamentoId
 ) {
 
-    const pagamentos =
-        obterPagamentos();
-
-
-    const pagamento =
-        pagamentos.find(
-            function(item) {
-
-                return (
-                    String(
-                        item.id
-                    )
-                    ===
-                    String(
-                        pagamentoId
-                    )
-                );
-
-            }
-        );
-
-
-    if (!pagamento) {
-
-        return;
-
-    }
-
-
     const confirmar =
         confirm(
-            `Marcar o pagamento de ${
-                pagamento.funcionarioNome
-            } como PAGO?`
+            "Marcar este pagamento como PAGO?"
         );
 
 
@@ -1715,38 +1694,53 @@ function alterarStatus(
     }
 
 
-    pagamento.status =
-        "Pago";
+    const {
+        error
+    } =
+        await supabaseClient
+            .from("pagamentos")
+            .update({
+
+                status:
+                    "Pago",
+
+                data_pagamento:
+                    new Date().toISOString()
+
+            })
+            .eq(
+                "id",
+                pagamentoId
+            );
 
 
-    pagamento.pagoEm =
-        new Date()
-        .toISOString();
+    if (error) {
+
+        console.error(
+            "Erro ao marcar pagamento como pago:",
+            error
+        );
 
 
-    pagamento.pagoPor =
-        funcionarioLogado.nome ||
-        "Administrador";
+        alert(
+            "Não foi possível marcar o pagamento como pago."
+        );
 
 
-    salvarPagamentos(
-        pagamentos
-    );
+        return;
+
+    }
 
 
-    mostrarPagamentos();
+    await mostrarPagamentos();
 
-    mostrarHistorico();
+    await mostrarHistorico();
 
 }
 
 
 
-/* =====================================================
-   HISTÓRICO
-===================================================== */
-
-function mostrarHistorico() {
+async function mostrarHistorico() {
 
     const lista =
         document.getElementById(
@@ -1755,7 +1749,7 @@ function mostrarHistorico() {
 
 
     const pagamentos =
-        obterPagamentos();
+        await obterPagamentos();
 
 
     const semanaAtual =
@@ -1769,25 +1763,13 @@ function mostrarHistorico() {
         );
 
 
-
-    /*
-       Tudo que não pertence à semana atual
-       fica no histórico.
-
-       Isso inclui:
-
-       PAGO
-       PENDENTE
-    */
-
     const historico =
         pagamentos
             .filter(
                 function(item) {
 
                     return (
-                        item.semana
-                        !==
+                        item.semana !==
                         chaveAtual
                     );
 
@@ -1811,11 +1793,6 @@ function mostrarHistorico() {
                 }
             );
 
-
-
-    /* =================================================
-       VAZIO
-    ================================================= */
 
     if (
         historico.length ===
@@ -1848,11 +1825,6 @@ function mostrarHistorico() {
 
     }
 
-
-
-    /* =================================================
-       CARDS DO HISTÓRICO
-    ================================================= */
 
     lista.innerHTML = "";
 
@@ -1986,47 +1958,18 @@ function mostrarHistorico() {
 
 
 
-/* =====================================================
-   CARREGAR PÁGINA
-===================================================== */
+async function carregarPagina() {
 
-function carregarPagina() {
-
-    /*
-       Primeiro cria/atualiza
-       o pagamento da semana atual.
-    */
-
-    gerarPagamentosSemana();
-
-
-    /*
-       Mostra a semana atual.
-    */
+    await gerarPagamentosSemana();
 
     mostrarSemanaAtual();
 
+    await mostrarPagamentos();
 
-    /*
-       Mostra pagamentos atuais.
-    */
-
-    mostrarPagamentos();
-
-
-    /*
-       Mostra semanas anteriores.
-    */
-
-    mostrarHistorico();
+    await mostrarHistorico();
 
 }
 
-
-
-/* =====================================================
-   INICIAR
-===================================================== */
 
 carregarPagina();
 

@@ -243,7 +243,9 @@
        
 
     </main>
-
+    
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
 
 <script>
 
@@ -356,9 +358,7 @@ localStorage.setItem(
        LOGIN
     ========================================== */
 
-    formLogin.addEventListener(
-        "submit",
-        function (event) {
+   formLogin.addEventListener("submit", async function (event) {
 
             event.preventDefault();
 
@@ -395,18 +395,27 @@ localStorage.setItem(
                PROCURAR FUNCIONÁRIO
             =============================== */
 
-            const funcionario =
-    funcionarios.find(
-        function (item) {
+          const { data: funcionario, error: erroFuncionario } =
+    await supabaseClient
+        .from("funcionarios")
+        .select("*")
+        .eq("usuario", usuario)
+        .eq("senha", senhaDigitada)
+        .eq("ativo", true)
+        .maybeSingle();
 
-            return (
-                item.usuario === usuario &&
-                item.senha === senhaDigitada &&
-                item.ativo !== false
-            );
+if (erroFuncionario) {
 
-        }
+    console.error(
+        "Erro ao buscar funcionário no Supabase:",
+        erroFuncionario
     );
+
+    mensagemLogin.textContent =
+        "Erro ao realizar login.";
+
+    return;
+}
 
 
             /* ==============================

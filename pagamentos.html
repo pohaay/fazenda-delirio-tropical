@@ -30,6 +30,9 @@
         href="css/pagamentos.css"
     >
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+
 </head>
 
 
@@ -364,12 +367,37 @@
            PAGAMENTOS SALVOS
         =========================================== */
 
-        const pagamentos =
-            JSON.parse(
-                localStorage.getItem(
-                    "pagamentos"
-                ) || "[]"
-            );
+        let pagamentos = [];
+
+        async function carregarPagamentosSupabase() {
+
+    const { data, error } =
+        await supabaseClient
+            .from("pagamentos")
+            .select("*")
+            .order("id", {
+                ascending: false
+            });
+
+    if (error) {
+
+        console.error(
+            "Erro ao carregar pagamentos:",
+            error
+        );
+
+        return;
+
+    }
+
+    pagamentos = data || [];
+
+    console.log(
+        "Pagamentos carregados do Supabase:",
+        pagamentos
+    );
+
+}
 
 
 
@@ -377,54 +405,9 @@
            FILTRAR PAGAMENTOS DO FUNCIONÁRIO
         =========================================== */
 
-        const meusPagamentos =
-            pagamentos.filter(
-                function(pagamento) {
+        let meusPagamentos = [];
 
-
-                    /*
-                     * Primeiro tentamos pelo ID.
-                     */
-
-                    if (
-                        pagamento.funcionarioId !== undefined
-                    ) {
-
-                        return (
-                            Number(
-                                pagamento.funcionarioId
-                            ) ===
-                            Number(
-                                funcionarioLogado.id
-                            )
-                        );
-
-                    }
-
-
-                    /*
-                     * Compatibilidade caso algum
-                     * registro antigo use nome.
-                     */
-
-                    if (
-                        pagamento.funcionarioNome
-                    ) {
-
-                        return (
-                            pagamento.funcionarioNome
-                                .toLowerCase() ===
-                            funcionarioLogado.nome
-                                .toLowerCase()
-                        );
-
-                    }
-
-
-                    return false;
-
-                }
-            );
+            
 
 
 
@@ -509,7 +492,7 @@
            MOSTRAR PAGAMENTOS
         =========================================== */
 
-        function mostrarPagamentos() {
+        async function mostrarPagamentos() {
 
 
             listaPagamentos.innerHTML =
@@ -578,10 +561,16 @@
                        PERÍODO
                     =========================== */
 
-                    const periodo =
-                        pagamento.periodo ||
-                        pagamento.descricao ||
-                        "—";
+                  const periodo =
+    (
+        pagamento.periodo ||
+        pagamento.descricao ||
+        pagamento.observacao ||
+        "—"
+    ).replace(
+        "_",
+        " à "
+    );
 
 
 
@@ -681,7 +670,26 @@
            INICIAR
         =========================================== */
 
-        mostrarPagamentos();
+        async function iniciarPagamentos() {
+
+    await carregarPagamentosSupabase();
+
+    console.log("FUNCIONÁRIO LOGADO:", funcionarioLogado);
+console.log("ID DO FUNCIONÁRIO:", funcionarioLogado.id);
+console.log("PAGAMENTOS:", JSON.stringify(pagamentos, null, 2));
+
+    meusPagamentos = pagamentos.filter(function(pagamento) {
+
+    return Number(pagamento.funcionario_id) ===
+        Number(funcionarioLogado.id);
+
+});
+
+    await mostrarPagamentos();
+
+}
+
+iniciarPagamentos();
 
 
     </script>

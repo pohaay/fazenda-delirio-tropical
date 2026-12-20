@@ -569,6 +569,14 @@
             producao
         ) {
 
+            if (
+    typeof producao.valorPagamento === "number"
+) {
+
+    return producao.valorPagamento;
+
+}
+
             const produto =
                 encontrarProduto(
                     producao
@@ -1100,121 +1108,142 @@ async function carregarDadosPainel() {
         .reverse();
 
 atualizarCardsPainel();
+producoesOrdenadas =
+    [...producoesFuncionario]
+        .reverse();
+
+atualizarCardsPainel();
+
+mostrarUltimasProducoes();
 
 }
 
 
         /* ==================================================
-           ÚLTIMAS 5
-        ================================================== */
+   ÚLTIMAS 5
+================================================== */
 
-        const ultimasProducoes =
-            producoesOrdenadas
-                .slice(
-                    0,
-                    5
+function mostrarUltimasProducoes() {
+
+    const ultimasProducoes =
+        producoesOrdenadas
+            .slice(
+                0,
+                5
+            );
+
+
+    const areaProducoes =
+        document
+            .getElementById(
+                "ultimas-producoes-lista"
+            );
+
+
+    if (!areaProducoes) {
+
+        return;
+
+    }
+
+
+    areaProducoes.innerHTML = "";
+
+
+    if (
+        ultimasProducoes.length === 0
+    ) {
+
+        areaProducoes.innerHTML = `
+
+            <div class="sem-producoes">
+
+                Nenhuma produção registrada
+                até o momento.
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    ultimasProducoes.forEach(
+        function(producao) {
+
+            const linha =
+                document.createElement(
+                    "div"
                 );
 
 
-        const areaProducoes =
-            document
-                .getElementById(
-                    "ultimas-producoes-lista"
+            linha.className =
+                "linha-tabela";
+
+
+            const valor =
+                calcularPagamento(
+                    producao
                 );
 
 
-        if (
-            ultimasProducoes.length === 0
-        ) {
+            linha.innerHTML = `
 
-            areaProducoes.innerHTML = `
+                <span>
+                    ${
+                        producao.data ||
+                        "--/--"
+                    }
+                </span>
 
-                <div class="sem-producoes">
+                <span>
+                    ${
+                        producao.nomeProduto ||
+                        producao.produto ||
+                        "Produto"
+                    }
+                </span>
 
-                    Nenhuma produção registrada
-                    até o momento.
+                <span>
+                    ${
+                        Number(
+                            producao.quantidade
+                        )
+                        .toLocaleString(
+                            "pt-BR"
+                        )
+                    }
+                    un.
+                </span>
 
-                </div>
+                <strong>
+                    $
+                    ${
+                        valor
+                            .toLocaleString(
+                                "pt-BR",
+                                {
+                                    minimumFractionDigits: 2,
+                                    maximumFractionDigits: 2
+                                }
+                            )
+                    }
+                </strong>
 
             `;
 
-        } else {
 
-
-            ultimasProducoes.forEach(
-                function(producao) {
-
-                    const linha =
-                        document.createElement(
-                            "div"
-                        );
-
-
-                    linha.className =
-                        "linha-tabela";
-
-
-                    const valor =
-                        calcularPagamento(
-                            producao
-                        );
-
-
-                    linha.innerHTML = `
-
-                        <span>
-                            ${
-                                producao.data ||
-                                "--/--"
-                            }
-                        </span>
-
-                        <span>
-                            ${
-                                producao.nomeProduto ||
-                                producao.produto ||
-                                "Produto"
-                            }
-                        </span>
-
-                        <span>
-                            ${
-                                Number(
-                                    producao.quantidade
-                                )
-                                .toLocaleString(
-                                    "pt-BR"
-                                )
-                            }
-                            un.
-                        </span>
-
-                        <strong>
-                            $
-                            ${
-                                valor
-                                    .toLocaleString(
-                                        "pt-BR",
-                                        {
-                                            minimumFractionDigits: 2,
-                                            maximumFractionDigits: 2
-                                        }
-                                    )
-                            }
-                        </strong>
-
-                    `;
-
-
-                    areaProducoes
-                        .appendChild(
-                            linha
-                        );
-
-                }
-            );
+            areaProducoes
+                .appendChild(
+                    linha
+                );
 
         }
+    );
+
+}
 
     carregarDadosPainel();
 
