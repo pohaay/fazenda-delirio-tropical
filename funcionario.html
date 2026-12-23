@@ -699,79 +699,139 @@
         ================================================== */
 
         function estaNaSemanaAtual(
+    dataTexto
+) {
+
+    const data =
+        transformarData(
             dataTexto
-        ) {
-
-            const data =
-                transformarData(
-                    dataTexto
-                );
+        );
 
 
-            if (!data) {
+    if (!data) {
 
-                return false;
+        return false;
 
-            }
-
-
-            const hoje =
-                new Date(
-                    1899,
-                    new Date().getMonth(),
-                    new Date().getDate()
-                );
+    }
 
 
-            const diaSemana =
-                hoje.getDay();
+    /*
+       Usamos a data real de hoje
+       somente para descobrir
+       qual é o dia da semana.
+    */
+
+    const hojeReal =
+        new Date();
 
 
-            const diasDesdeSegunda =
-                diaSemana === 0
-                    ? 6
-                    : diaSemana - 1;
+    const diaSemana =
+        hojeReal.getDay();
 
 
-            const inicioSemana =
-                new Date(
-                    hoje
-                );
+    const diasDesdeSegunda =
+        diaSemana === 0
+            ? 6
+            : diaSemana - 1;
 
 
-            inicioSemana.setDate(
-                hoje.getDate()
-                -
-                diasDesdeSegunda
-            );
+    /*
+       As datas do RP usam o ano 1899.
+    */
+
+    const hoje =
+        new Date(
+            1899,
+            hojeReal.getMonth(),
+            hojeReal.getDate()
+        );
 
 
-            const fimSemana =
-                new Date(
-                    inicioSemana
-                );
+    const inicioSemana =
+        new Date(
+            hoje
+        );
 
 
-            fimSemana.setDate(
-                inicioSemana.getDate()
-                +
-                6
-            );
+    inicioSemana.setDate(
+        hoje.getDate()
+        -
+        diasDesdeSegunda
+    );
 
 
-            return (
-                data >= inicioSemana &&
-                data <= fimSemana
-            );
+    const fimSemana =
+        new Date(
+            inicioSemana
+        );
+
+
+    fimSemana.setDate(
+        inicioSemana.getDate()
+        +
+        6
+    );
+
+
+    return (
+        data >= inicioSemana &&
+        data <= fimSemana
+    );
+
+}
+
+async function obterPagamentos() {
+
+    const {
+        data,
+        error
+    } = await supabaseClient
+        .from("pagamentos")
+        .select(
+            "funcionario_id, valor, status"
+        );
+
+    if (error) {
+
+        console.error(
+            "Erro ao carregar pagamentos:",
+            error
+        );
+
+        return [];
+
+    }
+
+    return (
+        data || []
+    ).map(
+        function(pagamento) {
+
+            return {
+
+                funcionarioId:
+                    pagamento.funcionario_id,
+
+                valor:
+                    Number(
+                        pagamento.valor || 0
+                    ),
+
+                status:
+                    pagamento.status
+
+            };
 
         }
+    );
 
+}
 
         /* ==================================================
    ATUALIZAR CARDS DO PAINEL
 ================================================== */
 
-function atualizarCardsPainel() {
+async function atualizarCardsPainel() {
 
     /* ==================================================
        PRODUÇÃO DA SEMANA
@@ -820,14 +880,41 @@ function atualizarCardsPainel() {
        A RECEBER
     ================================================== */
 
-    const valorAReceber =
-        producoesFuncionario.reduce(
-            function(total, producao) {
+    let valorAReceber = 0;
 
-                return total +
-                    calcularPagamento(
-                        producao
-                    );
+
+    const pagamentos =
+        await obterPagamentos();
+
+
+    const pagamentosFuncionario =
+        pagamentos.filter(
+            function(pagamento) {
+
+                return (
+                    String(
+                        pagamento.funcionarioId
+                    ) ===
+                    String(
+                        funcionarioLogado.id
+                    ) &&
+                    pagamento.status !== "Pago"
+                );
+
+            }
+        );
+
+
+    valorAReceber =
+        pagamentosFuncionario.reduce(
+            function(total, pagamento) {
+
+                return (
+                    total +
+                    Number(
+                        pagamento.valor || 0
+                    )
+                );
 
             },
             0

@@ -269,64 +269,6 @@
         document.getElementById("botao-esqueci");
 
 
-  let funcionarios =
-    JSON.parse(localStorage.getItem("funcionarios") || "[]");
-
-
-/* ==========================================
-   CRIAR USUÁRIO ADMINISTRADOR DE TESTE
-========================================== */
-
-const adminExistente = funcionarios.find(
-    funcionario => funcionario.usuario === "admin"
-);
-
-if (adminExistente) {
-    adminExistente.id = 1;
-    adminExistente.nome = "Eleonor Ashford";
-    adminExistente.senha = "123456";
-    adminExistente.cargo = "Admin";
-    adminExistente.ativo = true;
-} else {
-    funcionarios.push({
-        id: 1,
-        nome: "Eleonor Ashford",
-        usuario: "admin",
-        senha: "123456",
-        cargo: "Admin",
-        ativo: true
-    });
-}
-
-
-/* ==========================================
-   CRIAR FUNCIONÁRIO DE TESTE
-========================================== */
-
-const funcionarioTesteExiste = funcionarios.some(
-    funcionario => funcionario.usuario === "teste"
-);
-
-if (!funcionarioTesteExiste) {
-
-    funcionarios.push({
-        id: 999,
-        nome: "Funcionário Teste",
-        usuario: "teste",
-        senha: "123456",
-        cargo: "Funcionário",
-        ativo: true
-    });
-
-}
-
-
-localStorage.setItem(
-    "funcionarios",
-    JSON.stringify(funcionarios)
-);
-
-
     /* =========================================
        MOSTRAR / OCULTAR SENHA
     ========================================== */

@@ -612,10 +612,16 @@ function obterDataProducao(
 
 
     const texto =
-        String(
-            valor
-        );
+        String(valor).trim();
 
+
+    /*
+       FORMATO:
+       dd/mm/yyyy
+
+       Exemplo:
+       23/12/1899
+    */
 
     const partes =
         texto.split("/");
@@ -628,14 +634,10 @@ function obterDataProducao(
     ) {
 
         const dia =
-            Number(
-                partes[0]
-            );
+            Number(partes[0]);
 
         const mes =
-            Number(
-                partes[1]
-            ) - 1;
+            Number(partes[1]) - 1;
 
 
         const hoje =
@@ -663,10 +665,65 @@ function obterDataProducao(
     }
 
 
-    const data =
-        new Date(
-            valor
+    /*
+       FORMATO:
+       ISO do Supabase
+
+       Exemplo:
+       1899-12-23
+       1899-12-23T00:00:00
+    */
+
+    const correspondencia =
+        texto.match(
+            /^(\d{4})-(\d{2})-(\d{2})/
         );
+
+
+    if (correspondencia) {
+
+        const mes =
+            Number(
+                correspondencia[2]
+            ) - 1;
+
+        const dia =
+            Number(
+                correspondencia[3]
+            );
+
+
+        const hoje =
+            obterHoje();
+
+
+        const data =
+            new Date(
+                hoje.getFullYear(),
+                mes,
+                dia
+            );
+
+
+        data.setHours(
+            0,
+            0,
+            0,
+            0
+        );
+
+
+        return data;
+
+    }
+
+
+    /*
+       Outros formatos de data
+    */
+
+    const data =
+        new Date(valor);
 
 
     if (
@@ -754,25 +811,24 @@ async function obterFuncionarios() {
 async function obterPagamentos() {
 
     const {
-        data,
-        error
-    } =
-        await supabaseClient
-            .from("pagamentos")
-            .select("*")
-            .order(
-                "criado_em",
-                {
-                    ascending: false
-                }
-            );
+        data: pagamentosDB,
+        error: erroPagamentos
+    } = await supabaseClient
+        .from("pagamentos")
+        .select("*")
+        .order(
+            "criado_em",
+            {
+                ascending: false
+            }
+        );
 
 
-    if (error) {
+    if (erroPagamentos) {
 
         console.error(
             "Erro ao carregar pagamentos:",
-            error
+            erroPagamentos
         );
 
         return [];
@@ -780,27 +836,37 @@ async function obterPagamentos() {
     }
 
 
-    const funcionarios =
-        await obterFuncionarios();
+    const {
+        data: funcionariosDB,
+        error: erroFuncionarios
+    } = await supabaseClient
+        .from("funcionarios")
+        .select("id, nome");
 
 
-    return (
-        data || []
-    ).map(
+    if (erroFuncionarios) {
+
+        console.error(
+            "Erro ao carregar funcionários:",
+            erroFuncionarios
+        );
+
+        return [];
+
+    }
+
+
+    return (pagamentosDB || []).map(
         function(pagamento) {
 
             const funcionario =
-                funcionarios.find(
+                (funcionariosDB || []).find(
                     function(item) {
 
-                        return (
-                            String(
-                                item.id
-                            ) ===
+                        return String(item.id) ===
                             String(
                                 pagamento.funcionario_id
-                            )
-                        );
+                            );
 
                     }
                 );
@@ -824,6 +890,20 @@ async function obterPagamentos() {
                         ? funcionario.nome
                         : "Funcionário",
 
+                producaoId:
+                    pagamento.producao_id,
+
+                valor:
+                    Number(
+                        pagamento.valor || 0
+                    ),
+
+                status:
+                    pagamento.status,
+
+                dataPagamento:
+                    pagamento.data_pagamento,
+
                 semana:
                     semana,
 
@@ -835,23 +915,8 @@ async function obterPagamentos() {
                         )
                         : "Período não informado",
 
-                valor:
-                    Number(
-                        pagamento.valor ||
-                        0
-                    ),
-
-                status:
-                    pagamento.status,
-
-                dataPagamento:
-                    pagamento.data_pagamento,
-
                 criadoEm:
-                    pagamento.criado_em,
-
-                producaoId:
-                    pagamento.producao_id
+                    pagamento.criado_em
 
             };
 
@@ -859,6 +924,8 @@ async function obterPagamentos() {
     );
 
 }
+
+
 
 
 
@@ -1449,17 +1516,18 @@ async function mostrarPagamentos() {
 
 
     const pagamentosSemana =
-        pagamentos
-            .filter(
-                function(item) {
+    pagamentos
+        .filter(
+            function(item) {
 
-                    return (
-                        item.semana ===
-                        chaveSemana
-                    );
+                return (
+                    item.semana ===
+                    chaveSemana &&
+                    item.status !== "Pago"
+                );
 
-                }
-            )
+            }
+        )
             .sort(
                 function(a, b) {
 
@@ -1732,9 +1800,11 @@ async function alterarStatus(
     }
 
 
-    await mostrarPagamentos();
+   pagamentos = await obterPagamentos();
 
-    await mostrarHistorico();
+await mostrarPagamentos();
+
+await mostrarHistorico();
 
 }
 
@@ -1769,8 +1839,8 @@ async function mostrarHistorico() {
                 function(item) {
 
                     return (
-                        item.semana !==
-                        chaveAtual
+                        item.status ===
+                        "Pago"
                     );
 
                 }
@@ -1780,11 +1850,13 @@ async function mostrarHistorico() {
 
                     return (
                         new Date(
+                            b.dataPagamento ||
                             b.criadoEm ||
                             0
                         )
                         -
                         new Date(
+                            a.dataPagamento ||
                             a.criadoEm ||
                             0
                         )
@@ -1842,11 +1914,6 @@ async function mostrarHistorico() {
                 "card-pagamento historico";
 
 
-            const statusPago =
-                pagamento.status ===
-                "Pago";
-
-
             card.innerHTML = `
 
                 <div class="identidade-pagamento">
@@ -1865,9 +1932,8 @@ async function mostrarHistorico() {
                         </strong>
 
                         <span>
-                            Semana de
                             ${
-                                pagamento.periodo ||
+                                pagamento.semana ||
                                 "Período não informado"
                             }
                         </span>
@@ -1898,19 +1964,9 @@ async function mostrarHistorico() {
                 <div class="status-pagamento">
 
                     <span
-                        class="${
-                            statusPago
-                                ? "status-pago"
-                                : "status-pendente"
-                        }"
+                        class="status-pago"
                     >
-
-                        ${
-                            statusPago
-                                ? "PAGO"
-                                : "PENDENTE"
-                        }
-
+                        PAGO
                     </span>
 
                 </div>
@@ -1918,29 +1974,11 @@ async function mostrarHistorico() {
 
                 <div class="acao-pagamento">
 
-                    ${
-                        statusPago
-
-                        ?
-
-                        `
-                            <span
-                                class="pagamento-realizado"
-                            >
-                                ✓ Pagamento realizado
-                            </span>
-                        `
-
-                        :
-
-                        `
-                            <span
-                                class="pagamento-pendente-texto"
-                            >
-                                Pagamento pendente
-                            </span>
-                        `
-                    }
+                    <span
+                        class="pagamento-realizado"
+                    >
+                        ✓ Pagamento realizado
+                    </span>
 
                 </div>
 

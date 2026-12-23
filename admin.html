@@ -9,6 +9,9 @@
 
     <link rel="stylesheet" href="css/funcionario.css">
     <link rel="stylesheet" href="css/admin.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+
 </head>
 
 <body class="pagina-admin">
@@ -496,277 +499,240 @@
             ) || [];
 
 
-        const producoes =
-            JSON.parse(
-                localStorage.getItem("producoes")
-            ) || [];
+        async function carregarDadosAdmin() {
+
+    const {
+        data: funcionarios,
+        error: erroFuncionarios
+    } = await supabaseClient
+        .from("funcionarios")
+        .select("*");
+
+    if (erroFuncionarios) {
+        console.error(
+            "Erro ao carregar funcionários:",
+            erroFuncionarios
+        );
+        return;
+    }
 
 
-        const pagamentos =
-            JSON.parse(
-                localStorage.getItem("pagamentos")
-            ) || [];
+    const {
+        data: produtos,
+        error: erroProdutos
+    } = await supabaseClient
+        .from("produtos")
+        .select("*");
+
+    if (erroProdutos) {
+        console.error(
+            "Erro ao carregar produtos:",
+            erroProdutos
+        );
+        return;
+    }
 
 
-        /* =====================================================
-           RESUMO
-        ===================================================== */
+    const {
+        data: producoesSupabase,
+        error: erroProducoes
+    } = await supabaseClient
+        .from("producoes")
+        .select("*")
+        .order("id", {
+            ascending: false
+        });
 
-        const funcionariosAtivos =
-            funcionarios.filter(function(funcionario) {
+    if (erroProducoes) {
+        console.error(
+            "Erro ao carregar produções:",
+            erroProducoes
+        );
+        return;
+    }
+
+
+    const {
+        data: pagamentos,
+        error: erroPagamentos
+    } = await supabaseClient
+        .from("pagamentos")
+        .select("*");
+
+    if (erroPagamentos) {
+        console.error(
+            "Erro ao carregar pagamentos:",
+            erroPagamentos
+        );
+        return;
+    }
+
+
+    const funcionariosAtivos =
+        (funcionarios || []).filter(
+            function(funcionario) {
 
                 return funcionario.ativo !== false;
 
-            });
+            }
+        );
 
 
-        const produtosAtivos =
-            produtos.filter(function(produto) {
+    const produtosAtivos =
+        (produtos || []).filter(
+            function(produto) {
 
                 return produto.ativo !== false;
 
-            });
-
-
-        document.getElementById(
-            "total-funcionarios"
-        ).textContent =
-            funcionariosAtivos.length;
-
-
-        document.getElementById(
-            "total-produtos"
-        ).textContent =
-            produtosAtivos.length;
-
-
-        document.getElementById(
-            "total-producoes"
-        ).textContent =
-            producoes.length;
-
-
-        document.getElementById(
-            "total-pagamentos"
-        ).textContent =
-            pagamentos.length;
-
-
-        /* =====================================================
-           PRODUÇÕES RECENTES
-        ===================================================== */
-
-        const areaAtividades =
-            document.getElementById(
-                "atividades-recentes"
-            );
-
-
-        const producoesRecentes =
-            [...producoes]
-                .reverse()
-                .slice(0, 5);
-
-
-        if (producoesRecentes.length > 0) {
-
-            areaAtividades.innerHTML = "";
-
-
-            producoesRecentes.forEach(
-                function(producao) {
-
-                    const atividade =
-                        document.createElement("div");
-
-
-                    atividade.className =
-                        "atividade-admin";
-
-
-                    atividade.innerHTML = `
-
-                        <div class="atividade-icone">
-                            ♧
-                        </div>
-
-                        <div class="atividade-info">
-
-                            <strong>
-                                ${producao.funcionarioNome || "Funcionário"}
-                            </strong>
-
-                            <span>
-                                registrou
-                                ${producao.quantidade || 0}
-                                ${producao.nomeProduto || producao.produto || "produto"}
-                            </span>
-
-                        </div>
-
-                        <div class="atividade-data">
-                            ${producao.data || ""}
-                        </div>
-
-                    `;
-
-
-                    areaAtividades.appendChild(
-                        atividade
-                    );
-
-                }
-            );
-
-        }
-
-
-    </script>
-
-<script>
-
-    function alternarMenuMobile() {
-
-    const menu =
-        document.querySelector(".menu-lateral");
-
-    const botao =
-        document.getElementById("botao-menu-mobile");
-
-    if (!menu || !botao) {
-        return;
-    }
-
-    const aberto =
-        menu.classList.toggle("menu-mobile-aberto");
-
-    botao.setAttribute(
-        "aria-expanded",
-        aberto ? "true" : "false"
-    );
-
-    botao.textContent =
-        aberto ? "✕" : "☰";
-
-    botao.setAttribute(
-        "aria-label",
-        aberto ? "Fechar menu" : "Abrir menu"
-    );
-}
-
-function alternarMenuMobile() {
-
-    const menu =
-        document.querySelector(".pagina-admin .menu-lateral");
-
-    const botao =
-        document.getElementById("botao-menu-mobile");
-
-    if (!menu || !botao) {
-        return;
-    }
-
-    const aberto =
-        menu.classList.toggle("menu-mobile-aberto");
-
-    botao.setAttribute(
-        "aria-expanded",
-        aberto ? "true" : "false"
-    );
-
-    botao.textContent =
-        aberto ? "✕" : "☰";
-
-    botao.setAttribute(
-        "aria-label",
-        aberto ? "Fechar menu" : "Abrir menu"
-    );
-}
-
-function alternarMenuEncomendas() {
-
-    const submenu =
-        document.getElementById(
-            "submenu-encomendas"
-        );
-
-    const botao =
-        document.getElementById(
-            "botao-menu-encomendas"
-        );
-
-    if (!submenu || !botao) {
-        return;
-    }
-
-    submenu.classList.toggle("aberto");
-
-    botao.classList.toggle("aberto");
-
-}
-
-
-/* =========================================================
-   ABRIR AUTOMATICAMENTE QUANDO ESTIVER EM UMA PÁGINA
-   DE ENCOMENDAS
-========================================================= */
-
-const paginaAtual =
-    window.location.pathname
-        .split("/")
-        .pop();
-
-
-if (
-    paginaAtual === "nova-encomenda.html" ||
-    paginaAtual === "encomendas.html"
-) {
-
-    const submenu =
-        document.getElementById(
-            "submenu-encomendas"
-        );
-
-    const botao =
-        document.getElementById(
-            "botao-menu-encomendas"
-        );
-
-
-    if (submenu) {
-        submenu.classList.add("aberto");
-    }
-
-
-    if (botao) {
-        botao.classList.add("aberto");
-    }
-
-
-    /* Marca a página atual */
-
-    const links =
-        document.querySelectorAll(
-            ".item-submenu"
-        );
-
-
-    links.forEach(
-        function(link) {
-
-            const href =
-                link.getAttribute("href");
-
-            if (href === paginaAtual) {
-
-                link.classList.add("ativo");
-
             }
+        );
+
+
+    document.getElementById(
+        "total-funcionarios"
+    ).textContent =
+        funcionariosAtivos.length;
+
+
+    document.getElementById(
+        "total-produtos"
+    ).textContent =
+        produtosAtivos.length;
+
+
+    document.getElementById(
+        "total-producoes"
+    ).textContent =
+        (producoesSupabase || []).length;
+
+
+    document.getElementById(
+        "total-pagamentos"
+    ).textContent =
+        (pagamentos || []).length;
+
+
+    const areaAtividades =
+        document.getElementById(
+            "atividades-recentes"
+        );
+
+
+    const producoesRecentes =
+        (producoesSupabase || [])
+            .slice(0, 5);
+
+
+    if (
+        producoesRecentes.length === 0
+    ) {
+
+        return;
+
+    }
+
+
+    areaAtividades.innerHTML = "";
+
+
+    producoesRecentes.forEach(
+        function(producao) {
+
+            const funcionario =
+                (funcionarios || []).find(
+                    function(item) {
+
+                        return String(item.id) ===
+                            String(
+                                producao.funcionario_id
+                            );
+
+                    }
+                );
+
+
+            const produto =
+                (produtos || []).find(
+                    function(item) {
+
+                        return String(item.id) ===
+                            String(
+                                producao.produto_id
+                            );
+
+                    }
+                );
+
+
+            const atividade =
+                document.createElement(
+                    "div"
+                );
+
+
+            atividade.className =
+                "atividade-admin";
+
+
+         const data =
+    producao.data_rp
+        ? String(producao.data_rp)
+            .split("T")[0]
+            .split("-")
+            .reverse()
+            .join("/")
+        : "";
+
+
+            atividade.innerHTML = `
+
+                <div class="atividade-icone">
+                    ♧
+                </div>
+
+                <div class="atividade-info">
+
+                    <strong>
+                        ${
+                            funcionario
+                                ? funcionario.nome
+                                : "Funcionário"
+                        }
+                    </strong>
+
+                    <span>
+                        registrou
+                        ${
+                            producao.quantidade || 0
+                        }
+                        ${
+                            produto
+                                ? produto.nome
+                                : "produto"
+                        }
+                    </span>
+
+                </div>
+
+                <div class="atividade-data">
+                    ${data}
+                </div>
+
+            `;
+
+
+            areaAtividades.appendChild(
+                atividade
+            );
 
         }
     );
 
 }
+
+
+carregarDadosAdmin();
+       
 
 </script>
 

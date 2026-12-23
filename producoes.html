@@ -568,7 +568,7 @@ alternarMenuEncomendasInicial();
            CARREGAR DADOS
         ========================== */
 
-        async function carregarDados() {
+async function carregarDados() {
 
     const { data: producoesSupabase, error: erroProducoes } =
         await supabaseClient
@@ -589,8 +589,6 @@ alternarMenuEncomendasInicial();
         return;
     }
 
-    producoes = producoesSupabase || [];
-
 
     const { data: produtosSupabase, error: erroProdutos } =
         await supabaseClient
@@ -606,8 +604,6 @@ alternarMenuEncomendasInicial();
 
         return;
     }
-
-    produtos = produtosSupabase || [];
 
 
     const { data: funcionariosSupabase, error: erroFuncionarios } =
@@ -625,7 +621,193 @@ alternarMenuEncomendasInicial();
         return;
     }
 
-    funcionarios = funcionariosSupabase || [];
+
+    funcionarios =
+        funcionariosSupabase || [];
+
+
+    produtos =
+        (produtosSupabase || [])
+            .map(
+                function(produto) {
+
+                    return {
+
+                        id:
+                            produto.id,
+
+                        nome:
+                            produto.nome,
+
+                        tipo:
+                            produto.tipo,
+
+                        ativo:
+                            produto.ativo,
+
+
+                        venda: {
+
+                            quantidade:
+                                Number(
+                                    produto.quantidade_venda ||
+                                    0
+                                ),
+
+                            valor:
+                                Number(
+                                    produto.valor_venda ||
+                                    0
+                                )
+
+                        },
+
+
+                        pagamentoFuncionario: {
+
+                            quantidade:
+                                Number(
+                                    produto.quantidade_pagamento_funcionario ||
+                                    0
+                                ),
+
+                            valor:
+                                Number(
+                                    produto.valor_pagamento_funcionario ||
+                                    0
+                                )
+
+                        },
+
+
+                        valorVenda:
+                            Number(
+                                produto.valor_venda ||
+                                0
+                            ),
+
+                        quantidadeVenda:
+                            Number(
+                                produto.quantidade_venda ||
+                                0
+                            ),
+
+                        valorPagamentoFuncionario:
+                            Number(
+                                produto.valor_pagamento_funcionario ||
+                                0
+                            ),
+
+                        quantidadePagamentoFuncionario:
+                            Number(
+                                produto.quantidade_pagamento_funcionario ||
+                                0
+                            )
+
+                    };
+
+                }
+            );
+
+
+    producoes =
+        (producoesSupabase || [])
+            .map(
+                function(producao) {
+
+                    const funcionario =
+                        funcionarios.find(
+                            function(item) {
+
+                                return (
+                                    String(item.id) ===
+                                    String(
+                                        producao.funcionario_id
+                                    )
+                                );
+
+                            }
+                        );
+
+
+                    const produto =
+                        produtos.find(
+                            function(item) {
+
+                                return (
+                                    String(item.id) ===
+                                    String(
+                                        producao.produto_id
+                                    )
+                                );
+
+                            }
+                        );
+
+
+                    return {
+
+                        id:
+                            producao.id,
+
+
+                        funcionarioId:
+                            producao.funcionario_id,
+
+                        funcionarioNome:
+                            funcionario
+                                ? funcionario.nome
+                                : "Funcionário",
+
+
+                        produtoId:
+                            producao.produto_id,
+
+                        nomeProduto:
+                            produto
+                                ? produto.nome
+                                : "Produto",
+
+
+                        quantidade:
+                            Number(
+                                producao.quantidade ||
+                                0
+                            ),
+
+
+                        data:
+                            producao.data_rp,
+
+
+                        criadoEm:
+                            producao.criado_em,
+
+
+                        imagemComprovante:
+                            producao.comprovante_url,
+
+
+                        valorFuncionario:
+                            producao.valor_pagamento !== null &&
+                            producao.valor_pagamento !== undefined
+                                ? Number(
+                                    producao.valor_pagamento
+                                )
+                                : undefined,
+
+
+                        distribuicoes:
+                            Array.isArray(
+                                producao.distribuidores
+                            )
+                                ? producao.distribuidores
+                                : []
+
+                    };
+
+                }
+            );
 
 
     preencherFiltros();
@@ -2536,11 +2718,17 @@ const dataFormatada =
                         </span>
 
                         <strong>
-                            ${
-                               data
-    ? String(data)
-    : "Não informada"
-                            }
+                           ${
+    data
+        ? data.toLocaleDateString(
+            "pt-BR",
+            {
+                day: "2-digit",
+                month: "2-digit"
+            }
+        )
+        : "Não informada"
+}
                         </strong>
 
                     </div>
@@ -2950,38 +3138,7 @@ function abrirComprovante(
            ATUALIZAÇÃO AUTOMÁTICA
         ========================== */
 
-        setInterval(
-            function () {
-
-                const novasProducoes =
-                    JSON.parse(
-                        localStorage.getItem(
-                            "producoes"
-                        ) || "[]"
-                    );
-
-
-                if (
-                    JSON.stringify(
-                        novasProducoes
-                    ) !==
-                    JSON.stringify(
-                        producoes
-                    )
-                ) {
-
-                    producoes =
-                        novasProducoes;
-
-                    preencherFiltros();
-
-                    renderizar();
-
-                }
-
-            },
-            2000
-        );
+        
 
     </script>
 

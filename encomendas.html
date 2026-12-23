@@ -29,6 +29,9 @@
         href="css/encomendas.css"
     >
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+
 </head>
 
 
@@ -498,7 +501,6 @@ if (
 }
 
 
-
 /* =========================================================
    NOME DO ADMIN
 ========================================================= */
@@ -516,7 +518,6 @@ if (
 }
 
 
-
 /* =========================================================
    MENU DE ENCOMENDAS
 ========================================================= */
@@ -528,12 +529,10 @@ function alternarMenuEncomendas() {
             "submenu-encomendas"
         );
 
-
     const botao =
         document.getElementById(
             "botao-menu-encomendas"
         );
-
 
     if (
         !submenu ||
@@ -544,11 +543,9 @@ function alternarMenuEncomendas() {
 
     }
 
-
     submenu.classList.toggle(
         "aberto"
     );
-
 
     botao.classList.toggle(
         "aberto"
@@ -557,40 +554,23 @@ function alternarMenuEncomendas() {
 }
 
 
-
-/* =========================================================
-   ABRIR SUBMENU AUTOMATICAMENTE
-========================================================= */
-
 const submenu =
     document.getElementById(
         "submenu-encomendas"
     );
-
 
 const botaoMenu =
     document.getElementById(
         "botao-menu-encomendas"
     );
 
-
 if (submenu) {
-
-    submenu.classList.add(
-        "aberto"
-    );
-
+    submenu.classList.add("aberto");
 }
-
 
 if (botaoMenu) {
-
-    botaoMenu.classList.add(
-        "aberto"
-    );
-
+    botaoMenu.classList.add("aberto");
 }
-
 
 
 /* =========================================================
@@ -602,42 +582,35 @@ const listaEmProducao =
         "lista-em-producao"
     );
 
-
 const listaProntas =
     document.getElementById(
         "lista-prontas"
     );
-
 
 const listaEntregues =
     document.getElementById(
         "lista-entregues"
     );
 
-
 const vazioProducao =
     document.getElementById(
         "vazio-producao"
     );
-
 
 const vazioProntas =
     document.getElementById(
         "vazio-prontas"
     );
 
-
 const vazioEntregues =
     document.getElementById(
         "vazio-entregues"
     );
 
-
 const contadorProducao =
     document.getElementById(
         "contador-producao"
     );
-
 
 const contadorProntas =
     document.getElementById(
@@ -645,25 +618,401 @@ const contadorProntas =
     );
 
 
-
 /* =========================================================
-   CARREGAR ENCOMENDAS
+   CARREGAR DADOS DO SUPABASE
 ========================================================= */
 
-function carregarEncomendas() {
+async function carregarEncomendas() {
 
+    /* ==========================================
+       BUSCAR ENCOMENDAS
+    ========================================== */
+
+    const {
+        data: encomendasDB,
+        error: erroEncomendas
+    } = await supabaseClient
+        .from("encomendas")
+        .select("*")
+        .order(
+            "numero",
+            {
+                ascending: true
+            }
+        );
+
+
+    if (erroEncomendas) {
+
+        console.error(
+            "Erro ao carregar encomendas:",
+            erroEncomendas
+        );
+
+        mostrarErroMural();
+
+        return;
+
+    }
+
+
+    /* ==========================================
+       BUSCAR ITENS DAS ENCOMENDAS
+    ========================================== */
+
+    const {
+        data: itensDB,
+        error: erroItens
+    } = await supabaseClient
+        .from("encomenda_itens")
+        .select("*");
+
+
+    if (erroItens) {
+
+        console.error(
+            "Erro ao carregar itens das encomendas:",
+            erroItens
+        );
+
+        mostrarErroMural();
+
+        return;
+
+    }
+
+
+    /* ==========================================
+       BUSCAR PRODUTOS
+    ========================================== */
+
+    const {
+        data: produtosDB,
+        error: erroProdutos
+    } = await supabaseClient
+        .from("produtos")
+        .select("id, nome");
+
+
+    if (erroProdutos) {
+
+        console.error(
+            "Erro ao carregar produtos:",
+            erroProdutos
+        );
+
+        mostrarErroMural();
+
+        return;
+
+    }
+
+
+    /* ==========================================
+       BUSCAR PRODUÇÕES
+    ========================================== */
+
+    const {
+        data: producoesDB,
+        error: erroProducoes
+    } = await supabaseClient
+        .from("producoes")
+        .select("*")
+        .order(
+            "id",
+            {
+                ascending: true
+            }
+        );
+
+
+    if (erroProducoes) {
+
+        console.error(
+            "Erro ao carregar produções:",
+            erroProducoes
+        );
+
+        mostrarErroMural();
+
+        return;
+
+    }
+
+
+    /* ==========================================
+       MONTA AS ENCOMENDAS
+    ========================================== */
 
     const encomendas =
-        JSON.parse(
-            localStorage.getItem(
-                "encomendas"
-            )
-        ) || [];
+        (encomendasDB || []).map(
+            function(encomenda) {
+
+                const itens =
+                    (itensDB || [])
+                        .filter(
+                            function(item) {
+
+                                return (
+                                    String(
+                                        item.encomenda_id
+                                    ) ===
+                                    String(
+                                        encomenda.id
+                                    )
+                                );
+
+                            }
+                        )
+                        .map(
+                            function(item) {
+
+                                const produto =
+                                    (produtosDB || [])
+                                        .find(
+                                            function(produto) {
+
+                                                return (
+                                                    String(
+                                                        produto.id
+                                                    ) ===
+                                                    String(
+                                                        item.produto_id
+                                                    )
+                                                );
+
+                                            }
+                                        );
 
 
-    /*
-        Limpa o mural antes de reconstruir.
-    */
+                                return {
+
+                                    produtoId:
+                                        item.produto_id,
+
+                                    produto:
+                                        produto
+                                            ? produto.nome
+                                            : "Produto",
+
+                                    solicitado:
+                                        Number(
+                                            item.quantidade || 0
+                                        ),
+
+                                    quantidade:
+                                        Number(
+                                            item.quantidade || 0
+                                        ),
+
+                                    produzido:
+                                        0
+
+                                };
+
+                            }
+                        );
+
+
+                return {
+
+                    id:
+                        encomenda.id,
+
+                    numero:
+                        encomenda.numero,
+
+                    cliente:
+                        encomenda.cliente,
+
+                    produtos:
+                        itens,
+
+                    observacao:
+                        encomenda.observacao,
+
+                    status:
+                        encomenda.status,
+
+                    dataCriacao:
+                        encomenda.data_criacao,
+
+                    criadoPor:
+                        encomenda.criado_por,
+
+                    entreguePor:
+                        null,
+
+                    dataEntrega:
+                        null
+
+                };
+
+            }
+        );
+
+
+    /* ==========================================
+       DISTRIBUI AS PRODUÇÕES
+       ENTRE AS ENCOMENDAS
+    ========================================== */
+
+    const quantidadeDisponivel = {};
+
+
+    (producoesDB || []).forEach(
+        function(producao) {
+
+            const produtoId =
+                String(
+                    producao.produto_id
+                );
+
+            const quantidade =
+                Number(
+                    producao.quantidade || 0
+                );
+
+
+            if (
+                !quantidadeDisponivel[
+                    produtoId
+                ]
+            ) {
+
+                quantidadeDisponivel[
+                    produtoId
+                ] = 0;
+
+            }
+
+
+            quantidadeDisponivel[
+                produtoId
+            ] += quantidade;
+
+        }
+    );
+
+
+    encomendas.forEach(
+        function(encomenda) {
+
+            if (
+                encomenda.status ===
+                "Entregue"
+            ) {
+
+                return;
+
+            }
+
+
+            encomenda.produtos.forEach(
+                function(item) {
+
+                    const produtoId =
+                        String(
+                            item.produtoId
+                        );
+
+
+                    const disponivel =
+                        Number(
+                            quantidadeDisponivel[
+                                produtoId
+                            ] || 0
+                        );
+
+
+                    const solicitado =
+                        Number(
+                            item.solicitado ||
+                            item.quantidade ||
+                            0
+                        );
+
+
+                    const produzido =
+                        Math.min(
+                            disponivel,
+                            solicitado
+                        );
+
+
+                    item.produzido =
+                        produzido;
+
+
+                    quantidadeDisponivel[
+                        produtoId
+                    ] =
+                        disponivel -
+                        produzido;
+
+                }
+            );
+
+        }
+    );
+
+
+    /* ==========================================
+       ATUALIZA STATUS
+    ========================================== */
+
+    encomendas.forEach(
+        function(encomenda) {
+
+            if (
+                encomenda.status ===
+                "Entregue"
+            ) {
+
+                return;
+
+            }
+
+
+            const completa =
+                encomenda.produtos.length > 0 &&
+                encomenda.produtos.every(
+                    function(item) {
+
+                        return (
+                            Number(
+                                item.produzido || 0
+                            ) >=
+                            Number(
+                                item.solicitado ||
+                                item.quantidade ||
+                                0
+                            )
+                        );
+
+                    }
+                );
+
+
+            if (completa) {
+
+                encomenda.status =
+                    "Pronto para entrega";
+
+            } else {
+
+                encomenda.status =
+                    "Em produção";
+
+            }
+
+        }
+    );
+
+
+    /* ==========================================
+       LIMPA O MURAL
+    ========================================== */
 
     listaEmProducao.innerHTML =
         "";
@@ -675,9 +1024,9 @@ function carregarEncomendas() {
         "";
 
 
-    /*
-        Separa as encomendas.
-    */
+    /* ==========================================
+       SEPARA AS ENCOMENDAS
+    ========================================== */
 
     const emProducao =
         encomendas.filter(
@@ -686,7 +1035,6 @@ function carregarEncomendas() {
                 return (
                     encomenda.status !==
                         "Pronto para entrega" &&
-
                     encomenda.status !==
                         "Entregue"
                 );
@@ -721,33 +1069,30 @@ function carregarEncomendas() {
         );
 
 
-    /*
-        Contadores.
-    */
+    /* ==========================================
+       CONTADORES
+    ========================================== */
 
     contadorProducao.textContent =
         emProducao.length;
-
 
     contadorProntas.textContent =
         prontas.length;
 
 
-    /*
-        Estado vazio.
-    */
+    /* ==========================================
+       ESTADOS VAZIOS
+    ========================================== */
 
     vazioProducao.style.display =
         emProducao.length === 0
             ? "flex"
             : "none";
 
-
     vazioProntas.style.display =
         prontas.length === 0
             ? "flex"
             : "none";
-
 
     vazioEntregues.style.display =
         entregues.length === 0
@@ -755,9 +1100,9 @@ function carregarEncomendas() {
             : "none";
 
 
-    /*
-        Cria os cards.
-    */
+    /* ==========================================
+       CARDS
+    ========================================== */
 
     emProducao.forEach(
         function(encomenda) {
@@ -787,9 +1132,211 @@ function carregarEncomendas() {
     );
 
 
-    /*
-        Histórico mais recente primeiro.
-    */
+    entregues
+        .slice()
+        .reverse()
+        .forEach(
+            function(encomenda) {
+
+                listaEntregues.appendChild(
+                    criarCardEntregue(
+                        encomenda
+                    )
+                );
+
+            }
+        );
+
+}
+
+
+/* =========================================================
+   SOMAR PRODUÇÃO DESTINADA A UM ITEM
+========================================================= */
+
+function calcularProduzidoDoItem(
+    numeroEncomenda,
+    produtoId,
+    producoes
+) {
+
+    let total =
+        0;
+
+
+    producoes.forEach(
+        function(producao) {
+
+            if (
+                String(
+                    producao.produto_id
+                ) !== String(
+                    produtoId
+                )
+            ) {
+
+                return;
+
+            }
+
+
+            const distribuicoes =
+                Array.isArray(
+                    producao.distribuidores
+                )
+                    ? producao.distribuidores
+                    : [];
+
+
+            distribuicoes.forEach(
+                function(distribuicao) {
+
+                    const numero =
+                        distribuicao.numero ||
+                        distribuicao.encomendaNumero;
+
+
+                    if (
+                        String(numero) ===
+                        String(numeroEncomenda)
+                    ) {
+
+                        total += Number(
+                            distribuicao.quantidade ||
+                            0
+                        );
+
+                    }
+
+                }
+            );
+
+        }
+    );
+
+
+    return total;
+
+}
+
+
+/* =========================================================
+   PREPARAR MURAL
+========================================================= */
+
+function renderizarMural(
+    encomendas
+) {
+
+    listaEmProducao.innerHTML = "";
+    listaProntas.innerHTML = "";
+    listaEntregues.innerHTML = "";
+
+
+    const emProducao = [];
+    const prontas = [];
+    const entregues = [];
+
+
+    encomendas.forEach(
+        function(encomenda) {
+
+            const completa =
+                encomenda.produtos.length > 0 &&
+                encomenda.produtos.every(
+                    function(item) {
+
+                        return Number(
+                            item.produzido || 0
+                        ) >= Number(
+                            item.solicitado || 0
+                        );
+
+                    }
+                );
+
+
+            if (
+                encomenda.status === "Entregue"
+            ) {
+
+                entregues.push(
+                    encomenda
+                );
+
+                return;
+
+            }
+
+
+            if (completa) {
+
+                prontas.push(
+                    encomenda
+                );
+
+            } else {
+
+                emProducao.push(
+                    encomenda
+                );
+
+            }
+
+        }
+    );
+
+
+    contadorProducao.textContent =
+        emProducao.length;
+
+    contadorProntas.textContent =
+        prontas.length;
+
+
+    vazioProducao.style.display =
+        emProducao.length === 0
+            ? "flex"
+            : "none";
+
+    vazioProntas.style.display =
+        prontas.length === 0
+            ? "flex"
+            : "none";
+
+    vazioEntregues.style.display =
+        entregues.length === 0
+            ? "flex"
+            : "none";
+
+
+    emProducao.forEach(
+        function(encomenda) {
+
+            listaEmProducao.appendChild(
+                criarCardEncomenda(
+                    encomenda,
+                    false
+                )
+            );
+
+        }
+    );
+
+
+    prontas.forEach(
+        function(encomenda) {
+
+            listaProntas.appendChild(
+                criarCardEncomenda(
+                    encomenda,
+                    true
+                )
+            );
+
+        }
+    );
+
 
     entregues
         .slice()
@@ -807,6 +1354,23 @@ function carregarEncomendas() {
         );
 
 }
+
+
+function mostrarErroMural() {
+
+    listaEmProducao.innerHTML = "";
+    listaProntas.innerHTML = "";
+    listaEntregues.innerHTML = "";
+
+    contadorProducao.textContent = "0";
+    contadorProntas.textContent = "0";
+
+    vazioProducao.style.display = "flex";
+    vazioProntas.style.display = "flex";
+    vazioEntregues.style.display = "flex";
+
+}
+
 
 
 
@@ -890,8 +1454,6 @@ function calcularProgresso(
 
 }
 
-
-
 /* =========================================================
    CRIAR CARD DA ENCOMENDA
 ========================================================= */
@@ -901,20 +1463,14 @@ function criarCardEncomenda(
     pronta
 ) {
 
-
     const card =
         document.createElement(
             "article"
         );
 
-
     card.className =
         "card-encomenda";
 
-
-    /*
-        Número.
-    */
 
     const numero =
         String(
@@ -925,22 +1481,13 @@ function criarCardEncomenda(
         );
 
 
-    /*
-        Progresso.
-    */
-
     const progresso =
         calcularProgresso(
             encomenda
         );
 
 
-    /*
-        Produtos.
-    */
-
-    let produtosHTML =
-        "";
+    let produtosHTML = "";
 
 
     if (
@@ -952,21 +1499,15 @@ function criarCardEncomenda(
         encomenda.produtos.forEach(
             function(item) {
 
-
                 const solicitado =
                     Number(
-                        item.solicitado ||
-                        item.quantidade ||
-                        0
+                        item.solicitado || 0
                     );
-
 
                 const produzido =
                     Number(
-                        item.produzido ||
-                        0
+                        item.produzido || 0
                     );
-
 
                 const percentualProduto =
                     solicitado > 0
@@ -980,7 +1521,6 @@ function criarCardEncomenda(
                             )
                         )
                         : 0;
-
 
                 const completo =
                     percentualProduto >= 100;
@@ -997,8 +1537,7 @@ function criarCardEncomenda(
                             </span>
 
                             <span
-                                class="produto-quantidade
-                                ${completo ? "completo" : ""}"
+                                class="produto-quantidade ${completo ? "completo" : ""}"
                             >
                                 ${produzido.toLocaleString("pt-BR")}
                                 /
@@ -1006,7 +1545,6 @@ function criarCardEncomenda(
                             </span>
 
                         </div>
-
 
                         <div class="barra-produto">
 
@@ -1027,27 +1565,19 @@ function criarCardEncomenda(
     }
 
 
-    /*
-        Conteúdo especial para encomenda pronta.
-    */
-
     const rodape =
         pronta
-
             ? `
 
                 <div class="card-pronto">
 
-                    <span>
-                        ✓
-                    </span>
+                    <span>✓</span>
 
                     <strong>
                         PRODUÇÃO CONCLUÍDA
                     </strong>
 
                 </div>
-
 
                 <button
                     type="button"
@@ -1058,7 +1588,6 @@ function criarCardEncomenda(
                 </button>
 
             `
-
             : `
 
                 <div class="progresso-geral">
@@ -1072,7 +1601,6 @@ function criarCardEncomenda(
                     </strong>
 
                 </div>
-
 
                 <div class="barra-geral">
 
@@ -1097,11 +1625,16 @@ function criarCardEncomenda(
                 </span>
 
                 <span class="data-encomenda">
-                    ${encomenda.dataCriacao || ""}
+                   ${encomenda.dataCriacao
+    ? String(encomenda.dataCriacao)
+        .replace(
+            /^(\d{4})-(\d{2})-(\d{2}).*/,
+            "$3/$2/1899"
+        )
+    : ""}
                 </span>
 
             </div>
-
 
             <span
                 class="
@@ -1109,13 +1642,7 @@ function criarCardEncomenda(
                     ${pronta ? "status-pronta" : "status-producao"}
                 "
             >
-
-                ${
-                    pronta
-                        ? "PRONTA"
-                        : "EM PRODUÇÃO"
-                }
-
+                ${pronta ? "PRONTA" : "EM PRODUÇÃO"}
             </span>
 
         </div>
@@ -1135,47 +1662,32 @@ function criarCardEncomenda(
 
 
         <div class="produtos-card">
-
             ${produtosHTML}
-
         </div>
 
 
         ${
             encomenda.observacao
                 ? `
-
                     <div class="observacao-encomenda">
-
-                        <span>
-                            OBSERVAÇÃO
-                        </span>
-
-                        <p>
-                            ${encomenda.observacao}
-                        </p>
-
+                        <span>OBSERVAÇÃO</span>
+                        <p>${encomenda.observacao}</p>
                     </div>
-
                 `
                 : ""
         }
 
 
         <div class="rodape-card">
-
             ${rodape}
-
         </div>
 
 
         <div class="criado-por">
-
             Registrada por:
             <strong>
                 ${encomenda.criadoPor || "Administrador"}
             </strong>
-
         </div>
 
     `;
@@ -1186,7 +1698,6 @@ function criarCardEncomenda(
 }
 
 
-
 /* =========================================================
    CARD DE ENTREGUE
 ========================================================= */
@@ -1195,12 +1706,10 @@ function criarCardEntregue(
     encomenda
 ) {
 
-
     const card =
         document.createElement(
             "article"
         );
-
 
     card.className =
         "card-entregue";
@@ -1218,13 +1727,8 @@ function criarCardEntregue(
     card.innerHTML = `
 
         <div class="entregue-numero">
-
-            <span>
-                #${numero}
-            </span>
-
+            <span>#${numero}</span>
         </div>
-
 
         <div class="entregue-info">
 
@@ -1238,25 +1742,22 @@ function criarCardEntregue(
             </span>
 
             <span>
-                Entregue em
-                ${encomenda.dataEntrega || "—"}
+                Status: Entregue
             </span>
 
         </div>
-
 
         <div class="entregue-por">
 
             <span>
-                ENTREGUE POR
+                ENTREGUE
             </span>
 
             <strong>
-                ${encomenda.entreguePor || "—"}
+                ✓
             </strong>
 
         </div>
-
 
         <div class="selo-entregue">
             ENTREGUE
@@ -1270,54 +1771,46 @@ function criarCardEntregue(
 }
 
 
-
 /* =========================================================
    MARCAR COMO ENTREGUE
 ========================================================= */
 
-function marcarComoEntregue(
+async function marcarComoEntregue(
     id
 ) {
-
 
     const confirmar =
         confirm(
             "Deseja marcar esta encomenda como entregue?"
         );
 
-
     if (!confirmar) {
-
         return;
-
     }
 
 
-    const encomendas =
-        JSON.parse(
-            localStorage.getItem(
-                "encomendas"
-            )
-        ) || [];
-
-
-    const encomenda =
-        encomendas.find(
-            function(item) {
-
-                return (
-                    String(item.id) ===
-                    String(id)
-                );
-
-            }
+    const {
+        error
+    } = await supabaseClient
+        .from("encomendas")
+        .update({
+            status: "Entregue"
+        })
+        .eq(
+            "id",
+            id
         );
 
 
-    if (!encomenda) {
+    if (error) {
+
+        console.error(
+            "Erro ao marcar encomenda como entregue:",
+            error
+        );
 
         alert(
-            "Encomenda não encontrada."
+            "Não foi possível marcar a encomenda como entregue."
         );
 
         return;
@@ -1325,94 +1818,21 @@ function marcarComoEntregue(
     }
 
 
-    /*
-        Data do RP.
-    */
-
-    const agora =
-        new Date();
-
-
-    const dataEntrega =
-
-        agora
-            .getDate()
-            .toString()
-            .padStart(2, "0")
-
-        +
-
-        "/"
-
-        +
-
-        (
-            agora.getMonth() + 1
-        )
-            .toString()
-            .padStart(2, "0")
-
-        +
-
-        "/1899";
-
-
-    /*
-        Atualiza a encomenda.
-    */
-
-    encomenda.status =
-        "Entregue";
-
-
-    encomenda.entreguePor =
-        funcionarioLogado.nome ||
-        "Administrador";
-
-
-    encomenda.dataEntrega =
-        dataEntrega;
-
-
-    /*
-        Salva.
-    */
-
-    localStorage.setItem(
-        "encomendas",
-        JSON.stringify(
-            encomendas
-        )
-    );
-
-
-    /*
-        Recarrega o mural.
-    */
-
-    carregarEncomendas();
+    await carregarEncomendas();
 
 }
 
 
-
 /* =========================================================
-   ATUALIZAÇÃO AUTOMÁTICA
+   INICIAR
 ========================================================= */
 
 carregarEncomendas();
 
 
-/*
-    Atualiza o mural periodicamente.
-
-    Isso permite que, se uma produção for registrada
-    em outra aba, o mural perceba a alteração.
-*/
-
 setInterval(
     carregarEncomendas,
-    2000
+    5000
 );
 
 

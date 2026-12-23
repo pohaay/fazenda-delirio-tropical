@@ -300,6 +300,9 @@
 </div>
 
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+
 <script>
 
 /* =========================================================
@@ -435,14 +438,36 @@ const mensagemEncomenda =
    CARREGAR PRODUTOS
 ========================================================= */
 
-function obterProdutosDisponiveis() {
+async function obterProdutosDisponiveis() {
 
-    const produtos =
-        JSON.parse(
-            localStorage.getItem("produtos")
-        ) || [];
+    const {
+        data: produtosDB,
+        error
+    } = await supabaseClient
+        .from("produtos")
+        .select("id, nome, ativo")
+        .order("id");
 
-    return produtos.filter(
+
+    if (error) {
+
+        console.error(
+            "Erro ao carregar produtos:",
+            error
+        );
+
+        mensagemProdutos.textContent =
+            "Não foi possível carregar os produtos.";
+
+        mensagemProdutos.className =
+            "mensagem-produtos erro";
+
+        return [];
+
+    }
+
+
+    return (produtosDB || []).filter(
         function(produto) {
 
             return produto.ativo !== false;
@@ -451,6 +476,7 @@ function obterProdutosDisponiveis() {
     );
 
 }
+
 
 
 /* =========================================================
@@ -481,10 +507,10 @@ function obterProdutosSelecionados() {
    CRIAR LINHA DE PRODUTO
 ========================================================= */
 
-function adicionarProduto() {
+async function adicionarProduto() {
 
     const produtos =
-        obterProdutosDisponiveis();
+        await obterProdutosDisponiveis();
 
     if (produtos.length === 0) {
 
@@ -646,10 +672,10 @@ function adicionarProduto() {
    ATUALIZAR SELECTS
 ========================================================= */
 
-function atualizarSelects() {
+async function atualizarSelects() {
 
     const produtos =
-        obterProdutosDisponiveis();
+        await obterProdutosDisponiveis();
 
     const linhas =
         listaProdutos.querySelectorAll(
@@ -778,7 +804,7 @@ botaoAdicionarProduto.addEventListener(
 
 formEncomenda.addEventListener(
     "submit",
-    function(event) {
+    async function(event) {
 
         event.preventDefault();
 
@@ -836,7 +862,7 @@ formEncomenda.addEventListener(
 
 
         const produtos =
-            obterProdutosDisponiveis();
+            await obterProdutosDisponiveis();
 
 
         const itens =
@@ -863,7 +889,6 @@ formEncomenda.addEventListener(
 
                 const produtoId =
                     select.value;
-
 
                 const quantidade =
                     Number(
@@ -908,33 +933,13 @@ formEncomenda.addEventListener(
                 }
 
 
-                /*
-                    IMPORTANTE:
-
-                    "solicitado" = quantidade pedida pelo cliente.
-
-                    "produzido" = quantidade já produzida
-                    para esta encomenda.
-
-                    O funcionário NÃO preenche "produzido".
-                    Ele começa em 0 e será atualizado
-                    automaticamente quando uma produção
-                    for registrada.
-                */
-
                 itens.push({
 
-                    produtoId:
+                    produto_id:
                         produto.id,
 
-                    produto:
-                        produto.nome,
-
-                    solicitado:
-                        quantidade,
-
-                    produzido:
-                        0
+                    quantidade:
+                        quantidade
 
                 });
 
@@ -969,108 +974,167 @@ formEncomenda.addEventListener(
 
 
         /* =============================================
-           BUSCAR ENCOMENDAS EXISTENTES
+           BUSCAR PRÓXIMO NÚMERO DA ENCOMENDA
         ============================================= */
 
-        const encomendas =
-            JSON.parse(
-                localStorage.getItem("encomendas")
-            ) || [];
+        const {
+            data: ultimaEncomenda,
+            error: erroUltimaEncomenda
+        } = await supabaseClient
+            .from("encomendas")
+            .select("numero")
+            .order("numero", { ascending: false })
+            .limit(1);
 
 
-        /* =============================================
-           GERAR ID
-        ============================================= */
+        if (erroUltimaEncomenda) {
 
-        const novoId =
-            Date.now();
+            console.error(
+                "Erro ao buscar número da encomenda:",
+                erroUltimaEncomenda
+            );
 
+            mensagemEncomenda.textContent =
+                "Não foi possível gerar o número da encomenda.";
 
-        /* =============================================
-           NÚMERO DA ENCOMENDA
-        ============================================= */
+            mensagemEncomenda.className =
+                "mensagem-encomenda erro";
+
+            return;
+
+        }
+
 
         const numero =
-            encomendas.length + 1;
+            ultimaEncomenda && ultimaEncomenda.length > 0
+                ? Number(ultimaEncomenda[0].numero || 0) + 1
+                : 1;
+
+
+        const hoje =
+    new Date();
+
+const dataCriacao =
+    `${String(
+        hoje.getDate()
+    ).padStart(2, "0")}/${String(
+        hoje.getMonth() + 1
+    ).padStart(2, "0")}/1899`;
 
 
         /* =============================================
-           DATA
+           CRIAR ENCOMENDA
         ============================================= */
 
-        const dataCriacao =
-            new Date().toLocaleDateString(
-                "pt-BR"
+        const {
+            data: encomendaCriada,
+            error: erroEncomenda
+        } = await supabaseClient
+            .from("encomendas")
+            .insert({
+
+                numero:
+                    numero,
+
+                cliente:
+                    cliente,
+
+                observacao:
+                    observacao,
+
+                status:
+                    "Em produção",
+
+                data_criacao:
+                    dataCriacao,
+
+                criado_por:
+                    funcionarioLogado.nome ||
+                    "Administrador"
+
+            })
+            .select("id")
+            .single();
+
+
+        if (erroEncomenda) {
+
+            console.error(
+                "Erro ao criar encomenda:",
+                erroEncomenda
+            );
+
+            mensagemEncomenda.textContent =
+                "Não foi possível criar a encomenda.";
+
+            mensagemEncomenda.className =
+                "mensagem-encomenda erro";
+
+            return;
+
+        }
+
+
+        /* =============================================
+           SALVAR ITENS DA ENCOMENDA
+        ============================================= */
+
+        const itensParaSalvar =
+            itens.map(
+                function(item) {
+
+                    return {
+
+                        encomenda_id:
+                            encomendaCriada.id,
+
+                        produto_id:
+                            item.produto_id,
+
+                        quantidade:
+                            item.quantidade
+
+                    };
+
+                }
             );
 
 
-        /* =============================================
-           NOVA ENCOMENDA
-        ============================================= */
+        const {
+            error: erroItens
+        } = await supabaseClient
+            .from("encomenda_itens")
+            .insert(itensParaSalvar);
 
-        const novaEncomenda = {
 
-            id:
-                novoId,
+        if (erroItens) {
 
-            numero:
-                numero,
+            console.error(
+                "Erro ao salvar itens da encomenda:",
+                erroItens
+            );
 
-            cliente:
-                cliente,
+            await supabaseClient
+                .from("encomendas")
+                .delete()
+                .eq(
+                    "id",
+                    encomendaCriada.id
+                );
 
-            produtos:
-                itens,
+            mensagemEncomenda.textContent =
+                "A encomenda não pôde ser finalizada. Nenhum dado foi mantido.";
 
-            observacao:
-                observacao,
+            mensagemEncomenda.className =
+                "mensagem-encomenda erro";
 
-            /*
-                Toda encomenda nova começa
-                aguardando produção.
-            */
+            return;
 
-            status:
-                "Em produção",
-
-            dataCriacao:
-                dataCriacao,
-
-            criadoPor:
-                funcionarioLogado.nome ||
-                "Administrador",
-
-            /*
-                Esses campos ficam vazios até
-                a encomenda ser entregue.
-            */
-
-            entreguePor:
-                null,
-
-            dataEntrega:
-                null
-
-        };
+        }
 
 
         /* =============================================
-           SALVAR
-        ============================================= */
-
-        encomendas.push(
-            novaEncomenda
-        );
-
-
-        localStorage.setItem(
-            "encomendas",
-            JSON.stringify(encomendas)
-        );
-
-
-        /* =============================================
-           MENSAGEM
+           SUCESSO
         ============================================= */
 
         mensagemEncomenda.textContent =
@@ -1079,10 +1143,6 @@ formEncomenda.addEventListener(
         mensagemEncomenda.className =
             "mensagem-encomenda sucesso";
 
-
-        /* =============================================
-           REDIRECIONAR
-        ============================================= */
 
         setTimeout(
             function() {

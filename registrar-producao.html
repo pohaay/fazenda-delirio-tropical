@@ -706,72 +706,239 @@ document.addEventListener(
        mas não é colocado em nenhuma encomenda.
 */
 
-function distribuirProducaoNasEncomendas(
+async function distribuirProducaoNasEncomendas(
     produtoId,
     quantidadeProduzida
 ) {
 
+    /* ==========================================
+       BUSCAR ENCOMENDAS
+    ========================================== */
 
-    /*
-        Recupera as encomendas atuais.
-    */
+    const {
+        data: encomendasDB,
+        error: erroEncomendas
+    } = await supabaseClient
+        .from("encomendas")
+        .select(
+            "id, numero, cliente, status"
+        )
+        .neq(
+            "status",
+            "Entregue"
+        )
+        .order(
+            "id",
+            {
+                ascending: true
+            }
+        );
 
-    const encomendas =
-        JSON.parse(
-            localStorage.getItem("encomendas")
-        ) || [];
+
+    if (erroEncomendas) {
+
+        console.error(
+            "Erro ao carregar encomendas:",
+            erroEncomendas
+        );
+
+        return {
+            distribuicoes: [],
+            quantidadeDistribuida: 0,
+            quantidadeNaoDistribuida:
+                quantidadeProduzida,
+            encomendasProntas: []
+        };
+
+    }
 
 
-    /*
-        Quantidade que ainda pode ser
-        distribuída.
-    */
+    /* ==========================================
+       BUSCAR ITENS DAS ENCOMENDAS
+    ========================================== */
+
+    const {
+        data: itensDB,
+        error: erroItens
+    } = await supabaseClient
+        .from("encomenda_itens")
+        .select(
+            "id, encomenda_id, produto_id, quantidade"
+        )
+        .order(
+            "id",
+            {
+                ascending: true
+            }
+        );
+
+
+    if (erroItens) {
+
+        console.error(
+            "Erro ao carregar itens das encomendas:",
+            erroItens
+        );
+
+        return {
+            distribuicoes: [],
+            quantidadeDistribuida: 0,
+            quantidadeNaoDistribuida:
+                quantidadeProduzida,
+            encomendasProntas: []
+        };
+
+    }
+
+
+    /* ==========================================
+       BUSCAR PRODUÇÕES ANTERIORES
+    ========================================== */
+
+    const {
+        data: producoesDB,
+        error: erroProducoes
+    } = await supabaseClient
+        .from("producoes")
+        .select(
+            "id, distribuicoes"
+        );
+
+
+    if (erroProducoes) {
+
+        console.error(
+            "Erro ao carregar distribuições anteriores:",
+            erroProducoes
+        );
+
+        return {
+            distribuicoes: [],
+            quantidadeDistribuida: 0,
+            quantidadeNaoDistribuida:
+                quantidadeProduzida,
+            encomendasProntas: []
+        };
+
+    }
+
+
+    /* ==========================================
+       BUSCAR NOME DO PRODUTO
+    ========================================== */
+
+    const {
+        data: produtoDB,
+        error: erroProduto
+    } = await supabaseClient
+        .from("produtos")
+        .select(
+            "id, nome"
+        )
+        .eq(
+            "id",
+            produtoId
+        )
+        .single();
+
+
+    if (erroProduto || !produtoDB) {
+
+        console.error(
+            "Erro ao carregar produto:",
+            erroProduto
+        );
+
+        return {
+            distribuicoes: [],
+            quantidadeDistribuida: 0,
+            quantidadeNaoDistribuida:
+                quantidadeProduzida,
+            encomendasProntas: []
+        };
+
+    }
+
+
+    /* ==========================================
+       SOMAR O QUE JÁ FOI PRODUZIDO
+    ========================================== */
+
+    const produzidoPorItem = {};
+
+
+    (producoesDB || []).forEach(
+        function(producao) {
+
+            const distribuicoes =
+                Array.isArray(
+                    producao.distribuicoes
+                )
+                    ? producao.distribuicoes
+                    : [];
+
+
+            distribuicoes.forEach(
+                function(distribuicao) {
+
+                    const chave =
+                        String(
+                            distribuicao.encomendaId
+                        ) +
+                        "_" +
+                        String(
+                            distribuicao.produtoId
+                        );
+
+
+                    if (
+                        !produzidoPorItem[chave]
+                    ) {
+
+                        produzidoPorItem[chave] =
+                            0;
+
+                    }
+
+
+                    produzidoPorItem[chave] +=
+                        Number(
+                            distribuicao.quantidade ||
+                            0
+                        );
+
+                }
+            );
+
+        }
+    );
+
+
+    /* ==========================================
+       DISTRIBUIR A NOVA PRODUÇÃO
+    ========================================== */
 
     let quantidadeRestante =
-        quantidadeProduzida;
+        Number(
+            quantidadeProduzida
+        ) || 0;
 
-
-    /*
-        Guarda o detalhamento da distribuição.
-
-        Exemplo:
-
-        [
-            {
-                numero: 127,
-                quantidade: 500
-            },
-            {
-                numero: 128,
-                quantidade: 300
-            }
-        ]
-    */
 
     const distribuicoes = [];
 
 
-    /*
-        Percorre as encomendas na ordem em que
-        foram cadastradas.
+    const encomendasProntas = [];
 
-        Isso garante que a mais antiga
-        seja atendida primeiro.
-    */
 
     for (
         let i = 0;
-        i < encomendas.length;
+        i < (encomendasDB || []).length;
         i++
     ) {
 
-
-        /*
-            Se já distribuímos toda a produção,
-            não precisamos continuar.
-        */
-
-        if (quantidadeRestante <= 0) {
+        if (
+            quantidadeRestante <= 0
+        ) {
 
             break;
 
@@ -779,51 +946,33 @@ function distribuirProducaoNasEncomendas(
 
 
         const encomenda =
-            encomendas[i];
+            encomendasDB[i];
 
 
-        /*
-            Encomendas entregues não recebem
-            novas produções.
-        */
+        const itens =
+            (itensDB || []).filter(
+                function(item) {
 
-        if (
-            encomenda.status === "Entregue"
-        ) {
+                    return String(
+                        item.encomenda_id
+                    ) ===
+                    String(
+                        encomenda.id
+                    );
 
-            continue;
+                }
+            );
 
-        }
-
-
-        /*
-            Algumas encomendas antigas podem não
-            possuir o novo campo "produzido".
-
-            Para evitar problemas com encomendas
-            criadas antes desta atualização,
-            inicializamos o campo automaticamente.
-        */
-
-        if (!Array.isArray(encomenda.produtos)) {
-
-            continue;
-
-        }
-
-
-        /*
-            Procura o produto dentro da encomenda.
-        */
 
         for (
             let j = 0;
-            j < encomenda.produtos.length;
+            j < itens.length;
             j++
         ) {
 
-
-            if (quantidadeRestante <= 0) {
+            if (
+                quantidadeRestante <= 0
+            ) {
 
                 break;
 
@@ -831,19 +980,16 @@ function distribuirProducaoNasEncomendas(
 
 
             const item =
-                encomenda.produtos[j];
+                itens[j];
 
-
-            /*
-                Compara pelo ID do produto.
-
-                Isso é mais seguro do que comparar
-                somente o nome.
-            */
 
             if (
-                String(item.produtoId) !==
-                String(produtoId)
+                String(
+                    item.produto_id
+                ) !==
+                String(
+                    produtoId
+                )
             ) {
 
                 continue;
@@ -851,83 +997,46 @@ function distribuirProducaoNasEncomendas(
             }
 
 
-            /*
-                Garante que encomendas antigas
-                também funcionem.
-            */
-
-            if (
-                typeof item.solicitado !== "number"
-            ) {
-
-                /*
-                    Compatibilidade com o formato antigo:
-
-                    quantidade → solicitado
-                */
-
-                if (
-                    typeof item.quantidade === "number"
-                ) {
-
-                    item.solicitado =
-                        item.quantidade;
-
-                } else {
-
-                    continue;
-
-                }
-
-            }
+            const chave =
+                String(
+                    encomenda.id
+                ) +
+                "_" +
+                String(
+                    item.produto_id
+                );
 
 
-            if (
-                typeof item.produzido !== "number"
-            ) {
-
-                item.produzido = 0;
-
-            }
+            const produzido =
+                Number(
+                    produzidoPorItem[chave] ||
+                    0
+                );
 
 
-            /*
-                Quanto ainda falta deste produto
-                nesta encomenda?
-            */
+            const solicitado =
+                Number(
+                    item.quantidade ||
+                    0
+                );
+
 
             const falta =
                 Math.max(
                     0,
-                    item.solicitado -
-                    item.produzido
+                    solicitado -
+                    produzido
                 );
 
 
-            /*
-                Se este item já está completo,
-                pula para o próximo.
-            */
-
-            if (falta <= 0) {
+            if (
+                falta <= 0
+            ) {
 
                 continue;
 
             }
 
-
-            /*
-                Descobre quanto podemos colocar
-                nesta encomenda.
-
-                Exemplo:
-
-                Falta 500
-                Produção restante 1000
-
-                → coloca 500
-                → sobra 500
-            */
 
             const quantidadeAlocada =
                 Math.min(
@@ -936,25 +1045,14 @@ function distribuirProducaoNasEncomendas(
                 );
 
 
-            /*
-                Atualiza o produzido.
-            */
-
-            item.produzido +=
-                quantidadeAlocada;
-
-
-            /*
-                Diminui o restante.
-            */
-
             quantidadeRestante -=
                 quantidadeAlocada;
 
 
-            /*
-                Guarda o histórico da distribuição.
-            */
+            produzidoPorItem[chave] =
+                produzido +
+                quantidadeAlocada;
+
 
             distribuicoes.push({
 
@@ -968,25 +1066,76 @@ function distribuirProducaoNasEncomendas(
                     encomenda.cliente,
 
                 produtoId:
-                    item.produtoId,
+                    item.produto_id,
 
                 produto:
-                    item.produto,
+                    produtoDB.nome,
 
                 quantidade:
                     quantidadeAlocada
 
             });
 
+        }
 
-            /*
-                Depois de atualizar um item,
-                verificamos se a encomenda inteira
-                ficou pronta.
-            */
 
-            atualizarStatusDaEncomenda(
-                encomenda
+        /* ======================================
+           VERIFICAR SE A ENCOMENDA FICOU PRONTA
+        ====================================== */
+
+        const itensDaEncomenda =
+            (itensDB || []).filter(
+                function(item) {
+
+                    return String(
+                        item.encomenda_id
+                    ) ===
+                    String(
+                        encomenda.id
+                    );
+
+                }
+            );
+
+
+        const completa =
+            itensDaEncomenda.length > 0 &&
+            itensDaEncomenda.every(
+                function(item) {
+
+                    const chave =
+                        String(
+                            encomenda.id
+                        ) +
+                        "_" +
+                        String(
+                            item.produto_id
+                        );
+
+
+                    return (
+                        Number(
+                            produzidoPorItem[chave] ||
+                            0
+                        ) >=
+                        Number(
+                            item.quantidade ||
+                            0
+                        )
+                    );
+
+                }
+            );
+
+
+        if (
+            completa &&
+            encomenda.status !==
+                "Pronto para entrega"
+        ) {
+
+            encomendasProntas.push(
+                encomenda.id
             );
 
         }
@@ -994,32 +1143,22 @@ function distribuirProducaoNasEncomendas(
     }
 
 
-    /*
-        Salva todas as alterações.
-    */
-
-    localStorage.setItem(
-        "encomendas",
-        JSON.stringify(encomendas)
-    );
-
-
-    /*
-        Retorna o detalhamento para que
-        possamos guardar na produção.
-    */
-
     return {
 
         distribuicoes:
             distribuicoes,
 
         quantidadeDistribuida:
-            quantidadeProduzida -
+            Number(
+                quantidadeProduzida
+            ) -
             quantidadeRestante,
 
         quantidadeNaoDistribuida:
-            quantidadeRestante
+            quantidadeRestante,
+
+        encomendasProntas:
+            encomendasProntas
 
     };
 
@@ -1369,7 +1508,7 @@ const valorFuncionario =
 ====================================== */
 
 const resultadoDistribuicao =
-    distribuirProducaoNasEncomendas(
+    await distribuirProducaoNasEncomendas(
         produto,
         quantidade
     );
